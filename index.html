@@ -10,11 +10,18 @@
 
   <link rel="canonical" href="https://www.opcquan.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preconnect" href="https://www.opcquan.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.opcquan.com">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OPC圈">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="OPC圈 · 中转入口">
   <meta property="og:description" content="OPC创业者在这里连接、让世界看见。前往 opcquan.com。">
   <meta property="og:url" content="https://www.opcquan.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OPC圈 · 中转入口">
+  <meta name="twitter:description" content="OPC创业者在这里连接、让世界看见。前往 opcquan.com。">
 
   <style>
     :root {
@@ -25,6 +32,11 @@
       --accent: #f97316;
       --sage: #fde6cf;
       --line: #ece7df;
+      --panel: rgba(255, 255, 255, 0.66);
+      --panel-solid: #fffdf9;
+      --shadow: 0 18px 50px rgba(120, 70, 30, 0.10);
+      --cta: linear-gradient(100deg, #c2410c, #ea580c);
+      --cta-fg: #ffffff;
     }
 
     :root[data-theme="dark"] {
@@ -35,6 +47,11 @@
       --accent: #fb923c;
       --sage: #3f3a33;
       --line: #34312b;
+      --panel: rgba(255, 255, 255, 0.055);
+      --panel-solid: #211e1a;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.38);
+      --cta: linear-gradient(100deg, #c2410c, #ea580c);
+      --cta-fg: #ffffff;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -46,6 +63,11 @@
         --accent: #fb923c;
         --sage: #3f3a33;
         --line: #34312b;
+        --panel: rgba(255, 255, 255, 0.055);
+        --panel-solid: #211e1a;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.38);
+        --cta: linear-gradient(100deg, #c2410c, #ea580c);
+        --cta-fg: #ffffff;
       }
     }
 
@@ -66,16 +88,16 @@
       font-size: 17px;
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
-      display: flex;
-      justify-content: center;
       padding: 0 32px;
     }
 
+    /* 用 margin 居中而不是 body 的 flex 单行布局：后续往 body 加元素也不会挤压主体 */
     .wrap {
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 1040px;
+      margin: 0 auto;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -119,11 +141,10 @@
     }
 
     /* 漂浮的橙 / 琥珀柔光晕 */
+    /* 径向渐变本身已足够柔和，去掉大面积 blur 与常驻 will-change，避免 3 个光晕长期占用合成层 */
     .glow {
       position: absolute;
       border-radius: 50%;
-      filter: blur(8px);
-      will-change: transform;
     }
 
     .glow--orange {
@@ -167,28 +188,96 @@
 
     .wordmark {
       padding: 40px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.26em;
       color: var(--muted);
     }
 
+    .wordmark__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+    }
+
+    .wordmark__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: beacon 2.6s ease-in-out infinite;
+    }
+
+    @keyframes beacon {
+      0%, 100% { opacity: .45; transform: scale(.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
     main {
       flex: 1;
       width: 100%;
-      max-width: 560px;
+      max-width: 660px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 80px 0 72px;
+      padding: 64px 0 56px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 36px 38px 34px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* 右上角一枚极淡的圆环，呼应「连接」而不压住文字 */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: -110px;
+      right: -110px;
+      z-index: 0;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+      box-shadow: 0 0 0 34px color-mix(in srgb, var(--accent) 5%, transparent);
+      pointer-events: none;
+    }
+
+    .card > * { position: relative; z-index: 1; }
+
+    .card__eyebrow {
+      margin: 0 0 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent);
     }
 
     h1 {
-      margin: 0 0 20px;
-      font-size: clamp(30px, 5.6vw, 46px);
+      margin: 0 0 16px;
+      font-size: clamp(30px, 5.6vw, 42px);
       line-height: 1.22;
       font-weight: 500;
       letter-spacing: -0.02em;
+      text-wrap: balance;
     }
 
     .subtitle {
@@ -197,34 +286,94 @@
     }
 
     .note {
-      margin: 0 0 40px;
+      margin: 0 0 28px;
       color: var(--muted);
       font-size: clamp(15px, 3.4vw, 17px);
     }
 
-    .link {
-      align-self: flex-start;
+    /* 目的地行：把「要去哪」写清楚，再给一个可复制的官网地址 */
+    .dest {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 26px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed color-mix(in srgb, var(--accent) 38%, var(--line));
+      background: color-mix(in srgb, var(--accent) 6%, transparent);
+      font-size: 13px;
+    }
+
+    .dest__label { color: var(--muted); }
+    .dest__arrow { color: var(--accent); font-weight: 700; }
+
+    .dest__host {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .01em;
       color: var(--fg);
+    }
+
+    .copy-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--panel-solid);
+      color: var(--muted);
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .dest .copy-btn { margin-left: auto; }
+    .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      color: var(--cta-fg);
+      background: var(--cta);
+      font-size: 15px;
+      font-weight: 700;
       text-decoration: none;
-      font-size: 17px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--line);
-      transition: color 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+      transition: transform .2s ease, box-shadow .25s ease;
     }
 
-    .link:hover,
-    .link:focus-visible {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px color-mix(in srgb, var(--accent) 36%, transparent);
     }
 
-    .link:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
+    .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .cta svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform .2s ease;
     }
+
+    .cta:hover svg { transform: translateX(3px); }
 
     .domain {
-      margin: 48px 0 0;
+      margin: 26px 0 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       color: var(--muted);
       font-size: 13px;
       letter-spacing: 0.02em;
@@ -240,9 +389,32 @@
       border-bottom-color: color-mix(in srgb, var(--accent) 45%, transparent);
     }
 
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 10;
+      transform: translate(-50%, 12px);
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(28, 25, 23, .92);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: min(90vw, 460px);
+      text-align: center;
+      overflow-wrap: anywhere;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
     footer {
       width: 100%;
-      max-width: 560px;
+      max-width: 660px;
       padding: 18px 0 40px;
       border-top: 1px solid var(--line);
       color: var(--muted);
@@ -252,6 +424,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+    }
+
+    /* 长版权文案在窄屏下均衡换行，避免末尾只剩一个孤字 */
+    footer > span {
+      min-width: 0;
+      letter-spacing: 0.02em;
+      text-wrap: balance;
     }
 
     .theme-toggle {
@@ -335,7 +514,24 @@
       }
 
       main {
-        padding: 56px 0 48px;
+        padding: 48px 0 44px;
+      }
+
+      .card {
+        padding: 28px 22px 26px;
+        border-radius: 20px;
+      }
+
+      .card::after {
+        top: -150px;
+        right: -150px;
+      }
+
+      .dest .copy-btn { margin-left: 0; }
+
+      .cta {
+        width: 100%;
+        justify-content: center;
       }
 
       .glow--orange {
@@ -359,7 +555,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .glow,
-      .glow * {
+      .glow *,
+      .wordmark__dot {
         animation: none !important;
       }
 
@@ -388,18 +585,40 @@
   </div>
 
   <div class="wrap">
-    <header class="wordmark">OPC</header>
+    <header class="wordmark">
+      <span>OPC</span>
+      <span class="wordmark__tag"><span class="wordmark__dot" aria-hidden="true"></span>安全跳转</span>
+    </header>
 
-    <main>
-      <h1>OPC创业者，在这里连接。</h1>
-      <p class="subtitle">一个面向超级个体与创业者的社区平台。</p>
-      <p class="note">本页是 OPC圈 的中转入口，点击下方前往官网。</p>
-      <a class="link" href="https://www.opcquan.com/" rel="noopener">前往 OPC圈 →</a>
-      <p class="domain">You are visiting <code id="hostname">opcquan.com</code></p>
+    <main aria-labelledby="page-title">
+      <div class="card">
+        <p class="card__eyebrow">OPC 圈 · 中转入口</p>
+        <h1 id="page-title">OPC创业者，在这里连接。</h1>
+        <p class="subtitle">一个面向超级个体与创业者的社区平台。</p>
+        <p class="note">本页是 OPC圈 的中转入口，点击下方前往官网。</p>
+
+        <div class="dest">
+          <span class="dest__label">即将前往</span>
+          <span class="dest__arrow" aria-hidden="true">→</span>
+          <span class="dest__host">opcquan.com</span>
+          <button class="copy-btn" id="copyTarget" type="button" data-copy="https://www.opcquan.com/" aria-label="复制官网地址">复制地址</button>
+        </div>
+
+        <a class="cta" id="go" href="https://www.opcquan.com/" rel="noopener noreferrer">
+          <span>前往 OPC圈</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+
+      <div class="domain">
+        <span>当前访问域名</span>
+        <code id="hostname">opcquan.com</code>
+        <button class="copy-btn" id="copyHost" type="button" aria-label="复制当前域名">复制</button>
+      </div>
     </main>
 
     <footer>
-      <span>© 2026 OPC圈</span>
+      <span>© 2026 OPC—让每一个独自在跑的创业者，找到属于自己的城市、圈子和同路人。</span>
       <button id="theme-toggle" class="theme-toggle" type="button" hidden aria-label="Theme: follow system">
         <svg class="icon-system" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="2.5" y="4" width="19" height="12.5" rx="2"></rect>
@@ -415,6 +634,8 @@
       </button>
     </footer>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -494,6 +715,65 @@
 
       apply(stored(), false);
       btn.hidden = false;
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function toast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function fallback(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          ta.remove();
+          if (ok) { toast('已复制：' + text); return; }
+        } catch (e) {}
+        /* 本地 file:// 或受限环境无法自动复制时，至少把地址完整交给用户 */
+        toast('浏览器限制了自动复制，地址：' + text);
+      }
+
+      function copy(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { toast('已复制：' + text); },
+            function () { fallback(text); }
+          );
+          return;
+        }
+        fallback(text);
+      }
+
+      var targetBtn = document.getElementById('copyTarget');
+      if (targetBtn) {
+        targetBtn.addEventListener('click', function () {
+          copy(targetBtn.getAttribute('data-copy') || 'https://www.opcquan.com/');
+        });
+      }
+
+      var hostBtn = document.getElementById('copyHost');
+      if (hostBtn) {
+        hostBtn.addEventListener('click', function () {
+          copy(window.location.hostname || 'opcquan.com');
+        });
+      }
     })();
   </script>
 </body>
