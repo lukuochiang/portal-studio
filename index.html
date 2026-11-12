@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPC圈 · 中转入口</title>
+  <meta name="description" content="OPC圈中转页：OPC创业者在这里连接、让世界看见。点击下方前往 opcquan.com。">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#fff7ed" id="theme-color">
+
+  <link rel="canonical" href="https://www.opcquan.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OPC圈 · 中转入口">
+  <meta property="og:description" content="OPC创业者在这里连接、让世界看见。前往 opcquan.com。">
+  <meta property="og:url" content="https://www.opcquan.com/">
+
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #fff7ed, #fafafa 50%, #f5f5f0);
+      --fg: #292524;
+      --muted: #78716c;
+      --ink: #292524;
+      --accent: #f97316;
+      --sage: #fde6cf;
+      --line: #ece7df;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: linear-gradient(135deg, #1C1917, #292524 55%, #0F172A);
+      --fg: #ECEAE4;
+      --muted: #A8A29E;
+      --ink: #E8E2D6;
+      --accent: #fb923c;
+      --sage: #3f3a33;
+      --line: #34312b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: linear-gradient(135deg, #1C1917, #292524 55%, #0F172A);
+        --fg: #ECEAE4;
+        --muted: #A8A29E;
+        --ink: #E8E2D6;
+        --accent: #fb923c;
+        --sage: #3f3a33;
+        --line: #34312b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      justify-content: center;
+      padding: 0 32px;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1040px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- 装饰背景：参考 OPC圈（暖色渐变 + 橙/琥珀柔光 + 极淡网格） ---------- */
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* 极淡网格叠层，向边缘淡出 */
+    .backdrop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(17, 24, 39, 0.035) 1px, transparent 0),
+        linear-gradient(90deg, rgba(17, 24, 39, 0.035) 1px, transparent 0);
+      background-size: 34px 34px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 25%, transparent 78%);
+              mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 25%, transparent 78%);
+    }
+
+    :root[data-theme="dark"] .backdrop::before {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 0);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .backdrop::before {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 0);
+      }
+    }
+
+    /* 漂浮的橙 / 琥珀柔光晕 */
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      will-change: transform;
+    }
+
+    .glow--orange {
+      top: -14vw;
+      right: -10vw;
+      width: 48vw;
+      height: 48vw;
+      background: radial-gradient(circle, rgba(255, 107, 0, 0.20), rgba(255, 107, 0, 0) 70%);
+      animation: float-a 26s ease-in-out infinite;
+    }
+
+    .glow--amber {
+      bottom: -16vw;
+      left: -12vw;
+      width: 40vw;
+      height: 40vw;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.16), rgba(251, 191, 36, 0) 70%);
+      animation: float-b 31s ease-in-out infinite -7s;
+    }
+
+    .glow--soft {
+      top: 38%;
+      left: 52%;
+      width: 30vw;
+      height: 30vw;
+      background: radial-gradient(circle, rgba(255, 107, 0, 0.10), rgba(255, 107, 0, 0) 70%);
+      animation: float-a 22s ease-in-out infinite -13s;
+    }
+
+    @keyframes float-a {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(-2vw, 3vw, 0); }
+    }
+
+    @keyframes float-b {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(3vw, -2vw, 0); }
+    }
+
+    /* ---------- content ---------- */
+
+    .wordmark {
+      padding: 40px 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      color: var(--muted);
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 0 72px;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(30px, 5.6vw, 46px);
+      line-height: 1.22;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 10px;
+      font-size: clamp(16px, 3.6vw, 19px);
+    }
+
+    .note {
+      margin: 0 0 40px;
+      color: var(--muted);
+      font-size: clamp(15px, 3.4vw, 17px);
+    }
+
+    .link {
+      align-self: flex-start;
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 17px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--line);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .link:hover,
+    .link:focus-visible {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .domain {
+      margin: 48px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    .domain code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      padding-bottom: 1px;
+      border-bottom: 1px solid var(--accent);
+      border-bottom-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    footer {
+      width: 100%;
+      max-width: 560px;
+      padding: 18px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .theme-toggle {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      margin: 0 -10px 0 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .theme-toggle[hidden] {
+      display: none;
+    }
+
+    .theme-toggle:hover {
+      color: var(--fg);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      color: var(--fg);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      display: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .theme-toggle .icon-system {
+      display: block;
+    }
+
+    html[data-theme="light"] .icon-system,
+    html[data-theme="dark"] .icon-system {
+      display: none;
+    }
+
+    html[data-theme="light"] .icon-light,
+    html[data-theme="dark"] .icon-dark {
+      display: block;
+    }
+
+    /* ---------- responsive ---------- */
+
+    @media (max-width: 900px) {
+      .glow--orange {
+        width: 60vw;
+        height: 60vw;
+      }
+
+      .glow--amber {
+        width: 54vw;
+        height: 54vw;
+      }
+
+      .glow--soft {
+        width: 44vw;
+        height: 44vw;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 0 24px;
+      }
+
+      main {
+        padding: 56px 0 48px;
+      }
+
+      .glow--orange {
+        width: 82vw;
+        height: 82vw;
+        top: -20vw;
+        right: -22vw;
+      }
+
+      .glow--amber {
+        width: 72vw;
+        height: 72vw;
+        bottom: -22vw;
+        left: -22vw;
+      }
+
+      .glow--soft {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glow,
+      .glow * {
+        animation: none !important;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      try {
+        var v = localStorage.getItem('theme');
+        if (v === 'light' || v === 'dark') {
+          document.documentElement.setAttribute('data-theme', v);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="glow glow--orange"></div>
+    <div class="glow glow--amber"></div>
+    <div class="glow glow--soft"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="wordmark">OPC</header>
+
+    <main>
+      <h1>OPC创业者，在这里连接。</h1>
+      <p class="subtitle">一个面向超级个体与创业者的社区平台。</p>
+      <p class="note">本页是 OPC圈 的中转入口，点击下方前往官网。</p>
+      <a class="link" href="https://www.opcquan.com/" rel="noopener">前往 OPC圈 →</a>
+      <p class="domain">You are visiting <code id="hostname">opcquan.com</code></p>
+    </main>
+
+    <footer>
+      <span>© 2026 OPC圈</span>
+      <button id="theme-toggle" class="theme-toggle" type="button" hidden aria-label="Theme: follow system">
+        <svg class="icon-system" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2.5" y="4" width="19" height="12.5" rx="2"></rect>
+          <path d="M8.5 20.5h7M12 16.5v4"></path>
+        </svg>
+        <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+        </svg>
+        <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var el = document.getElementById('hostname');
+      var host = window.location.hostname;
+      if (el && host) {
+        el.textContent = host;
+      }
+    })();
+
+    (function () {
+      var STORAGE_KEY = 'theme';
+      var ORDER = ['system', 'light', 'dark'];
+      var LABELS = {
+        system: 'Theme: follow system. Switch to light.',
+        light: 'Theme: light. Switch to dark.',
+        dark: 'Theme: dark. Switch to follow system.'
+      };
+      var COLORS = {
+        light: '#fff7ed',
+        dark: '#1C1917'
+      };
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var meta = document.getElementById('theme-color');
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function stored() {
+        try {
+          var v = localStorage.getItem(STORAGE_KEY);
+          return (v === 'light' || v === 'dark') ? v : 'system';
+        } catch (e) {
+          return 'system';
+        }
+      }
+
+      function current() {
+        var v = root.getAttribute('data-theme');
+        return (v === 'light' || v === 'dark') ? v : 'system';
+      }
+
+      function effective() {
+        return current() === 'system' ? (media.matches ? 'dark' : 'light') : current();
+      }
+
+      function apply(mode, persist) {
+        if (mode === 'system') {
+          root.removeAttribute('data-theme');
+        } else {
+          root.setAttribute('data-theme', mode);
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, mode);
+          } catch (e) {}
+        }
+        btn.setAttribute('aria-label', LABELS[mode]);
+        btn.setAttribute('title', LABELS[mode]);
+        meta.setAttribute('content', COLORS[effective()]);
+      }
+
+      function onSystemChange() {
+        if (current() === 'system') {
+          apply('system', false);
+        }
+      }
+
+      if (media.addEventListener) {
+        media.addEventListener('change', onSystemChange);
+      } else if (media.addListener) {
+        media.addListener(onSystemChange);
+      }
+
+      btn.addEventListener('click', function () {
+        apply(ORDER[(ORDER.indexOf(current()) + 1) % ORDER.length], true);
+      });
+
+      apply(stored(), false);
+      btn.hidden = false;
+    })();
+  </script>
+</body>
+</html>
