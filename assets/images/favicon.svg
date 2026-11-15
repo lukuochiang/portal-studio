@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#F7E6D6"/>
-  <rect x="9" y="9" width="46" height="46" rx="14" fill="#fff" stroke="#C98B61" stroke-width="3"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Trebuchet MS, Arial, sans-serif"
-        font-size="32" font-weight="700" fill="#C98B61">L</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="16" fill="#FFF9EC"/><ellipse cx="32" cy="36" rx="20" ry="24" fill="#5FC48D" stroke="#26405E" stroke-width="3"/><circle cx="25" cy="32" r="3.5" fill="#fff"/><circle cx="39" cy="32" r="3.5" fill="#fff"/><circle cx="26" cy="32" r="1.8" fill="#26405E"/><circle cx="40" cy="32" r="1.8" fill="#26405E"/><path d="M26 44 Q32 50 38 44" fill="none" stroke="#26405E" stroke-width="3" stroke-linecap="round"/><polygon points="32.0,2.0 34.1,7.1 39.6,7.5 35.4,11.1 36.7,16.5 32.0,13.6 27.3,16.5 28.6,11.1 24.4,7.5 29.9,7.1" fill="#FFC93C" opacity="1"/></svg>

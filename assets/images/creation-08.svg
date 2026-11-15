@@ -1,7 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-label="DEMO placeholder: Process 08">
-  <rect width="960" height="720" fill="#FFFDF8"/>
-  <path d="M96 504 Q 336 144 576 446 T 941 288" fill="none" stroke="#E5EFE2" stroke-width="40" stroke-linecap="round"/><circle cx="250" cy="230" r="50" fill="#F7E6D6"/><circle cx="691" cy="518" r="36" fill="#E6EAF7"/>
-  <rect x="866" y="16" width="76" height="28" rx="14" fill="#ffffff" opacity=".92"/>
-  <text x="904.0" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="#45413D">DEMO</text>
-  <text x="480" y="694" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" fill="#99918A" opacity=".9">Process 08</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720"><defs><pattern id="dot" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="4" fill="#26405E" opacity=".07"/></pattern><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient></defs><rect width="1200" height="720" fill="#F3ECFF"/><rect width="1200" height="720" fill="url(#dot)"/><polygon points="160.0,140.0 165.3,152.7 179.0,153.8 168.6,162.8 171.8,176.2 160.0,169.0 148.2,176.2 151.4,162.8 141.0,153.8 154.7,152.7" fill="#FFC93C" opacity="1"/><polygon points="1050.0,184.0 1054.2,194.2 1065.2,195.1 1056.8,202.2 1059.4,212.9 1050.0,207.2 1040.6,212.9 1043.2,202.2 1034.8,195.1 1045.8,194.2" fill="#FF7A3D" opacity="1"/><g transform="translate(980 140) scale(0.7)" opacity=".9"><ellipse cx="0" cy="0" rx="60" ry="34" fill="#FFFFFF"/><ellipse cx="-45" cy="10" rx="40" ry="26" fill="#FFFFFF"/><ellipse cx="45" cy="10" rx="40" ry="26" fill="#FFFFFF"/></g><rect x="18" y="18" width="1164" height="616" rx="42" fill="none" stroke="#26405E" stroke-width="8" opacity=".85"/><circle cx="60" cy="60" r="10" fill="#FF7A3D"/><circle cx="1140" cy="60" r="10" fill="#4A6FE8"/><circle cx="60" cy="648" r="10" fill="#FFC93C"/><g transform="translate(600 390) scale(1.35 1.35)">
+      <!-- cape -->
+      <path d="M-58 -10 Q-120 30 -96 130 L0 92 L96 130 Q120 30 58 -10 Z" fill="#FF5A5A" stroke="#26405E" stroke-width="6"/>
+      <!-- body -->
+      <path d="M-56 -6 Q0 -30 56 -6 L44 96 Q0 118 -44 96 Z" fill="#E8EEF7" stroke="#26405E" stroke-width="6"/>
+      <!-- red chest panel -->
+      <path d="M-42 0 Q0 -16 42 0 L34 62 Q0 80 -34 62 Z" fill="#FF5A5A"/>
+      <!-- energy star -->
+      <polygon points="0.0,6.0 6.3,21.3 22.8,22.6 10.3,33.3 14.1,49.4 0.0,40.8 -14.1,49.4 -10.3,33.3 -22.8,22.6 -6.3,21.3" fill="#FFC93C" opacity="1"/>
+      <!-- shoulders -->
+      <ellipse cx="-62" cy="-4" rx="22" ry="26" fill="#FF5A5A" stroke="#26405E" stroke-width="6"/>
+      <ellipse cx="62" cy="-4" rx="22" ry="26" fill="#FF5A5A" stroke="#26405E" stroke-width="6"/>
+      <!-- arms -->
+      <path d="M-72 8 Q-96 46 -78 84" fill="none" stroke="#26405E" stroke-width="26" stroke-linecap="round"/>
+      <path d="M-72 8 Q-96 46 -78 84" fill="none" stroke="#E8EEF7" stroke-width="16" stroke-linecap="round"/>
+      <path d="M72 8 Q96 46 78 84" fill="none" stroke="#26405E" stroke-width="26" stroke-linecap="round"/>
+      <path d="M72 8 Q96 46 78 84" fill="none" stroke="#E8EEF7" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="-78" cy="88" r="16" fill="#FF5A5A" stroke="#26405E" stroke-width="5"/>
+      <circle cx="78" cy="88" r="16" fill="#FF5A5A" stroke="#26405E" stroke-width="5"/>
+      <!-- legs -->
+      <path d="M-26 96 L-30 158" fill="none" stroke="#26405E" stroke-width="30" stroke-linecap="round"/>
+      <path d="M-26 96 L-30 158" fill="none" stroke="#E8EEF7" stroke-width="20" stroke-linecap="round"/>
+      <path d="M26 96 L30 158" fill="none" stroke="#26405E" stroke-width="30" stroke-linecap="round"/>
+      <path d="M26 96 L30 158" fill="none" stroke="#E8EEF7" stroke-width="20" stroke-linecap="round"/>
+      <ellipse cx="-32" cy="164" rx="24" ry="12" fill="#FF5A5A" stroke="#26405E" stroke-width="5"/>
+      <ellipse cx="32" cy="164" rx="24" ry="12" fill="#FF5A5A" stroke="#26405E" stroke-width="5"/>
+      <!-- helmet -->
+      <ellipse cx="0" cy="-58" rx="62" ry="60" fill="#E8EEF7" stroke="#26405E" stroke-width="6"/>
+      <path d="M-60 -70 Q0 -128 60 -70 Q0 -96 -60 -70 Z" fill="#FF5A5A"/>
+      <!-- small horn (original, not ultraman crest) -->
+      <polygon points="0,-112 -12,-140 12,-140" fill="#FFC93C" stroke="#26405E" stroke-width="4"/>
+      <!-- eyes -->
+      <ellipse cx="-24" cy="-56" rx="17" ry="22" fill="#4A6FE8" stroke="#26405E" stroke-width="5"/>
+      <ellipse cx="24" cy="-56" rx="17" ry="22" fill="#4A6FE8" stroke="#26405E" stroke-width="5"/>
+      <ellipse cx="-20" cy="-52" rx="7" ry="11" fill="#fff"/>
+      <ellipse cx="28" cy="-52" rx="7" ry="11" fill="#fff"/>
+      <!-- mouth guard -->
+      <path d="M-20 -18 Q0 -6 20 -18" fill="none" stroke="#26405E" stroke-width="5" stroke-linecap="round"/>
+    </g><rect x="430" y="608" width="340" height="50" rx="25" fill="#fff" opacity=".9" stroke="#26405E" stroke-width="5"/><text x="600" y="642" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#26405E">能量盾牌 · DEMO</text><text x="1000" y="678" text-anchor="end" font-family="Arial" font-size="20" font-weight="700" fill="#26405E" opacity=".45">DEMO</text></svg>
