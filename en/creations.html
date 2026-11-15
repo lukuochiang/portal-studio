@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creations — LEO's World</title>
+  <meta name="description" content="Handmade things, paper crafts, models and small DIY ideas from LEO's world.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Creations — LEO's World">
+  <meta property="og:description" content="Little things made with hands and imagination.">
+  <meta property="og:url" content="https://leo.fs.kg/creations.html">
+  <meta property="og:image" content="https://leo.fs.kg/assets/images/creation-01.svg">
+  <meta name="theme-color" content="#FFFDF8">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script src="data/bundle.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/gallery.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="creations">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-link" href="en/index.html" aria-label="LEO's World home">
+        <span class="brand-mark">L</span>
+        <span>LEO's World<small>A LUKC PROJECT</small></span>
+      </a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="en/index.html" data-i18n="nav.home">Home</a>
+        <a href="en/artwork.html" data-i18n="nav.artwork">Artwork</a>
+        <a href="en/creations.html" data-i18n="nav.creations">Creations</a>
+        <a href="en/moments.html" data-i18n="nav.moments">Moments</a>
+        <a href="en/about.html" data-i18n="nav.about">About</a>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" data-i18n-aria="nav.language" aria-label="Language">
+          <a href="/en/index.html" data-lang="en">EN</a>
+          <a href="/cn/index.html" data-lang="cn">中文</a>
+        </div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Follow system">
+          <svg class="theme-icon theme-icon--auto" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          <span class="theme-btn__label" id="themeLabel">AUTO</span>
+        </button>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Open menu" data-i18n-aria="nav.menu"
+              aria-expanded="false" aria-controls="siteNav"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-hero reveal">
+        <span class="eyebrow" data-i18n="page.creations.eyebrow">Made by hand</span>
+        <h1 data-i18n="page.creations.title">My Creations</h1>
+        <p data-i18n="page.creations.desc">手工、纸艺、积木和小模型。点开任意作品，可以看到更多过程图片。</p>
+      </div>
+
+      <div class="demo-banner reveal">
+        <span class="demo-banner__mark">DEMO</span>
+        <span data-i18n="demo.creations"><strong>当前是示例内容。</strong>作品与过程图均为 DEMO 占位图，并非真实作品记录。</span>
+      </div>
+
+      <div class="filters reveal">
+        <div id="creationFilters" role="group" aria-label="Filter by type" data-i18n-aria="filter.type"></div>
+        <span class="filters__count" id="creationCount"></span>
+      </div>
+
+      <div class="creation-grid" id="creationsGrid" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong>LEO's World</strong>
+        <p>A Little World of Creativity.</p>
+      </div>
+      <div class="site-footer__meta">
+        © LEO's World · A LUKC Project<br>
+        <a href="https://leo.fs.kg">leo.fs.kg</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" data-i18n-aria="top">↑</button>
+</body>
+</html>

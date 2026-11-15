@@ -5,6 +5,23 @@ window.LeoUI = (function () {
   var active = null;
   var lightboxItems = [];
   var lightboxIndex = 0;
+  var L = LeoI18n.localized;
+  var t = LeoI18n.t;
+
+  var CATS = {
+    'paper-craft': ['Paper Craft', '纸艺'], 'building': ['Building', '积木模型'],
+    'diy': ['DIY', '手工 DIY'], 'collage': ['Collage', '拼贴'], 'clay': ['Clay', '黏土'],
+    'dance': ['Dance', '舞蹈'], 'talent': ['Talent', '才艺'],
+    'activity': ['Activity', '活动'], 'memory': ['Memory', '纪念'],
+    'painting': ['Painting', '绘画'], 'watercolor': ['Watercolor', '水彩'],
+    'oil-pastel': ['Oil Pastel', '油画棒'], 'colored-pencil': ['Colored Pencil', '彩铅'],
+    'doodle': ['Doodle', '涂鸦'], 'mixed': ['Mixed', '综合材料'], 'drawing': ['Drawing', '素描']
+  };
+
+  function catLabel(value) {
+    var pair = CATS[value];
+    return pair ? pair[LeoI18n.lang() === 'cn' ? 1 : 0] : String(value || '');
+  }
 
   function esc(value) {
     return String(value == null ? '' : value)
@@ -12,9 +29,7 @@ window.LeoUI = (function () {
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  function lock(yes) {
-    document.body.style.overflow = yes ? 'hidden' : '';
-  }
+  function lock(yes) { document.body.style.overflow = yes ? 'hidden' : ''; }
 
   function close() {
     if (!active) return;
@@ -43,21 +58,19 @@ window.LeoUI = (function () {
     root.className = 'lightbox';
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-modal', 'true');
-    root.setAttribute('aria-label', 'Image preview');
     root.setAttribute('aria-hidden', 'true');
     root.innerHTML =
-      '<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous image">‹</button>' +
+      '<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="' + esc(t('modal.prev')) + '">‹</button>' +
       '<div class="lightbox__inner">' +
         '<img class="lightbox__image" alt="">' +
         '<div class="lightbox__caption"></div>' +
-        '<button class="lightbox__close" type="button" aria-label="Close preview">×</button>' +
+        '<button class="lightbox__close" type="button" aria-label="' + esc(t('modal.close')) + '">×</button>' +
       '</div>' +
-      '<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next image">›</button>';
+      '<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="' + esc(t('modal.next')) + '">›</button>';
     document.body.appendChild(root);
+    root.setAttribute('aria-label', t('modal.preview'));
 
-    root.addEventListener('click', function (e) {
-      if (e.target === root) close();
-    });
+    root.addEventListener('click', function (e) { if (e.target === root) close(); });
     root.querySelector('.lightbox__close').addEventListener('click', close);
     root.querySelector('.lightbox__nav--prev').addEventListener('click', function () { step(-1); });
     root.querySelector('.lightbox__nav--next').addEventListener('click', function () { step(1); });
@@ -104,7 +117,7 @@ window.LeoUI = (function () {
     root.setAttribute('aria-hidden', 'true');
     root.innerHTML =
       '<div class="modal__panel">' +
-        '<button class="modal__close" type="button" aria-label="Close">×</button>' +
+        '<button class="modal__close" type="button" aria-label="' + esc(t('modal.close')) + '">×</button>' +
         '<div class="modal__content"></div>' +
       '</div>';
     document.body.appendChild(root);
@@ -122,20 +135,25 @@ window.LeoUI = (function () {
   }
 
   function openCreation(item) {
-    var gallery = Array.isArray(item.gallery) && item.gallery.length
-      ? item.gallery : [item.cover];
+    var gallery = Array.isArray(item.gallery) && item.gallery.length ? item.gallery : [item.cover];
+    var title = esc(L(item.title));
+    var desc = L(item.description);
+    var process = L(item.process);
     var html =
-      '<h2 class="modal__title">' + esc(item.title) + '</h2>' +
-      '<div class="modal__meta">' + esc(item.date) + ' · ' + esc(item.category) + '</div>' +
-      (item.description ? '<p class="modal__text">' + esc(item.description) + '</p>' : '') +
-      (item.process
-        ? '<h3 class="modal__section-title">Making process</h3><p class="modal__text">' + esc(item.process) + '</p>'
+      '<h2 class="modal__title">' + title + '</h2>' +
+      '<div class="modal__meta">' + esc(String(item.date).replace(/-/g, '.')) + ' · ' +
+        esc(catLabel(item.category)) + '</div>' +
+      (desc ? '<p class="modal__text">' + esc(desc) + '</p>' : '') +
+      (process
+        ? '<h3 class="modal__section-title">' + esc(t('modal.process')) + '</h3>' +
+          '<p class="modal__text">' + esc(process) + '</p>'
         : '') +
-      '<h3 class="modal__section-title">Pictures (' + gallery.length + ')</h3>' +
+      '<h3 class="modal__section-title">' + esc(t('modal.pictures')) + ' (' + gallery.length + ')</h3>' +
       '<div class="modal__gallery">' +
         gallery.map(function (src, i) {
-          return '<button type="button" data-index="' + i + '" aria-label="Open picture ' + (i + 1) + '">' +
-                 '<img src="' + esc(src) + '" alt="' + esc(item.title) + ' picture ' + (i + 1) + '" loading="lazy">' +
+          return '<button type="button" data-index="' + i + '" aria-label="' +
+                 esc(t('modal.preview')) + ' ' + (i + 1) + '">' +
+                 '<img src="' + esc(src) + '" alt="' + title + ' ' + (i + 1) + '" loading="lazy">' +
                  '</button>';
         }).join('') +
       '</div>';
@@ -145,7 +163,7 @@ window.LeoUI = (function () {
       function (btn) {
         btn.addEventListener('click', function () {
           openLightbox(gallery.map(function (src, i) {
-            return { src: src, caption: item.title + ' · ' + (i + 1) };
+            return { src: src, caption: L(item.title) + ' · ' + (i + 1) };
           }), Number(btn.dataset.index));
         });
       }
@@ -157,13 +175,15 @@ window.LeoUI = (function () {
     var body = hasVideo
       ? '<div class="video-frame"><video controls playsinline preload="metadata" src="' + esc(item.video) + '"></video></div>'
       : '<div class="video-frame"><div class="video-placeholder">' +
-          '<div>这段视频还是 DEMO 占位。<br>公开视频请先裁切、遮挡并移除元数据后再加入。</div>' +
-          '<small>Add a processed, privacy-checked video to <code>data/moments.json</code></small>' +
+          '<div>' + esc(t('video.demo')) + '</div>' +
+          '<small>' + esc(t('video.hint')) + '</small>' +
         '</div></div>';
+    var desc = L(item.description);
     var html =
-      '<h2 class="modal__title">' + esc(item.title) + '</h2>' +
-      '<div class="modal__meta">' + esc(item.date) + ' · ' + esc(item.category) + '</div>' +
-      (item.description ? '<p class="modal__text">' + esc(item.description) + '</p>' : '') +
+      '<h2 class="modal__title">' + esc(L(item.title)) + '</h2>' +
+      '<div class="modal__meta">' + esc(String(item.date).replace(/-/g, '.')) + ' · ' +
+        esc(catLabel(item.category)) + '</div>' +
+      (desc ? '<p class="modal__text">' + esc(desc) + '</p>' : '') +
       body;
     openModal(html);
   }
@@ -176,11 +196,8 @@ window.LeoUI = (function () {
   });
 
   return {
-    openLightbox: openLightbox,
-    openModal: openModal,
-    openCreation: openCreation,
-    openMoment: openMoment,
-    close: close,
-    esc: esc
+    openLightbox: openLightbox, openModal: openModal,
+    openCreation: openCreation, openMoment: openMoment,
+    close: close, esc: esc
   };
 })();
