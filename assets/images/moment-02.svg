@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="DEMO placeholder: Moment 02">
+  <rect width="1280" height="720" fill="#FFFDF8"/>
+  <path d="M128 504 Q 448 144 768 446 T 1254 288" fill="none" stroke="#E6EAF7" stroke-width="40" stroke-linecap="round"/><circle cx="333" cy="230" r="50" fill="#F5E6ED"/><circle cx="922" cy="518" r="36" fill="#C98B61"/>
+  <rect x="1186" y="16" width="76" height="28" rx="14" fill="#ffffff" opacity=".92"/>
+  <text x="1224.0" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="#45413D">DEMO</text>
+  <text x="640" y="694" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" fill="#99918A" opacity=".9">Moment 02</text>
+</svg>

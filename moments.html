@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moments — LEO's World</title>
+  <meta name="description" content="Small moments worth remembering: dance, little performances and special days.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Moments — LEO's World">
+  <meta property="og:description" content="Little moments, kept carefully.">
+  <meta property="og:url" content="https://leo.fs.kg/moments.html">
+  <meta property="og:image" content="https://leo.fs.kg/assets/images/moment-01.svg">
+  <meta name="theme-color" content="#FFFDF8">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/gallery.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="moments">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-link" href="index.html" aria-label="LEO's World home">
+        <span class="brand-mark">L</span>
+        <span>LEO's World<small>A LUKC PROJECT</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu"
+              aria-expanded="false" aria-controls="siteNav"><span></span></button>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="artwork.html">Artwork</a>
+        <a href="creations.html">Creations</a>
+        <a href="moments.html">Moments</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-hero reveal">
+        <span class="eyebrow">Little memories</span>
+        <h1>My Moments</h1>
+        <p>舞蹈、才艺展示和有纪念意义的小日子。点击卡片查看内容。</p>
+      </div>
+
+      <div class="demo-banner reveal">
+        <span class="demo-banner__mark">DEMO</span>
+        <span><strong>默认不公开原始影像素材。</strong>当前封面均为 DEMO 占位图、视频为空；
+          加入真实视频前请裁切画面、移除地理与设备元数据，并确认不包含可识别的隐私信息。</span>
+      </div>
+
+      <div class="moment-grid" id="momentsGrid" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong>LEO's World</strong>
+        <p>A Little World of Creativity.</p>
+      </div>
+      <div class="site-footer__meta">
+        © LEO's World · A LUKC Project<br>
+        <a href="https://leo.fs.kg">leo.fs.kg</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>

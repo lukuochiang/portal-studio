@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEO's World — A Little World of Creativity.</title>
+  <meta name="description" content="A little personal space for LEO's drawings, handmade creations, little projects and growing-up moments.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LEO's World — A Little World of Creativity.">
+  <meta property="og:description" content="Every little idea can become something wonderful.">
+  <meta property="og:url" content="https://leo.fs.kg/">
+  <meta property="og:image" content="https://leo.fs.kg/assets/images/hero-collage.svg">
+  <meta name="theme-color" content="#FFFDF8">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/gallery.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-link" href="index.html" aria-label="LEO's World home">
+        <span class="brand-mark">L</span>
+        <span>LEO's World<small>A LUKC PROJECT</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu"
+              aria-expanded="false" aria-controls="siteNav"><span></span></button>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="artwork.html">Artwork</a>
+        <a href="creations.html">Creations</a>
+        <a href="moments.html">Moments</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy reveal">
+          <span class="eyebrow">A personal creative space</span>
+          <h1>A Little World of Creativity.</h1>
+          <p class="hero__lead">Every little idea can become something wonderful.</p>
+          <p class="hero__cn">这里收藏着我的绘画、手工作品、创意和成长中的小惊喜。</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="artwork.html">Explore Artwork</a>
+            <a class="btn btn--outline" href="about.html">Meet LEO</a>
+          </div>
+        </div>
+        <div class="hero__visual reveal">
+          <img src="assets/images/hero-collage.svg"
+               alt="A colourful collage of demo artwork placeholders" width="1200" height="720">
+          <span class="sticker sticker--one"><span class="sticker__dot"></span>made with imagination</span>
+          <span class="sticker sticker--two">little ideas, big fun</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Explore</span>
+            <h2>Four little corners</h2>
+          </div>
+          <p>画画、手工、小项目，还有值得记住的瞬间。</p>
+        </div>
+        <div class="category-grid">
+          <a class="category-card reveal" href="artwork.html">
+            <span class="category-card__icon" aria-hidden="true">🎨</span>
+            <h3>My Artwork</h3>
+            <p>绘画与艺术创作</p>
+            <span class="category-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card reveal" href="creations.html">
+            <span class="category-card__icon" aria-hidden="true">✂️</span>
+            <h3>My Creations</h3>
+            <p>手工与创意作品</p>
+            <span class="category-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card reveal" href="creations.html?category=building">
+            <span class="category-card__icon" aria-hidden="true">🧱</span>
+            <h3>My Little Projects</h3>
+            <p>积木、模型及其他创意项目</p>
+            <span class="category-card__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card reveal" href="moments.html">
+            <span class="category-card__icon" aria-hidden="true">💃</span>
+            <h3>My Moments</h3>
+            <p>舞蹈、才艺与成长瞬间</p>
+            <span class="category-card__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Handpicked</span>
+            <h2>Featured Works</h2>
+          </div>
+          <a class="section-link" href="artwork.html">See all artwork</a>
+        </div>
+        <div class="work-grid" id="featuredGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Just added</span>
+            <h2>Latest Updates</h2>
+          </div>
+          <p class="section__note">最近收进这个小世界的一些作品。</p>
+        </div>
+        <div class="work-grid" id="latestGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="note-card reveal">
+          <span class="eyebrow">A Little Note</span>
+          <h2>Hello from LEO</h2>
+          <p>I like making things, trying new colours and turning small ideas into something special.
+             This little corner is where those ideas live. It is still growing, just like me.</p>
+          <span class="note-card__sign">— LEO</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong>LEO's World</strong>
+        <p>A Little World of Creativity.</p>
+      </div>
+      <div class="site-footer__meta">
+        © LEO's World · A LUKC Project<br>
+        <a href="https://leo.fs.kg">leo.fs.kg</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>

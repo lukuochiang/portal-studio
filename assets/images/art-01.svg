@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-label="DEMO placeholder: Colour Study 01">
+  <rect width="960" height="720" fill="#FFFDF8"/>
+  <circle cx="288" cy="274" r="173" fill="#C98B61" opacity=".85"/><path d="M0 562 Q 240 396 480 547 T 960 504 V720 H0Z" fill="#F7E6D6"/><circle cx="710" cy="202" r="65" fill="#E5EFE2"/>
+  <rect x="866" y="16" width="76" height="28" rx="14" fill="#ffffff" opacity=".92"/>
+  <text x="904.0" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="#45413D">DEMO</text>
+  <text x="480" y="694" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" fill="#99918A" opacity=".9">Colour Study 01</text>
+</svg>

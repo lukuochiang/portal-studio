@@ -1,0 +1,84 @@
+{
+  "_demo": true,
+  "_notice": "DEMO DATA — 以下均为示例内容，并非 LEO 的真实作品或真实经历。请替换为经过筛选与隐私处理的真实素材。",
+  "items": [
+    {
+      "id": "cr-001",
+      "title": "Cardboard Castle",
+      "date": "2026-02-10",
+      "category": "paper-craft",
+      "cover": "assets/images/creation-01.svg",
+      "description": "A castle built from recycled cardboard and a lot of patience.",
+      "process": "Sketch, cut, fold, paint, repeat.",
+      "gallery": [
+        "assets/images/creation-01.svg",
+        "assets/images/creation-02.svg",
+        "assets/images/creation-03.svg"
+      ]
+    },
+    {
+      "id": "cr-002",
+      "title": "Little Brick House",
+      "date": "2025-12-28",
+      "category": "building",
+      "cover": "assets/images/creation-04.svg",
+      "description": "A tiny house with an imaginary garden.",
+      "process": "",
+      "gallery": [
+        "assets/images/creation-04.svg",
+        "assets/images/creation-05.svg"
+      ]
+    },
+    {
+      "id": "cr-003",
+      "title": "Painted Leaf Bookmark",
+      "date": "2026-03-16",
+      "category": "diy",
+      "cover": "assets/images/creation-06.svg",
+      "description": "Pressed leaves turned into bookmarks.",
+      "process": "Collect leaves, paint, dry, add a ribbon.",
+      "gallery": [
+        "assets/images/creation-06.svg",
+        "assets/images/creation-07.svg",
+        "assets/images/creation-08.svg"
+      ]
+    },
+    {
+      "id": "cr-004",
+      "title": "Moodboard Collage",
+      "date": "2025-10-09",
+      "category": "collage",
+      "cover": "assets/images/creation-09.svg",
+      "description": "Colours and pictures cut from old magazines.",
+      "process": "",
+      "gallery": [
+        "assets/images/creation-09.svg"
+      ]
+    },
+    {
+      "id": "cr-005",
+      "title": "Clay Mini Garden",
+      "date": "2026-01-25",
+      "category": "clay",
+      "cover": "assets/images/creation-10.svg",
+      "description": "A tiny garden made of soft clay.",
+      "process": "Shape, smooth, bake, paint.",
+      "gallery": [
+        "assets/images/creation-10.svg",
+        "assets/images/creation-11.svg"
+      ]
+    },
+    {
+      "id": "cr-006",
+      "title": "Starry Night Mobile",
+      "date": "2025-11-30",
+      "category": "diy",
+      "cover": "assets/images/creation-12.svg",
+      "description": "Paper stars hanging from a thin string.",
+      "process": "",
+      "gallery": [
+        "assets/images/creation-12.svg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "_demo": true,
+  "_notice": "DEMO DATA — 以下均为示例内容，并非 LEO 的真实作品或真实经历。请替换为经过筛选与隐私处理的真实素材。",
+  "items": [
+    {
+      "id": "mo-001",
+      "title": "A Little Dance",
+      "date": "2026-02-14",
+      "category": "dance",
+      "cover": "assets/images/moment-01.svg",
+      "description": "A short movement piece made up at home.",
+      "video": "",
+      "demo": true
+    },
+    {
+      "id": "mo-002",
+      "title": "First Piano Piece",
+      "date": "2025-12-20",
+      "category": "talent",
+      "cover": "assets/images/moment-02.svg",
+      "description": "A few bars learned by ear.",
+      "video": "",
+      "demo": true
+    },
+    {
+      "id": "mo-003",
+      "title": "Museum Day",
+      "date": "2026-04-06",
+      "category": "activity",
+      "cover": "assets/images/moment-03.svg",
+      "description": "A day looking at colours and shapes.",
+      "video": "",
+      "demo": true
+    },
+    {
+      "id": "mo-004",
+      "title": "Spring Picnic",
+      "date": "2026-03-29",
+      "category": "memory",
+      "cover": "assets/images/moment-04.svg",
+      "description": "",
+      "video": "",
+      "demo": true
+    }
+  ]
+}

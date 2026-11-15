@@ -1,0 +1,78 @@
+{
+  "_demo": true,
+  "_notice": "DEMO DATA — 以下均为示例内容，并非 LEO 的真实作品或真实经历。请替换为经过筛选与隐私处理的真实素材。",
+  "items": [
+    {
+      "id": "art-001",
+      "title": "Sunshine Garden",
+      "date": "2026-01-12",
+      "category": "painting",
+      "cover": "assets/images/art-01.svg",
+      "description": "Warm colours and a little imaginary garden.",
+      "featured": true
+    },
+    {
+      "id": "art-002",
+      "title": "Little Blue Boat",
+      "date": "2025-11-03",
+      "category": "watercolor",
+      "cover": "assets/images/art-02.svg",
+      "description": "A quiet afternoon on paper.",
+      "featured": true
+    },
+    {
+      "id": "art-003",
+      "title": "Rainbow Hills",
+      "date": "2026-02-18",
+      "category": "oil-pastel",
+      "cover": "assets/images/art-03.svg",
+      "description": "",
+      "featured": false
+    },
+    {
+      "id": "art-004",
+      "title": "My Favourite Tree",
+      "date": "2025-09-27",
+      "category": "colored-pencil",
+      "cover": "assets/images/art-04.svg",
+      "description": "A tree from a made-up place.",
+      "featured": false
+    },
+    {
+      "id": "art-005",
+      "title": "Doodle Day",
+      "date": "2026-03-05",
+      "category": "doodle",
+      "cover": "assets/images/art-05.svg",
+      "description": "",
+      "featured": false
+    },
+    {
+      "id": "art-006",
+      "title": "Ocean Dream",
+      "date": "2025-12-14",
+      "category": "painting",
+      "cover": "assets/images/art-06.svg",
+      "description": "Blue, green and a little bit of wonder.",
+      "featured": true
+    },
+    {
+      "id": "art-007",
+      "title": "Paper Flowers",
+      "date": "2026-04-02",
+      "category": "mixed",
+      "cover": "assets/images/art-07.svg",
+      "description": "",
+      "featured": false
+    },
+    {
+      "id": "art-008",
+      "title": "Weekend Colours",
+      "date": "2025-08-21",
+      "category": "drawing",
+      "cover": "assets/images/art-08.svg",
+      "description": "A slow weekend with colours.",
+      "featured": false
+    }
+  ]
+}

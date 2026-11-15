@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-label="DEMO placeholder: Process 08">
+  <rect width="960" height="720" fill="#FFFDF8"/>
+  <path d="M96 504 Q 336 144 576 446 T 941 288" fill="none" stroke="#E5EFE2" stroke-width="40" stroke-linecap="round"/><circle cx="250" cy="230" r="50" fill="#F7E6D6"/><circle cx="691" cy="518" r="36" fill="#E6EAF7"/>
+  <rect x="866" y="16" width="76" height="28" rx="14" fill="#ffffff" opacity=".92"/>
+  <text x="904.0" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5" fill="#45413D">DEMO</text>
+  <text x="480" y="694" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" fill="#99918A" opacity=".9">Process 08</text>
+</svg>
