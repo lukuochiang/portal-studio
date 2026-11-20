@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="手作面包卷">
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#fdfaf5"/><stop offset="1" stop-color="#f2e8d9"/>
+    <stop offset="0" stop-color="#fdf6ea"/><stop offset="1" stop-color="#f3e2cd"/>
   </linearGradient>
   <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#f2e8d9"/>
+    <stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#f3e2cd"/>
   </linearGradient>
   <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
     <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#8b5e3c" flood-opacity=".22"/>
   </filter>
 </defs>
 <rect width="1200" height="900" fill="url(#bg)"/>
-<circle cx="1008" cy="162" r="288" fill="#d9b99a" opacity=".28"/>
+<circle cx="1008" cy="162" r="288" fill="#f2a9a0" opacity=".28"/>
 <ellipse cx="600" cy="720" rx="360" ry="40" fill="#8b5e3c" opacity=".13"/>
 
 <g filter="url(#sh)">
-  <g fill="#f2e8d9" stroke="#8b5e3c" stroke-width="2" opacity=".9">
+  <g fill="#f3e2cd" stroke="#8b5e3c" stroke-width="2" opacity=".9">
     <circle cx="480" cy="500" r="95"/><circle cx="640" cy="520" r="105"/><circle cx="790" cy="480" r="85"/>
   </g>
-  <g fill="none" stroke="#fffdf9" stroke-width="6" opacity=".8">
+  <g fill="none" stroke="#fffaf3" stroke-width="6" opacity=".8">
     <path d="M430 500 q50 -40 100 0 M590 520 q50 -40 100 0 M745 480 q45 -35 90 0"/>
   </g>
 </g>

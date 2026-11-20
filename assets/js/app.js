@@ -149,6 +149,32 @@
   $$('[data-wechat-id]').forEach(function (el) { el.textContent = SITE.wechat.displayId || ''; });
   $$('img[data-wechat-qr]').forEach(function (img) { img.src = url(SITE.wechat.qrImage); });
 
+  /* ---------- 全屏浮动杯子蛋糕：随机位置/大小/速度，密度适中 ---------- */
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.querySelector('.cupcake-layer')) return;
+    var layer = document.createElement('div');
+    layer.className = 'cupcake-layer';
+    var count = window.innerWidth < 760 ? 7 : 12;
+    for (var i = 0; i < count; i++) {
+      var el = document.createElement('div');
+      el.className = 'cupcake';
+      var size = 28 + Math.random() * 36;
+      el.style.left = (4 + Math.random() * 92) + '%';
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.opacity = (0.25 + Math.random() * 0.35).toFixed(2);
+      el.style.animationDuration = (26 + Math.random() * 26).toFixed(1) + 's';
+      el.style.animationDelay = (-Math.random() * 40).toFixed(1) + 's';
+      var img = document.createElement('img');
+      img.src = url('assets/images/icons/cupcake.svg');
+      img.alt = '';
+      el.appendChild(img);
+      layer.appendChild(el);
+    }
+    document.body.appendChild(layer);
+  })();
+
   /* ---------- 滚动淡入：尊重 prefers-reduced-motion，不支持则保持可见 ---------- */
   (function () {
     if (!('IntersectionObserver' in window) || !window.matchMedia) return;
