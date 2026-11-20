@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://cake.fs.kg/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://cake.fs.kg/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://cake.fs.kg/products/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://cake.fs.kg/sweetness/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cake.fs.kg/products/birthday-cake/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cake.fs.kg/products/cream-cake/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cake.fs.kg/products/mousse-dessert/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cake.fs.kg/products/bread-bakery/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cake.fs.kg/products/seasonal-limited/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cake.fs.kg/products/custom-work/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cake.fs.kg/about/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cake.fs.kg/journal/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cake.fs.kg/journal/first-batch/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cake.fs.kg/journal/strawberry-season/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cake.fs.kg/journal/weekend-baking/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cake.fs.kg/journal/custom-notes/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cake.fs.kg/contact/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

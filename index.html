@@ -3,182 +3,215 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CAKE. — 甜屿 · A Little Taste of Happiness.</title>
-  <meta name="description" content="cake.fs.kg 甜屿：记录甜点、小确幸和一点点开心。A Little Taste of Happiness.">
-  <meta name="keywords" content="甜屿,CAKE,甜点,小确幸,蛋糕,草莓,手作甜点">
+  <title>甜屿 CAKE — 个人烘焙 · 私房甜品</title>
+  <meta name="description" content="甜屿 CAKE，个人烘焙与私房甜品。蛋糕、甜品、面包与烘焙作品展示，通过微信咨询定制与订购。">
   <meta name="theme-color" content="#fdf7ef">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="CAKE. 甜屿">
-  <meta property="og:title" content="CAKE. — 甜屿">
-  <meta property="og:description" content="A Little Taste of Happiness. 记录甜点、小确幸和一点点开心。">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="CAKE. — 甜屿">
-  <meta name="twitter:description" content="A Little Taste of Happiness.">
+  <meta property="og:site_name" content="甜屿 CAKE">
+  <meta property="og:title" content="甜屿 CAKE — 个人烘焙 · 私房甜品">
+  <meta property="og:description" content="甜屿 CAKE，个人烘焙与私房甜品。蛋糕、甜品、面包与烘焙作品展示，通过微信咨询定制与订购。">
+  <meta property="og:url" content="https://cake.fs.kg/">
+  <meta property="og:image" content="https://cake.fs.kg/assets/images/cake-berry.svg">
   <link rel="canonical" href="https://cake.fs.kg/">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="./favicon.ico" sizes="any">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>window.CAKE_BASE = '';</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
-
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./" aria-label="CAKE. 甜屿 首页">
-        <span class="brand-mark" aria-hidden="true">🍰</span>
-        <span class="brand-text">CAKE<span class="brand-dot">.</span><small>甜屿</small></span>
-      </a>
-      <nav class="nav" id="nav" aria-label="主导航">
-        <a href="#cakes">甜点库</a>
-        <a href="#surprise">今日甜度</a>
-        <a href="#about">关于</a>
-      </nav>
-      <div class="header-actions">
-        <button class="menu-btn" id="menuToggle" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
-      </div>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="甜屿 CAKE 首页"><img class="brand-logo" src="assets/images/logo.svg" alt="" width="40" height="40"><span class="brand-text"><strong>甜屿</strong><span>CAKE</span></span></a>
+      <nav class="nav" aria-label="主导航"><a href="index.html" data-icon="home">首页</a><a href="products/index.html" data-icon="works">作品</a><a href="sweetness/index.html" data-icon="sweetness">今日甜度</a><a href="about/index.html" data-icon="about">关于甜屿</a><a href="journal/index.html" data-icon="journal">甜屿日记</a><a href="contact/index.html" data-icon="contact">联系订购</a></nav>
+      <button class="menu-btn" type="button" data-menu-toggle aria-label="展开菜单" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" data-mobile-nav aria-label="移动端导航">
+      <a href="index.html" data-icon="home">首页</a><a href="products/index.html" data-icon="works">作品</a><a href="sweetness/index.html" data-icon="sweetness">今日甜度</a><a href="about/index.html" data-icon="about">关于甜屿</a><a href="journal/index.html" data-icon="journal">甜屿日记</a><a href="contact/index.html" data-icon="contact">联系订购</a>
+      <button class="btn btn-primary btn-sm" type="button" data-wechat>微信咨询</button>
+    </nav>
   </header>
-
-  <main id="main">
-    <section class="hero">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> SWEET LITTLE DAYS <span class="sep">/</span> 甜屿</p>
-          <h1>给今天，<br>加一点甜<span class="accent">.</span></h1>
-          <p class="slogan">A Little Taste of Happiness.</p>
-          <p class="lede">这里收藏甜点、小确幸，和那些值得被记住的一点点开心。不一定隆重，只要甜得刚刚好。</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#cakes">翻翻甜点库 <span aria-hidden="true">↓</span></a>
-            <a class="btn btn-ghost" href="#surprise">今天吃什么？</a>
-          </div>
-          <dl class="stats">
-            <div><dt>甜点记录</dt><dd id="statTotal">—</dd></div>
-            <div><dt>口味分类</dt><dd id="statCats">—</dd></div>
-            <div><dt>五星推荐</dt><dd id="statTop">—</dd></div>
-          </dl>
-        </div>
-
-        <aside class="hero-art" aria-label="草莓奶油蛋糕插画">
-          <svg class="cake-art" viewBox="0 0 420 340" role="img" aria-label="草莓奶油蛋糕插画" focusable="false">
-            <circle cx="214" cy="160" r="146" fill="var(--berry-soft)" opacity=".62"/>
-            <g fill="var(--berry)" opacity=".5">
-              <circle cx="74" cy="88" r="3.5"/><circle cx="340" cy="96" r="5"/>
-              <circle cx="358" cy="196" r="3"/><circle cx="62" cy="204" r="4.5"/>
-              <path d="M96 52 l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4-5.6 -5.6-2.4 5.6-2.4z"/>
-              <path d="M330 254 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8-4.2 -4.2-1.8 4.2-1.8z"/>
-            </g>
-            <ellipse cx="210" cy="284" rx="136" ry="18" fill="var(--cocoa)" opacity=".16"/>
-            <ellipse cx="210" cy="277" rx="136" ry="18" fill="var(--cream-2)"/>
-            <ellipse cx="210" cy="277" rx="112" ry="11" fill="var(--berry-soft)" opacity=".55"/>
-            <path d="M108 190 h204 v62 a102 14 0 0 1 -204 0 z" fill="var(--berry)"/>
-            <ellipse cx="210" cy="190" rx="102" ry="18" fill="var(--berry-hi)"/>
-            <path d="M108 190 c14 18 28 4 42 14 s28 -4 42 8 28 -10 42 2 28 -12 42 2 28 -14 36 -4 v-20 h-204 z" fill="var(--cream)"/>
-            <path d="M138 134 h144 v44 a72 12 0 0 1 -144 0 z" fill="var(--berry-hi)"/>
-            <ellipse cx="210" cy="134" rx="72" ry="14" fill="var(--berry)"/>
-            <path d="M138 134 c12 14 24 2 36 10 s24 -4 36 6 24 -8 36 4 24 -10 36 0 v-14 h-144 z" fill="var(--cream)"/>
-            <circle cx="180" cy="122" r="14" fill="var(--cream)"/>
-            <circle cx="210" cy="114" r="17" fill="var(--cream)"/>
-            <circle cx="240" cy="122" r="14" fill="var(--cream)"/>
-            <g transform="translate(210 94)">
-              <path d="M0 -14 C14 -14 20 -4 18 6 C16 16 8 22 0 24 C-8 22 -16 16 -18 6 C-20 -4 -14 -14 0 -14z" fill="var(--berry)"/>
-              <path d="M-12 -12 l-6 -8 8 3 4 -9 4 9 8 -3 -6 8z" fill="var(--leaf)"/>
-              <g fill="var(--cream)" opacity=".85">
-                <circle cx="-7" cy="-2" r="1.4"/><circle cx="3" cy="-5" r="1.4"/><circle cx="9" cy="2" r="1.4"/>
-                <circle cx="-4" cy="8" r="1.4"/><circle cx="5" cy="11" r="1.4"/>
-              </g>
-            </g>
-          </svg>
-          <p class="art-caption">made with <span aria-label="爱心">♥</span> and a little sugar</p>
-        </aside>
+<main>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">TIANYU CAKE · 个人烘焙 / 私房甜品</p>
+        <h1>甜屿 <span>CAKE</span></h1>
+        <p class="tagline">A Little Island of Sweetness</p>
+        <p class="intro">个人烘焙工作室 · 蛋糕 / 甜品 / 面包 · 按预约制作。</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#featured">探索甜屿作品 ↓</a><button class="btn btn-outline" type="button" data-wechat>微信咨询</button></div>
       </div>
-    </section>
-
-    <section class="section" id="cakes">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">THE SWEET LIST <span class="sep">/</span> 甜点库</p>
-            <h2>值得再来一次的<span class="accent">甜</span></h2>
-          </div>
-          <p class="section-note">按分类翻，或者搜一个名字。</p>
-        </div>
-
-        <div class="toolbar">
-          <div class="filters" id="catFilters" aria-label="按分类筛选"></div>
-          <div class="tools">
-            <label class="field search-field">
-              <svg class="field-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-              <input id="search" type="search" placeholder="搜甜点、口味、标签" autocomplete="off" aria-label="搜索甜点">
-            </label>
-            <label class="field sort-field">
-              <select id="sort" aria-label="排序方式">
-                <option value="new">最新记录</option>
-                <option value="old">最早记录</option>
-                <option value="rating">评分最高</option>
-                <option value="name">名称排序</option>
-              </select>
-            </label>
-          </div>
-        </div>
-
-        <div class="result-bar"><span id="resultCount">—</span><button class="reset-btn" id="reset" type="button">重置筛选</button></div>
-        <div class="cake-grid" id="cakeList"></div>
-        <div class="empty" id="empty" hidden>
-          <span aria-hidden="true">🍽️</span>
-          <p>没有找到这份甜。</p>
-          <p class="empty-sub">换个词，或者重置筛选再试试。</p>
-        </div>
+      <div class="hero-art">
+        <img src="assets/images/cake-berry.svg" alt="甜屿 CAKE 莓果生日蛋糕">
+        <div class="hero-badge"><p class="eyebrow">Handmade</p><p class="serif">每日限量 · 按预约制作</p></div>
       </div>
-    </section>
-
-    <section class="section surprise" id="surprise">
-      <div class="wrap surprise-inner">
-        <div class="surprise-copy">
-          <p class="eyebrow">TODAY'S TREAT <span class="sep">/</span> 今日甜度</p>
-          <h2>选择困难？<br>让甜点替你决定。</h2>
-          <p class="section-note">点一下按钮，从记录里随机挑一份今天的甜。</p>
-          <button class="btn btn-primary" id="surpriseBtn" type="button">给我一点甜 <span aria-hidden="true">🍰</span></button>
-        </div>
-        <div class="surprise-card" id="surpriseCard" aria-live="polite">
-          <p class="surprise-hint">还没有抽取 · 点左边按钮试试</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section about" id="about">
-      <div class="wrap about-grid">
-        <div>
-          <p class="eyebrow">ABOUT THIS SITE <span class="sep">/</span> 关于</p>
-          <h2>小小的甜，<br>也算数。</h2>
-        </div>
-        <div class="about-copy">
-          <p><strong>甜屿</strong> 是 CAKE. 的一块小地方，用来记录吃过的甜点、做过的小尝试，和那些让日子变轻一点的瞬间。</p>
-          <p>这里没有评测排名，也没有必须打卡的清单。甜不甜、开不开心，自己说了算。所有内容都是静态数据，没有统计、没有追踪、不需要登录。</p>
-          <p>如果你想聊聊甜点，或者发现这里写错了什么，写信到 <a id="mailLink" href="mailto:lukc@v.cd">lukc@v.cd</a>。</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>© <span id="year">2026</span> Kuochiang.Lu</span>
-      <span class="footer-sep">·</span>
-      <span id="footerHost">cake.fs.kg</span>
-      <span class="footer-sep">·</span>
-      <a id="footerMail" href="mailto:lukc@v.cd">lukc@v.cd</a>
     </div>
-  </footer>
+  </section>
 
-  <div class="modal" id="modal" hidden>
-    <div class="modal-backdrop" data-close aria-hidden="true"></div>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" type="button" aria-label="关闭详情">×</button>
-      <div id="modalBody"></div>
+  <section class="section">
+    <div class="container grid grid-about">
+      <div><p class="eyebrow">About Tianyu</p><h2 class="section-title">把喜欢的事，<br>认真做下去。</h2></div>
+      <div class="lead-text">
+        <p>甜屿是一间个人烘焙工作室。这里没有复杂的菜单，也没有夸张的故事，只有蛋糕、甜品和面包，以及一遍遍被调整过的配方。</p>
+        <p>我们相信好的甜点应该是亲和的：不过分甜，不追求噱头，能在一口之后留下清楚的味道。制作过程尽量手工完成，按预约安排新鲜制作。</p>
+        <a class="text-brand" href="about/index.html">了解甜屿 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="featured">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Selected Works</p><h2 class="section-title">精选作品</h2></div><a href="products/index.html">查看全部作品 →</a></div>
+      <div class="grid grid-featured">      <article class="card product-card" data-filter-item="birthday">
+        <a class="thumb" href="products/birthday-cake/index.html">
+          <img data-asset="assets/images/cake-berry.svg" alt="莓果生日蛋糕示意图" loading="lazy">
+          <span class="cat-tag">生日蛋糕</span>
+        </a>
+        <div class="body">
+          <a href="products/birthday-cake/index.html"><h3>莓果生日蛋糕</h3></a>
+          <p class="en">Berry Celebration Cake</p>
+          <p class="desc">松软的香草海绵胚，夹层是新鲜莓果与轻奶油。适合生日与纪念日，整体风格简洁，可按需求调整装饰。</p>
+          <div class="meta">
+            <div><p class="price-label">参考价格</p><p class="price">¥ 288 起</p></div>
+            <div class="links"><a href="products/birthday-cake/index.html">查看详情</a><button type="button" data-wechat data-product="莓果生日蛋糕">微信咨询</button></div>
+          </div>
+        </div>
+      </article>      <article class="card product-card" data-filter-item="cream">
+        <a class="thumb" href="products/cream-cake/index.html">
+          <img data-asset="assets/images/cake-cream.svg" alt="香草奶油蛋糕示意图" loading="lazy">
+          <span class="cat-tag">奶油蛋糕</span>
+        </a>
+        <div class="body">
+          <a href="products/cream-cake/index.html"><h3>香草奶油蛋糕</h3></a>
+          <p class="en">Vanilla Cream Cake</p>
+          <p class="desc">以香草籽奶油为主角，口感轻盈不厚重。适合作为下午茶或小型聚会的甜点。</p>
+          <div class="meta">
+            <div><p class="price-label">参考价格</p><p class="price">¥ 198 起</p></div>
+            <div class="links"><a href="products/cream-cake/index.html">查看详情</a><button type="button" data-wechat data-product="香草奶油蛋糕">微信咨询</button></div>
+          </div>
+        </div>
+      </article>      <article class="card product-card" data-filter-item="mousse">
+        <a class="thumb" href="products/mousse-dessert/index.html">
+          <img data-asset="assets/images/mousse-cocoa.svg" alt="可可慕斯杯示意图" loading="lazy">
+          <span class="cat-tag">慕斯与甜品</span>
+        </a>
+        <div class="body">
+          <a href="products/mousse-dessert/index.html"><h3>可可慕斯杯</h3></a>
+          <p class="en">Cocoa Mousse Cup</p>
+          <p class="desc">黑巧克力与淡奶油打成口感绵密的慕斯，底部配一层可可碎。冷藏后风味更佳。</p>
+          <div class="meta">
+            <div><p class="price-label">参考价格</p><p class="price">¥ 38 / 杯</p></div>
+            <div class="links"><a href="products/mousse-dessert/index.html">查看详情</a><button type="button" data-wechat data-product="可可慕斯杯">微信咨询</button></div>
+          </div>
+        </div>
+      </article>      <article class="card product-card" data-filter-item="bread">
+        <a class="thumb" href="products/bread-bakery/index.html">
+          <img data-asset="assets/images/bread-toast.svg" alt="海盐奶香吐司示意图" loading="lazy">
+          <span class="cat-tag">面包与烘焙</span>
+        </a>
+        <div class="body">
+          <a href="products/bread-bakery/index.html"><h3>海盐奶香吐司</h3></a>
+          <p class="en">Sea Salt Milk Toast</p>
+          <p class="desc">慢揉出膜的山形吐司，加入少量海盐提味。适合早餐与手作三明治。</p>
+          <div class="meta">
+            <div><p class="price-label">参考价格</p><p class="price">¥ 48 / 条</p></div>
+            <div class="links"><a href="products/bread-bakery/index.html">查看详情</a><button type="button" data-wechat data-product="海盐奶香吐司">微信咨询</button></div>
+          </div>
+        </div>
+      </article></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Categories</p><h2 class="section-title">想找哪一种甜？</h2></div></div>
+      <div class="grid grid-3">      <a class="card category-card" href="products/index.html"><h3>生日蛋糕</h3><p>查看相关作品 →</p></a>      <a class="card category-card" href="products/index.html"><h3>奶油蛋糕</h3><p>查看相关作品 →</p></a>      <a class="card category-card" href="products/index.html"><h3>慕斯与甜品</h3><p>查看相关作品 →</p></a>      <a class="card category-card" href="products/index.html"><h3>面包与烘焙</h3><p>查看相关作品 →</p></a>      <a class="card category-card" href="products/index.html"><h3>节日限定</h3><p>查看相关作品 →</p></a>      <a class="card category-card" href="products/index.html"><h3>定制作品</h3><p>查看相关作品 →</p></a></div>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Our Approach</p><h2 class="section-title">制作理念</h2></div></div>
+      <div class="grid grid-4">      <div class="philosophy-item"><p class="num">01</p><h3 class="serif">原材料</h3><p>选择看得懂的原料，不堆砌复杂名词。季节性的水果按当时状态调整。</p></div>      <div class="philosophy-item"><p class="num">02</p><h3 class="serif">手工制作</h3><p>从称量、搅拌到整形，大部分步骤由双手完成。保留手作痕迹。</p></div>      <div class="philosophy-item"><p class="num">03</p><h3 class="serif">新鲜制作</h3><p>按预约安排制作，尽量让每一份甜点在合适的时间被吃掉。</p></div>      <div class="philosophy-item"><p class="num">04</p><h3 class="serif">品质与细节</h3><p>在意切面的整齐、奶油的厚薄和包装的稳妥，这些细节同样是味道的一部分。</p></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><p class="eyebrow">Journal</p><h2 class="section-title">甜屿日记</h2></div><a href="journal/index.html">阅读全部日记 →</a></div>
+      <div class="grid grid-3">      <a class="card journal-card" data-filter-item="日常" href="journal/first-batch/index.html">
+        <div class="thumb"><img data-asset="assets/images/journal-first.svg" alt="第一批小甜点，终于摆好了示意图" loading="lazy"></div>
+        <div class="body">
+          <p class="meta">日常 · 2026-11-18</p>
+          <h3>第一批小甜点，终于摆好了</h3>
+          <p>把工作台擦干净，把第一批杯子摆整齐。甜屿从一个安静的念头，变成了可以闻见黄油香的地方。</p>
+        </div>
+      </a>      <a class="card journal-card" data-filter-item="新品" href="journal/strawberry-season/index.html">
+        <div class="thumb"><img data-asset="assets/images/journal-strawberry.svg" alt="草莓季，蛋糕里留一点酸甜示意图" loading="lazy"></div>
+        <div class="body">
+          <p class="meta">新品 · 2026-11-12</p>
+          <h3>草莓季，蛋糕里留一点酸甜</h3>
+          <p>当季草莓成熟的时候，甜度不需要太满。留一点果酸，奶油才有地方呼吸。</p>
+        </div>
+      </a>      <a class="card journal-card" data-filter-item="制作" href="journal/weekend-baking/index.html">
+        <div class="thumb"><img data-asset="assets/images/journal-baking.svg" alt="周末烘焙：吐司出炉的三个瞬间示意图" loading="lazy"></div>
+        <div class="body">
+          <p class="meta">制作 · 2026-11-05</p>
+          <h3>周末烘焙：吐司出炉的三个瞬间</h3>
+          <p>吐司最迷人的时候，是还在烤箱里慢慢长高的那二十分钟。</p>
+        </div>
+      </a></div>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container grid grid-split">
+      <div>
+        <p class="eyebrow">Wechat Order</p>
+        <h2 class="section-title">微信咨询，<br>慢慢聊清楚。</h2>
+        <p class="lead-text" style="margin-top:20px">第一版通过微信人工沟通与接单。你可以带着想做的日期、尺寸和口味想法来找我，我们一起把方案定下来。</p>
+        <button class="btn btn-primary" type="button" data-wechat style="margin-top:28px">扫码添加微信</button>
+      </div>
+      <div class="wechat-box"><img data-wechat-qr src="assets/images/wechat-qr.svg" alt="甜屿 CAKE 微信二维码"></div>
+    </div>
+  </section>
+</main>
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><strong>甜屿</strong><span>CAKE</span></a>
+        <p>个人烘焙工作室 · 蛋糕 / 甜品 / 面包 · 按预约制作。</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul><li><a href="index.html">首页</a></li><li><a href="products/index.html">作品</a></li><li><a href="sweetness/index.html">今日甜度</a></li><li><a href="about/index.html">关于甜屿</a></li><li><a href="journal/index.html">甜屿日记</a></li><li><a href="contact/index.html">联系订购</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>每日 10:00 – 20:00</p>
+        <button class="btn btn-outline btn-sm" type="button" data-wechat style="margin-top:12px">微信咨询</button>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container">
+      <span>© <span data-year>2026</span> 甜屿 CAKE</span><span>By Kuochiang.Lu</span>
+    </div></div>
+  </footer>
+  <div class="modal" data-wechat-modal hidden role="dialog" aria-modal="true" aria-labelledby="wechat-title">
+    <div class="modal-backdrop" data-wechat-backdrop></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-wechat-close aria-label="关闭">×</button>
+      <p class="eyebrow">Wechat Consult</p>
+      <h2 id="wechat-title" class="serif">微信咨询</h2>
+      <p class="hint">请用微信扫描下方二维码添加好友，沟通产品、日期与定制需求。</p>
+      <div class="modal-qr"><img data-wechat-qr src="assets/images/wechat-qr.svg" alt="甜屿 CAKE 微信二维码"></div>
+      <div class="modal-id">
+        <div><p class="label">微信号</p><p class="id" data-wechat-id>TianyuCake_Demo</p></div>
+        <button class="btn btn-outline btn-sm" type="button" data-copy-wechat>复制</button>
+      </div>
+      <p class="modal-note" data-wechat-context>添加时请备注产品名称或「甜屿咨询」。</p>
+      <button class="btn btn-primary modal-ok" type="button" data-wechat-ok>好的</button>
     </div>
   </div>
-
-  <script src="./data.js"></script>
-  <script src="./app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
