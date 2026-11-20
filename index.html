@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAKE. — 甜屿 · A Little Taste of Happiness.</title>
+  <meta name="description" content="cake.fs.kg 甜屿：记录甜点、小确幸和一点点开心。A Little Taste of Happiness.">
+  <meta name="keywords" content="甜屿,CAKE,甜点,小确幸,蛋糕,草莓,手作甜点">
+  <meta name="theme-color" content="#fdf7ef">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CAKE. 甜屿">
+  <meta property="og:title" content="CAKE. — 甜屿">
+  <meta property="og:description" content="A Little Taste of Happiness. 记录甜点、小确幸和一点点开心。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="CAKE. — 甜屿">
+  <meta name="twitter:description" content="A Little Taste of Happiness.">
+  <link rel="canonical" href="https://cake.fs.kg/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="CAKE. 甜屿 首页">
+        <span class="brand-mark" aria-hidden="true">🍰</span>
+        <span class="brand-text">CAKE<span class="brand-dot">.</span><small>甜屿</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="主导航">
+        <a href="#cakes">甜点库</a>
+        <a href="#surprise">今日甜度</a>
+        <a href="#about">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button class="menu-btn" id="menuToggle" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> SWEET LITTLE DAYS <span class="sep">/</span> 甜屿</p>
+          <h1>给今天，<br>加一点甜<span class="accent">.</span></h1>
+          <p class="slogan">A Little Taste of Happiness.</p>
+          <p class="lede">这里收藏甜点、小确幸，和那些值得被记住的一点点开心。不一定隆重，只要甜得刚刚好。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cakes">翻翻甜点库 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#surprise">今天吃什么？</a>
+          </div>
+          <dl class="stats">
+            <div><dt>甜点记录</dt><dd id="statTotal">—</dd></div>
+            <div><dt>口味分类</dt><dd id="statCats">—</dd></div>
+            <div><dt>五星推荐</dt><dd id="statTop">—</dd></div>
+          </dl>
+        </div>
+
+        <aside class="hero-art" aria-label="草莓奶油蛋糕插画">
+          <svg class="cake-art" viewBox="0 0 420 340" role="img" aria-label="草莓奶油蛋糕插画" focusable="false">
+            <circle cx="214" cy="160" r="146" fill="var(--berry-soft)" opacity=".62"/>
+            <g fill="var(--berry)" opacity=".5">
+              <circle cx="74" cy="88" r="3.5"/><circle cx="340" cy="96" r="5"/>
+              <circle cx="358" cy="196" r="3"/><circle cx="62" cy="204" r="4.5"/>
+              <path d="M96 52 l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4-5.6 -5.6-2.4 5.6-2.4z"/>
+              <path d="M330 254 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8-4.2 -4.2-1.8 4.2-1.8z"/>
+            </g>
+            <ellipse cx="210" cy="284" rx="136" ry="18" fill="var(--cocoa)" opacity=".16"/>
+            <ellipse cx="210" cy="277" rx="136" ry="18" fill="var(--cream-2)"/>
+            <ellipse cx="210" cy="277" rx="112" ry="11" fill="var(--berry-soft)" opacity=".55"/>
+            <path d="M108 190 h204 v62 a102 14 0 0 1 -204 0 z" fill="var(--berry)"/>
+            <ellipse cx="210" cy="190" rx="102" ry="18" fill="var(--berry-hi)"/>
+            <path d="M108 190 c14 18 28 4 42 14 s28 -4 42 8 28 -10 42 2 28 -12 42 2 28 -14 36 -4 v-20 h-204 z" fill="var(--cream)"/>
+            <path d="M138 134 h144 v44 a72 12 0 0 1 -144 0 z" fill="var(--berry-hi)"/>
+            <ellipse cx="210" cy="134" rx="72" ry="14" fill="var(--berry)"/>
+            <path d="M138 134 c12 14 24 2 36 10 s24 -4 36 6 24 -8 36 4 24 -10 36 0 v-14 h-144 z" fill="var(--cream)"/>
+            <circle cx="180" cy="122" r="14" fill="var(--cream)"/>
+            <circle cx="210" cy="114" r="17" fill="var(--cream)"/>
+            <circle cx="240" cy="122" r="14" fill="var(--cream)"/>
+            <g transform="translate(210 94)">
+              <path d="M0 -14 C14 -14 20 -4 18 6 C16 16 8 22 0 24 C-8 22 -16 16 -18 6 C-20 -4 -14 -14 0 -14z" fill="var(--berry)"/>
+              <path d="M-12 -12 l-6 -8 8 3 4 -9 4 9 8 -3 -6 8z" fill="var(--leaf)"/>
+              <g fill="var(--cream)" opacity=".85">
+                <circle cx="-7" cy="-2" r="1.4"/><circle cx="3" cy="-5" r="1.4"/><circle cx="9" cy="2" r="1.4"/>
+                <circle cx="-4" cy="8" r="1.4"/><circle cx="5" cy="11" r="1.4"/>
+              </g>
+            </g>
+          </svg>
+          <p class="art-caption">made with <span aria-label="爱心">♥</span> and a little sugar</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="cakes">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">THE SWEET LIST <span class="sep">/</span> 甜点库</p>
+            <h2>值得再来一次的<span class="accent">甜</span></h2>
+          </div>
+          <p class="section-note">按分类翻，或者搜一个名字。</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="catFilters" aria-label="按分类筛选"></div>
+          <div class="tools">
+            <label class="field search-field">
+              <svg class="field-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+              <input id="search" type="search" placeholder="搜甜点、口味、标签" autocomplete="off" aria-label="搜索甜点">
+            </label>
+            <label class="field sort-field">
+              <select id="sort" aria-label="排序方式">
+                <option value="new">最新记录</option>
+                <option value="old">最早记录</option>
+                <option value="rating">评分最高</option>
+                <option value="name">名称排序</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="result-bar"><span id="resultCount">—</span><button class="reset-btn" id="reset" type="button">重置筛选</button></div>
+        <div class="cake-grid" id="cakeList"></div>
+        <div class="empty" id="empty" hidden>
+          <span aria-hidden="true">🍽️</span>
+          <p>没有找到这份甜。</p>
+          <p class="empty-sub">换个词，或者重置筛选再试试。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surprise" id="surprise">
+      <div class="wrap surprise-inner">
+        <div class="surprise-copy">
+          <p class="eyebrow">TODAY'S TREAT <span class="sep">/</span> 今日甜度</p>
+          <h2>选择困难？<br>让甜点替你决定。</h2>
+          <p class="section-note">点一下按钮，从记录里随机挑一份今天的甜。</p>
+          <button class="btn btn-primary" id="surpriseBtn" type="button">给我一点甜 <span aria-hidden="true">🍰</span></button>
+        </div>
+        <div class="surprise-card" id="surpriseCard" aria-live="polite">
+          <p class="surprise-hint">还没有抽取 · 点左边按钮试试</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">ABOUT THIS SITE <span class="sep">/</span> 关于</p>
+          <h2>小小的甜，<br>也算数。</h2>
+        </div>
+        <div class="about-copy">
+          <p><strong>甜屿</strong> 是 CAKE. 的一块小地方，用来记录吃过的甜点、做过的小尝试，和那些让日子变轻一点的瞬间。</p>
+          <p>这里没有评测排名，也没有必须打卡的清单。甜不甜、开不开心，自己说了算。所有内容都是静态数据，没有统计、没有追踪、不需要登录。</p>
+          <p>如果你想聊聊甜点，或者发现这里写错了什么，写信到 <a id="mailLink" href="mailto:lukc@v.cd">lukc@v.cd</a>。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Kuochiang.Lu</span>
+      <span class="footer-sep">·</span>
+      <span id="footerHost">cake.fs.kg</span>
+      <span class="footer-sep">·</span>
+      <a id="footerMail" href="mailto:lukc@v.cd">lukc@v.cd</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close aria-hidden="true"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭详情">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
