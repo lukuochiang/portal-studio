@@ -19,6 +19,9 @@
 - **数据驱动**：作品全部从 JSON 读取，标题与说明支持中英双语
 - **真实交互**：分类/年份筛选、大图灯箱、作品详情与过程图、视频隐私占位、移动菜单、返回顶部、滚动淡入
 - **响应式**：桌面 / 平板 / 手机三档适配，图片懒加载，无第三方依赖
+- **完整图标**：`assets/images/favicon.svg` + `favicon.ico`（16/32/48/64/128/256 多尺寸），10 个双语页面均以两条 `<link rel="icon">` 声明
+- **统一署名**：全部页面页脚为 `© 2026 Kuochiang.Lu · A LUKC Project`，并提供 `leo.fs.kg` 与 `lukc@v.cd` 联系入口
+- **标题排版**：主标题与内页标题启用 `text-wrap: balance`，中文标题换行更自然
 
 ## 目录结构
 
@@ -43,7 +46,7 @@ leo/
 │   │   ├── data.js          # 读取 JSON（file:// 时回退到 bundle.js）
 │   │   ├── app.js           # 导航、动画、各页面渲染
 │   │   └── gallery.js       # 大图预览、作品详情、视频弹层
-│   ├── images/              # 作品/封面图片（当前为 DEMO 占位图）
+│   ├── images/              # 作品/封面图片（当前为 DEMO 占位图）+ favicon.svg / favicon.ico
 │   └── videos/              # 处理后公开视频（当前为空，见 .gitkeep）
 └── data/
     ├── artwork.json
@@ -187,6 +190,6 @@ python3 tools/sync-data.py
 
 ## 已完成 / 待完成
 
-**已完成**：双语路径与切换、三态主题、视觉换肤、5 个页面 × 2 种语言、JSON 双语渲染、全部交互、响应式、SEO 与 Open Graph、DEMO 占位图与隐私提示。
+**已完成**：双语路径与切换、三态主题、视觉换肤、5 个页面 × 2 种语言、JSON 双语渲染、全部交互、响应式、SEO 与 Open Graph、DEMO 占位图与隐私提示；本轮补充 `favicon.ico` 多尺寸图标并在 10 个双语页面统一声明、页脚统一为 `© 2026 Kuochiang.Lu · A LUKC Project` 并加入 `lukc@v.cd`、标题启用 `text-wrap: balance` 改善中文换行。
 
 **待完成（需要真实素材后）**：替换 DEMO 图片与示例文案、加入经过隐私处理的公开视频、绑定 Vercel 域名并验证线上访问（**本项目未执行部署，不宣称上线成功**）。
