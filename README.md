@@ -53,8 +53,9 @@ python3 -m http.server 8000
 - **产品**：`CAKE_PRODUCTS`。新增产品后复制一个 `products/<id>/index.html` 目录并改内容，同时更新 `products/index.html`、首页精选与 `sitemap.xml`。
 - **文章**：`CAKE_POSTS`。新增同理。
 - **今日甜度**：推荐结果按当天日期从 `CAKE_PRODUCTS` 固定抽取，小记来自 `CAKE_SWEETNESS_NOTES`；点「换一款看看」临时浏览其他作品，刷新后回到当天推荐。
-- **图片**：`assets/images/`，其中 `logo.svg` 为左上角品牌图标；换真实照片时保持文件名不变即可，无需改页面结构。
-- **配色**：`assets/css/style.css` 顶部的 CSS 变量。奶油白 `#fdf7ef`、奶杏 `#f3e2cd`、柔雾粉 `#e8b3c2`、焦糖奶茶 `#8b5e3c`，正文 `#6b4529`。无深色模式。
+- **图片**：`assets/images/`，其中 `logo.svg` 为左上角品牌图标；`assets/images/icons/` 为全站线性图标。当前产品与日记图为本地 SVG 示意图，换真实作品照时保持文件名不变即可，无需改页面结构；产品页已有主图 + `gallery` 细节图位（`data.js` 的 `cover` / `gallery`），可再补场景图。
+- **配色**：`assets/css/style.css` 顶部 CSS 变量。主背景奶油白 `#fdf7ef`，产品区以香槟米 `#f3e2cd` 与奶油白交替；裸粉 `#e8b3c2` 仅作标签 / 装饰小面积使用；浅焦糖 `#8b5e3c` 用于按钮、链接与强调；深咖棕 `#6b4529` 仅用于标题正文。无荧光色、饱和亮粉与金属渐变，无深色模式。
+- **字体**：`assets/css/style.css` 顶部 `--sans` / `--serif` / `--num`。中文正文 Noto Sans SC（回退苹方 / 微软雅黑），中文品牌名与标题 Noto Serif SC（回退宋体），英文品牌名与小标题 Cormorant Garamond，数字与价格 Inter。全部用系统字体栈实现，无外部字体文件与 CDN。
 
 ## 微信咨询
 
