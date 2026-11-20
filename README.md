@@ -8,7 +8,7 @@
 - **中转引导**：票券内明确写出目的地 `opcquan.com`，主 CTA「前往 OPC圈」是渐变按钮（带箭头滑动反馈），带 `rel="noopener noreferrer"`。
 - **一键复制**：路线时间线两端分别可复制当前访问域名与官网完整地址；`navigator.clipboard` 不可用时回退到 `execCommand`，结果由 toast 提示；受限环境（如 `file://`）降级为「浏览器限制了自动复制，地址：…」直接展示完整地址。
 - **动态域名**：`window.location.hostname` 写入路线里的 `#hostname`，适合绑定任意域名做中转。
-- **三态主题**：跟随系统 / 日间 / 夜间，选择存 `localStorage`，联动 `theme-color`；三块变量（`:root` / `:root[data-theme="dark"]` / `prefers-color-scheme` 回退）完全对称。
+- **三态主题**：跟随系统 / 日间 / 夜间，显示器 / 太阳 / 月亮图标，选择存 `localStorage('opc.theme')`（旧的 `theme` 键会自动迁移），联动 `theme-color`；`data-theme-choice` 记选择、`data-theme` 记实际生效主题，三块变量（`:root` / `:root[data-theme="dark"]` / `prefers-color-scheme` 回退）完全对称。
 - **技术细节**：`preconnect` / `dns-prefetch` 预连官网、OG / Twitter 元数据、`focus-visible` 与 `aria-label`、`main[aria-labelledby]`、路线为 `role="group"`、toast 为 `aria-live` 区域；背景装饰是静态径向渐变与网格（无 `blur()`、无常驻 `will-change`），只有状态胶囊的呼吸点与 hover 有动效，`prefers-reduced-motion` 下关闭；标题、说明与页脚长文案用 `text-wrap: balance` / `pretty` 均衡换行。
 - 零依赖、零构建，直接双击 `index.html` 即可打开（此时 `hostname` 为空，路线 FROM 行保留占位 `opcquan.com`，属预期）。
 
@@ -18,6 +18,7 @@
 opc/
 ├── index.html   # 单文件页面（内联 CSS / JS）
 ├── favicon.svg
+├── favicon.ico  # 16/32/48/64/128/256 多尺寸
 └── README.md
 ```
 
@@ -36,7 +37,8 @@ python3 -m http.server 8000
 - 配色：`:root`、`:root[data-theme="dark"]` 与 `prefers-color-scheme` 回退块里的 `--bg` 渐变、`--accent`、`--panel` / `--panel-alt` / `--notch` / `--shadow`、`--cta` / `--cta-fg` 与 `--grid`；**三处变量块需保持一致**。
 - 背景装饰：`.backdrop::before`（网格遮罩）/ `.backdrop::after`（斜向色带）/ `.glow--orange|amber|soft`（同心圆环与色斑）。
 - 版面与交互：`.topbar`、`.route` / `.stop`、`.card` / `.card__top` / `.card__cut` / `.dest` / `.cta` / `.copy-btn` / `.toast`；复制逻辑在 body 末尾最后一个 `<script>`（`copyTarget` / `copyHost` / `toast()`）。
-- SEO 注意：`<link rel="canonical">` 目前指向官网（把权重交给官网），而 `<meta name="robots">` 是 `index,follow`，两者语义上存在张力。若希望中转域名本身被索引，把 canonical 改成自身 URL；若明确只做中转，把 robots 改成 `noindex,follow`。
+- SEO：`<link rel="canonical">` 指向官网（把权重交给官网），`<meta name="robots">` 为 `noindex,follow`，明确本页只做中转、不单独参与索引。若希望中转域名本身被索引，需同时把 canonical 改成自身 URL、robots 改成 `index,follow`。
+- 主题键：`opc.theme`（旧 `theme` 值会自动迁移）；图标由 `data-theme-choice` 控制，实际主题写入 `data-theme`。
 
 ## 部署
 

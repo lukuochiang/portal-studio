@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OPC圈 · 中转入口</title>
   <meta name="description" content="OPC圈中转入口：从当前域名前往 OPC圈官网 opcquan.com，让独自在跑的创业者，找到属于自己的城市、圈子和同路人。">
-  <meta name="robots" content="index,follow">
+  <meta name="robots" content="noindex,follow">
   <meta name="theme-color" content="#fff7ed" id="theme-color">
 
   <link rel="canonical" href="https://www.opcquan.com/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="preconnect" href="https://www.opcquan.com" crossorigin>
   <link rel="dns-prefetch" href="//www.opcquan.com">
 
@@ -282,13 +283,11 @@
       fill: none;
     }
 
-    .theme-toggle .icon-system { display: block; }
+    .theme-toggle .theme-ico { display: none; }
 
-    html[data-theme="light"] .icon-system,
-    html[data-theme="dark"] .icon-system { display: none; }
-
-    html[data-theme="light"] .icon-light,
-    html[data-theme="dark"] .icon-dark { display: block; }
+    html[data-theme-choice="system"] .theme-ico--system,
+    html[data-theme-choice="light"] .theme-ico--light,
+    html[data-theme-choice="dark"] .theme-ico--dark { display: block; }
 
     /* ---------- 主体：左叙事 / 右票券 ---------- */
 
@@ -683,10 +682,15 @@
   <script>
     (function () {
       try {
-        var v = localStorage.getItem('theme');
-        if (v === 'light' || v === 'dark') {
-          document.documentElement.setAttribute('data-theme', v);
+        var v = localStorage.getItem('opc.theme');
+        if (!v) {
+          v = localStorage.getItem('theme') || 'system';
+          if (v === 'light' || v === 'dark') localStorage.setItem('opc.theme', v);
         }
+        var choice = (v === 'light' || v === 'dark') ? v : 'system';
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme-choice', choice);
+        document.documentElement.setAttribute('data-theme', choice === 'system' ? (dark ? 'dark' : 'light') : choice);
       } catch (e) {}
     })();
   </script>
@@ -709,16 +713,14 @@
       <div class="topbar__right">
         <span class="topbar__meta">TRANSIT / 01</span>
         <button id="theme-toggle" class="theme-toggle" type="button" hidden aria-label="Theme: follow system">
-          <svg class="icon-system" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2.5" y="4" width="19" height="12.5" rx="2"></rect>
-            <path d="M8.5 20.5h7M12 16.5v4"></path>
+          <svg class="theme-ico theme-ico--system" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path>
           </svg>
-          <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.2"></circle>
-            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path>
+          <svg class="theme-ico theme-ico--light" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
           </svg>
-          <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+          <svg class="theme-ico theme-ico--dark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path>
           </svg>
         </button>
       </div>
@@ -798,7 +800,7 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = 'theme';
+      var STORAGE_KEY = 'opc.theme';
       var ORDER = ['system', 'light', 'dark'];
       var LABELS = {
         system: 'Theme: follow system. Switch to light.',
@@ -817,6 +819,10 @@
       function stored() {
         try {
           var v = localStorage.getItem(STORAGE_KEY);
+          if (!v) {
+            v = localStorage.getItem('theme') || 'system';
+            if (v === 'light' || v === 'dark') localStorage.setItem(STORAGE_KEY, v);
+          }
           return (v === 'light' || v === 'dark') ? v : 'system';
         } catch (e) {
           return 'system';
@@ -824,20 +830,21 @@
       }
 
       function current() {
-        var v = root.getAttribute('data-theme');
+        var v = root.getAttribute('data-theme-choice');
         return (v === 'light' || v === 'dark') ? v : 'system';
       }
 
+      function effectiveFor(mode) {
+        return mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
+      }
+
       function effective() {
-        return current() === 'system' ? (media.matches ? 'dark' : 'light') : current();
+        return effectiveFor(current());
       }
 
       function apply(mode, persist) {
-        if (mode === 'system') {
-          root.removeAttribute('data-theme');
-        } else {
-          root.setAttribute('data-theme', mode);
-        }
+        root.setAttribute('data-theme-choice', mode);
+        root.setAttribute('data-theme', effectiveFor(mode));
         if (persist) {
           try {
             localStorage.setItem(STORAGE_KEY, mode);
