@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="烘焙日常">
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#fdf7ef"/><stop offset="1" stop-color="#f3e2cd"/>
+    <stop offset="0" stop-color="#fdfaf5"/><stop offset="1" stop-color="#f2e8d9"/>
   </linearGradient>
   <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#fffaf3"/><stop offset="1" stop-color="#f3e2cd"/>
+    <stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#f2e8d9"/>
   </linearGradient>
   <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
     <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#8b5e3c" flood-opacity=".22"/>
   </filter>
 </defs>
 <rect width="1200" height="900" fill="url(#bg)"/>
-<circle cx="1008" cy="162" r="288" fill="#e8b3c2" opacity=".28"/>
+<circle cx="1008" cy="162" r="288" fill="#d9b99a" opacity=".28"/>
 <ellipse cx="600" cy="720" rx="360" ry="40" fill="#8b5e3c" opacity=".13"/>
 
 <g filter="url(#sh)">
-  <path d="M420 340 q180 -70 360 0 v300 q-180 40 -360 0 Z" fill="#f3e2cd"/>
+  <path d="M420 340 q180 -70 360 0 v300 q-180 40 -360 0 Z" fill="#f2e8d9"/>
   <path d="M450 370 q150 -50 300 0 v250 q-150 30 -300 0 Z" fill="#eddcc6"/>
   <path d="M480 400 q120 -30 240 0" stroke="#8b5e3c" stroke-width="4" fill="none" opacity=".5"/>
 </g>

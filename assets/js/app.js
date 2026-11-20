@@ -149,6 +149,43 @@
   $$('[data-wechat-id]').forEach(function (el) { el.textContent = SITE.wechat.displayId || ''; });
   $$('img[data-wechat-qr]').forEach(function (img) { img.src = url(SITE.wechat.qrImage); });
 
+  /* ---------- 滚动淡入：尊重 prefers-reduced-motion，不支持则保持可见 ---------- */
+  (function () {
+    if (!('IntersectionObserver' in window) || !window.matchMedia) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var targets = $$('.section > .container, .article, .daily-card');
+    if (!targets.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .05 });
+    targets.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  })();
+
+  /* ---------- 回到顶部：滚动超过一屏后出现 ---------- */
+  (function () {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'back-to-top';
+    btn.setAttribute('aria-label', '回到顶部');
+    btn.title = '回到顶部';
+    document.body.appendChild(btn);
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function sync() {
+      btn.classList.toggle('is-visible', window.pageYOffset > Math.min(window.innerHeight, 600));
+    }
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  })();
+
   /* ---------- 今日甜度：按日期固定推荐，可临时换一款 ---------- */
   (function () {
     var nameEl = $('[data-daily-name]');

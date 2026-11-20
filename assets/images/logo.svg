@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="甜屿 CAKE">
-  <circle cx="24" cy="24" r="23" fill="#f9dfe7"/>
-  <path d="M12 28c0-5 5.4-9 12-9s12 4 12 9Z" fill="#fffaf3" stroke="#8b5e3c" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M12 28h24l-2.6 8.2a3 3 0 0 1-2.9 2.1H17.5a3 3 0 0 1-2.9-2.1L12 28Z" fill="#f3e2cd" stroke="#8b5e3c" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="24" cy="24" r="23" fill="#f3e7dc"/>
+  <path d="M12 28c0-5 5.4-9 12-9s12 4 12 9Z" fill="#fffdf9" stroke="#8b5e3c" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M12 28h24l-2.6 8.2a3 3 0 0 1-2.9 2.1H17.5a3 3 0 0 1-2.9-2.1L12 28Z" fill="#f2e8d9" stroke="#8b5e3c" stroke-width="1.6" stroke-linejoin="round"/>
   <path d="M24 18c.6-2.6 2.6-3.9 5-3.6" fill="none" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="24" cy="20" r="3.2" fill="#e8b3c2" stroke="#8b5e3c" stroke-width="1.4"/>
-  <path d="M6 40c3.4-2 6.7-2 10 0s6.6 2 10 0 6.6-2 10 0 6.6 2 10 0" fill="none" stroke="#e8b3c2" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="24" cy="20" r="3.2" fill="#d9b99a" stroke="#8b5e3c" stroke-width="1.4"/>
+  <path d="M6 40c3.4-2 6.7-2 10 0s6.6 2 10 0 6.6-2 10 0 6.6 2 10 0" fill="none" stroke="#d9b99a" stroke-width="2.2" stroke-linecap="round"/>
 </svg>
