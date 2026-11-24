@@ -137,6 +137,12 @@
         }
       });
     });
+
+    var initial = new URLSearchParams(location.search).get(key === 'product' ? 'category' : 'tag');
+    if (initial) {
+      var target = $$('[data-filter-btn]', group).filter(function (b) { return b.getAttribute('data-filter-btn') === initial; })[0];
+      if (target) target.click();
+    }
   });
 
   /* ---------- 图片路径：按 BASE 修正 data-src ---------- */
@@ -155,7 +161,7 @@
     if (document.querySelector('.cupcake-layer')) return;
     var layer = document.createElement('div');
     layer.className = 'cupcake-layer';
-    var count = window.innerWidth < 760 ? 7 : 12;
+    var count = window.innerWidth < 760 ? 5 : 9;
     for (var i = 0; i < count; i++) {
       var el = document.createElement('div');
       el.className = 'cupcake';
@@ -163,7 +169,7 @@
       el.style.left = (4 + Math.random() * 92) + '%';
       el.style.width = size + 'px';
       el.style.height = size + 'px';
-      el.style.opacity = (0.25 + Math.random() * 0.35).toFixed(2);
+      el.style.opacity = (0.18 + Math.random() * 0.28).toFixed(2);
       el.style.animationDuration = (26 + Math.random() * 26).toFixed(1) + 's';
       el.style.animationDelay = (-Math.random() * 40).toFixed(1) + 's';
       var img = document.createElement('img');

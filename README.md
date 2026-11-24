@@ -50,11 +50,11 @@ python3 -m http.server 8000
 ## 内容维护
 
 - **品牌 / 微信 / 接单信息**：`assets/js/data.js` 的 `CAKE_SITE`。修改 `wechat.displayId` 与 `wechat.qrImage` 即可更新全站微信号与二维码（所有页面的微信号用 `data-wechat-id`、二维码用 `data-wechat-qr` 标记，由 `app.js` 统一注入）。
-- **产品**：`CAKE_PRODUCTS`。新增产品后复制一个 `products/<id>/index.html` 目录并改内容，同时更新 `products/index.html`、首页精选与 `sitemap.xml`。
-- **文章**：`CAKE_POSTS`。新增同理。
+- **产品**：`CAKE_PRODUCTS`。新增产品后复制一个 `products/<id>/index.html` 目录并改内容，同时更新 `products/index.html`、首页精选与 `sitemap.xml`。首页「想找哪一种甜？」的分类入口会带上 `?category=<key>`，作品页会按参数自动预选分类。
+- **文章**：`CAKE_POSTS`。新增同理；日记列表支持 `?tag=<标签>` 预选。
 - **今日甜度**：推荐结果按当天日期从 `CAKE_PRODUCTS` 固定抽取，小记来自 `CAKE_SWEETNESS_NOTES`；点「换一款看看」临时浏览其他作品，刷新后回到当天推荐。
 - **图片**：`assets/images/`，其中 `logo.svg` 为左上角品牌图标；`assets/images/icons/` 为全站线性图标。当前产品与日记图为本地 SVG 示意图，换真实作品照时保持文件名不变即可，无需改页面结构；产品页已有主图 + `gallery` 细节图位（`data.js` 的 `cover` / `gallery`），可再补场景图。
-- **配色**：`assets/css/style.css` 顶部 CSS 变量。主背景暖杏白 `#fdf6ea`，产品区以香槟米 `#f3e2cd` 与暖杏白交替；蜜桃粉 `#f2a9a0`（浅色 `#fce3da`）作主强调与按钮，暖莓红 `#e49487` 作深一档强调；香槟米 `#f3e2cd`、浅焦糖 `#8b5e3c`、深咖棕 `#6b4529` 维持品牌骨架。无荧光色与金属渐变，无深色模式。页面底层有一层纯 CSS 的暖色柔光缓慢漂浮动画（`body::before` + `bgDrift`），以及 `app.js` 随机生成的全屏杯子蛋糕浮动层（桌面 12 个 / 移动 7 个，位置、大小、速度、透明度随机，密度适中），开启系统「减少动效」时两者自动静止或隐藏。
+- **配色**：`assets/css/style.css` 顶部 CSS 变量。主背景暖杏白 `#fdf6ea`，产品区以香槟米 `#f3e2cd` 与暖杏白交替；蜜桃粉 `#f2a9a0`（浅色 `#fce3da`）作主强调与按钮，暖莓红 `#e49487` 作深一档强调；香槟米 `#f3e2cd`、浅焦糖 `#8b5e3c`、深咖棕 `#6b4529` 维持品牌骨架。无荧光色与金属渐变，无深色模式。页面底层有一层纯 CSS 的暖色柔光缓慢漂浮动画（`body::before` + `bgDrift`），以及 `app.js` 随机生成的全屏杯子蛋糕浮动层（桌面 9 个 / 移动 5 个，位置、大小、速度、透明度随机，低透明度只作氛围），开启系统「减少动效」时两者自动静止或隐藏。
 - **布局**：衬线标题（首屏 76px / 区块 42px）+ 常规留白（区块 88px 上下）；卡片无边框圆角阴影，以细线分隔、图片满幅呈现，精选作品两列大图。
 - **字体**：`assets/css/style.css` 顶部 `--sans` / `--serif` / `--num`。中文正文 Noto Sans SC（回退苹方 / 微软雅黑），中文品牌名与标题 Noto Serif SC（回退宋体），英文品牌名与小标题 Cormorant Garamond，数字与价格 Inter。全部用系统字体栈实现，无外部字体文件与 CDN。
 
