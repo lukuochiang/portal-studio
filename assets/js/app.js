@@ -141,6 +141,139 @@
     });
   }
 
+  /* ---------- 联系订购：微信咨询 ---------- */
+  var wechat = { id: SITE.wechatId || '', qr: url(SITE.wechatQr) };
+
+  $$('[data-order-cta]').forEach(function (holder) {
+    holder.innerHTML = '<section class="section order-section section-border">' +
+      '<div class="container order-grid">' +
+        '<div class="order-copy reveal">' +
+          '<p class="eyebrow">WeChat Order</p>' +
+          '<h2 class="section-title">微信咨询，<br>慢慢聊清楚。</h2>' +
+          '<p class="lead">通过微信人工沟通与接单。喜欢的布置、场合与配色都可以慢慢聊，我们一起把灵感变成现实。</p>' +
+          '<button class="btn btn-accent btn-lg" type="button" data-wechat-open>' +
+            '<svg class="wechat-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5M8 12l-1.8 1.8a3.2 3.2 0 0 0 4.5 4.5L12.5 16.5M16 12l1.8-1.8a3.2 3.2 0 0 0-4.5-4.5L11.5 7.5"/></svg>' +
+            '扫码添加微信' +
+          '</button>' +
+        '</div>' +
+        '<button class="order-qr reveal" type="button" data-wechat-open aria-label="查看微信二维码">' +
+          '<img src="' + esc(wechat.qr) + '" alt="微信二维码" width="260" height="260">' +
+        '</button>' +
+      '</div>' +
+    '</section>';
+  });
+
+  function addFooterWechat() {
+    var footer = $('.site-footer');
+    if (!footer) return;
+    var contact = $$('.footer-col', footer).filter(function (c) {
+      var h = c.querySelector('h4');
+      return h && h.textContent.trim().toLowerCase() === 'contact';
+    })[0];
+    if (!contact) {
+      contact = document.createElement('div');
+      contact.className = 'footer-col';
+      contact.innerHTML = '<h4>Contact</h4><ul></ul>';
+      var main = $('.footer-main', footer);
+      if (!main) return;
+      main.appendChild(contact);
+    }
+    var list = contact.querySelector('ul');
+    if (!list || list.querySelector('[data-wechat-open]')) return;
+    var li = document.createElement('li');
+    li.innerHTML = '<button class="footer-wechat" type="button" data-wechat-open>微信咨询与订购</button>';
+    list.appendChild(li);
+  }
+  addFooterWechat();
+
+  var NAV_ICONS = {
+    '首页': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3.5l9 7.3M5.6 9.6V20h12.8V9.6M9.7 20v-6.2h4.6V20"/></svg>',
+    '灵感分类': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></svg>',
+    '庆祝场景': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="11.5" rx="2"/><path d="M3 13h18M12 9v11.5M12 9S9 9 7.5 7.5 7 4 9 4s3 5 3 5M12 9s3 0 4.5-1.5S17 4 15 4s-3 5-3 5"/></svg>',
+    '关于 Bloom': '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8h.01"/></svg>'
+  };
+  var ORDER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5a3 3 0 0 1-3 3H8.5L4 20.5V6.5a3 3 0 0 1 3-3h10.5a3 3 0 0 1 3 3z"/></svg>';
+
+  function addNavOrder() {
+    var label = '<button class="nav-order" type="button" data-wechat-open>' + ORDER_ICON + '咨询订购</button>';
+    ['.nav', '.mobile-nav'].forEach(function (sel) {
+      var nav = $(sel);
+      if (nav && !nav.querySelector('[data-wechat-open]')) nav.insertAdjacentHTML('beforeend', label);
+    });
+    $$('.nav a, .mobile-nav a').forEach(function (a) {
+      if (a.querySelector('svg')) return;
+      var icon = NAV_ICONS[a.textContent.trim()];
+      if (icon) a.insertAdjacentHTML('afterbegin', icon);
+    });
+  }
+  addNavOrder();
+
+  var modal = document.createElement('div');
+  modal.className = 'wechat-modal';
+  modal.hidden = true;
+  modal.innerHTML = '<div class="wechat-backdrop" data-wechat-close></div>' +
+    '<div class="wechat-dialog" role="dialog" aria-modal="true" aria-labelledby="wechat-title">' +
+      '<button class="wechat-close" type="button" data-wechat-close aria-label="关闭弹框">×</button>' +
+      '<p class="eyebrow">WeChat Consult</p>' +
+      '<h2 id="wechat-title">微信咨询</h2>' +
+      '<p class="wechat-desc">请用微信扫描下方二维码添加好友，聊聊你喜欢的场景、配色与布置想法。</p>' +
+      '<div class="wechat-qr"><img src="' + esc(wechat.qr) + '" alt="微信二维码" width="220" height="220"></div>' +
+      '<div class="wechat-id"><div><span>微信号</span><strong>' + esc(wechat.id) + '</strong></div><button type="button" data-wechat-copy>复制</button></div>' +
+      '<p class="wechat-tip">添加时请备注「微信咨询」，方便我确认需求。</p>' +
+      '<button class="btn btn-accent wechat-ok" type="button" data-wechat-close>好的</button>' +
+    '</div>';
+  document.body.appendChild(modal);
+
+  var lastFocused = null;
+  function openWechat() {
+    lastFocused = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('is-locked');
+    modal.querySelector('.wechat-close').focus();
+  }
+  function closeWechat() {
+    modal.hidden = true;
+    document.body.classList.remove('is-locked');
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+  function copyWechat(btn) {
+    var text = wechat.id;
+    function done() {
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = '复制'; }, 1800);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var settled = false;
+      function finish(fn) { if (settled) return; settled = true; fn(); }
+      var timer = setTimeout(function () { finish(fallback); }, 800);
+      navigator.clipboard.writeText(text).then(
+        function () { clearTimeout(timer); finish(done); },
+        function () { clearTimeout(timer); finish(fallback); }
+      );
+    } else {
+      fallback();
+    }
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-wechat-open]')) { e.preventDefault(); openWechat(); return; }
+    if (e.target.closest('[data-wechat-close]')) { closeWechat(); return; }
+    var copyBtn = e.target.closest('[data-wechat-copy]');
+    if (copyBtn) copyWechat(copyBtn);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeWechat();
+  });
+
   /* ---------- 滚动淡入 ---------- */
   function observeReveal(root) {
     var nodes = $$('.reveal', root || document).filter(function (n) { return !n.classList.contains('in'); });

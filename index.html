@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bloom — Make Every Moment Bloom.｜让每个值得庆祝的时刻，绽放光彩。</title>
 <meta name="description" content="Bloom 是一个庆祝时刻与美好布置灵感网站。从气球装饰出发，扩展到花束、礼物、派对布置与节日灵感，让每个值得庆祝的时刻都拥有值得珍藏的美好布置。">
-<meta name="theme-color" content="#F8F5EE">
+<meta name="theme-color" content="#F4F0E6">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bloom — Make Every Moment Bloom.">
 <meta property="og:description" content="让每个值得庆祝的时刻，绽放光彩。">
@@ -18,6 +18,7 @@
 <script>window.BLOOM_BASE='';</script>
 <script src="assets/js/data.js" defer></script>
 <script src="assets/js/app.js" defer></script>
+<script src="assets/js/fireworks.js" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -55,7 +56,7 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="hero-art"><img src="assets/images/hero.svg" alt="柔和粉色气球组成的庆祝布置插画" width="800" height="600"></div>
+        <div class="hero-art"><img src="assets/images/hero.svg" alt="赤陶与橄榄色气球组成的庆祝布置插画" width="800" height="600"></div>
       </div>
     </div>
   </section>
@@ -63,7 +64,7 @@
   <!-- 分类入口 -->
   <section class="section section-tint section-border">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head reveal" data-index="01" data-note="慢慢挑，不着急">
         <div><p class="eyebrow">Explore by Category</p><h2 class="section-title">从一种布置，开始想象</h2></div>
         <a class="btn" href="inspiration/">查看全部灵感 →</a>
       </div>
@@ -74,7 +75,7 @@
   <!-- 精选灵感 -->
   <section class="section">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head reveal" data-index="02" data-note="编辑私心推荐">
         <div><p class="eyebrow">Editor's Picks</p><h2 class="section-title">近期精选灵感</h2></div>
         <a class="btn" href="inspiration/">更多灵感 →</a>
       </div>
@@ -85,7 +86,7 @@
   <!-- 场景浏览 -->
   <section class="section section-tint section-border">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head reveal" data-index="03" data-note="每一种都值得">
         <div><p class="eyebrow">Browse by Occasion</p><h2 class="section-title">每一次庆祝，都有自己的模样</h2></div>
         <a class="btn" href="occasions/">全部场景 →</a>
       </div>
@@ -104,6 +105,8 @@
       </div>
     </div>
   </section>
+
+  <div data-order-cta></div>
 </main>
 
 <footer class="site-footer">

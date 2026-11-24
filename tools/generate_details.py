@@ -33,7 +33,7 @@ tpl = '''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}｜灵感详情｜Bloom — Make Every Moment Bloom.</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#F8F5EE">
+<meta name="theme-color" content="#F4F0E6">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title}｜Bloom">
 <meta property="og:description" content="{desc}">

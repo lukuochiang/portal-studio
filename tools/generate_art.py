@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""生成 Bloom 站内统一风格的 SVG 插画（二次升级版）。
+"""生成 Bloom 站内统一风格的 SVG 插画（手作纸感版）。
 运行：python3 tools/generate_art.py
-升级点：渐变气球 + 丝带 + 光晕层次 + 地面投影 + 更丰富的场景细节。
+升级点：陶土/橄榄双色体系 + 纸纹颗粒 + 手绘线条细节。
 """
 from pathlib import Path
 import math
@@ -10,12 +10,14 @@ ROOT = Path(__file__).resolve().parents[1]
 IMG = ROOT / 'assets' / 'images'
 IMG.mkdir(parents=True, exist_ok=True)
 
-BLUSH, BLUSH_D = '#D9A68F', '#B5765B'
-APRICOT, APRICOT_D = '#E4CFA0', '#B89A5B'
-SAGE, SAGE_D = '#C2CFB6', '#7D9467'
-LILAC, LILAC_D = '#C7BFD0', '#9383A6'
-SKY, SKY_D = '#BFCFD3', '#7896A0'
-CREAM, INK = '#F8F5EE', '#2F352C'
+CLAY, CLAY_D = '#B06A4C', '#8E4A31'
+OLIVE, OLIVE_D = '#8C9C79', '#5F704F'
+CREAM, INK = '#F4F0E6', '#30352C'
+BLUSH, BLUSH_D = CLAY, CLAY_D
+APRICOT, APRICOT_D = CLAY, CLAY_D
+SAGE, SAGE_D = OLIVE, OLIVE_D
+LILAC, LILAC_D = OLIVE, OLIVE_D
+SKY, SKY_D = OLIVE, OLIVE_D
 TONES = {
     'blush': (BLUSH, BLUSH_D), 'apricot': (APRICOT, APRICOT_D),
     'sage': (SAGE, SAGE_D), 'lilac': (LILAC, LILAC_D), 'sky': (SKY, SKY_D),
@@ -23,25 +25,25 @@ TONES = {
 
 
 def head(w=800, h=600, bg=CREAM, tone=None):
-    light = TONES[tone][0] if tone else BLUSH
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img">'
             '<defs>'
-            f'<radialGradient id="glow"><stop offset="0" stop-color="{light}" stop-opacity=".85"/>'
-            '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>'
+            '<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter>'
             '<linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">'
-            '<stop offset="0" stop-color="#ffffff" stop-opacity=".45"/>'
+            '<stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>'
             '<stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>'
-            '<filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>'
+            '<filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>'
             '</defs>'
-            f'<rect width="{w}" height="{h}" fill="{bg}"/>')
+            f'<rect width="{w}" height="{h}" fill="{bg}"/>'
+            f'<rect width="{w}" height="{h}" filter="url(#grain)" opacity=".045"/>')
 
 
 def tail():
     return '</svg>'
 
 
-def glow(cx, cy, r=180):
-    return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#glow)"/>'
+def glow(cx, cy, r=180, color=None):
+    c = color or BLUSH
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{r}" ry="{r*.72}" fill="{c}" opacity=".14"/>'
 
 
 def shadow(cx, cy, rx=180, ry=22):
@@ -101,7 +103,7 @@ def candle(x, y, h, color, dark):
 
 def scene(tone, kind):
     light, dark = TONES[tone]
-    s = head(tone=tone) + glow(400, 250, 260) + glow(650, 480, 170) + shadow(400, 520)
+    s = head(tone=tone) + glow(400, 250, 260, light) + glow(650, 480, 170, APRICOT) + shadow(400, 520)
     if kind == 'balloons':
         s += balloon(235, 245, light, dark, 1.25, tilt=-8)
         s += balloon(360, 200, SAGE, SAGE_D, 1.0, tilt=4)
@@ -153,6 +155,9 @@ def scene(tone, kind):
             s += f'<path d="M305 {275+i*30} h190" stroke="{dark}" stroke-width="2" opacity=".4"/>'
         s += flower(530, 215, light, dark, .9) + stem(530, 260, 530, 215)
         s += balloon(210, 260, APRICOT, APRICOT_D, .7)
+    s += (f'<path d="M120 130 q16 -12 32 0 M648 118 q16 -12 32 0" stroke="{dark}" stroke-width="1.5" fill="none" opacity=".28"/>'
+          f'<circle cx="700" cy="150" r="2.5" fill="{dark}" opacity=".3"/>'
+          f'<circle cx="110" cy="300" r="2" fill="{dark}" opacity=".25"/>')
     return s + tail()
 
 
