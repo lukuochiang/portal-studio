@@ -34,7 +34,7 @@
       '<p class="cat-card-desc">' + esc(c.desc) + '</p></div></a>';
   }
   function occasionCard(o) {
-    return '<a class="occasion reveal" href="' + occHref(o.id) + '">' +
+    return '<a class="occasion occasion-' + (o.tone || 'blush') + ' reveal" href="' + occHref(o.id) + '">' +
       '<div class="occasion-img"><img src="' + url(o.image) + '" alt="' + esc(o.zh) + '场景插画" loading="lazy"></div>' +
       '<div class="occasion-body"><h3 class="occasion-name">' + esc(o.name) + '</h3>' +
       '<span class="occasion-zh">' + esc(o.zh) + '</span></div></a>';

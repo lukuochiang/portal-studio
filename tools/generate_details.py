@@ -63,6 +63,7 @@ tpl = '''<!doctype html>
 
 <main>
   <div class="container detail-head">
+    <img class="detail-decor" src="../../assets/images/decor-balloons.svg" alt="" aria-hidden="true">
     <p class="eyebrow">Inspiration Detail · {cat_zh}</p>
     <h1>{title}</h1>
     <p class="en">{en}</p>
