@@ -1,23 +1,23 @@
 /* Bloom — 温柔、轻盈、有审美感的庆祝灵感站 */
 :root {
-  --cream: #FBF7F2;
-  --paper: #FFFFFF;
-  --blush: #F3D9DA;
-  --blush-soft: #FBEDEE;
-  --apricot: #F2D9C4;
-  --apricot-soft: #FBF1E8;
-  --sage: #D8E2D0;
-  --sage-soft: #F0F4EC;
-  --lilac: #E7DDEC;
-  --lilac-soft: #F5F0F7;
-  --sky: #DEE9EC;
-  --sky-soft: #F0F5F6;
-  --ink: #4A403C;
-  --ink-soft: #6F625C;
-  --muted: #9A8D86;
-  --line: #E9E0D8;
-  --accent: #C68F96;
-  --accent-deep: #A96E78;
+  --cream: #F8F5EE;
+  --paper: #FFFEFC;
+  --blush: #D9A68F;
+  --blush-soft: #F6EAE3;
+  --apricot: #E4CFA0;
+  --apricot-soft: #F8F2E2;
+  --sage: #C2CFB6;
+  --sage-soft: #EEF2E9;
+  --lilac: #C7BFD0;
+  --lilac-soft: #F1EEF4;
+  --sky: #BFCFD3;
+  --sky-soft: #EAF0F1;
+  --ink: #2F352C;
+  --ink-soft: #596052;
+  --muted: #8B907F;
+  --line: #DED9CC;
+  --accent: #A26147;
+  --accent-deep: #7C4631;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
   --serif: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', Georgia, serif;
   --num: 'Inter', -apple-system, sans-serif;
@@ -29,11 +29,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.8; -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 12% 8%, var(--blush-soft) 0%, transparent 42%), radial-gradient(ellipse at 88% 92%, var(--sage-soft) 0%, transparent 46%); }
+body::before { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent); opacity: .85; z-index: -1; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; }
-::selection { background: var(--blush); color: var(--ink); }
+::selection { background: var(--sage); color: var(--ink); }
 
 .container { width: min(100% - 48px, var(--max)); margin: 0 auto; }
 .wrap-narrow { width: min(100% - 48px, 820px); margin: 0 auto; }
@@ -121,10 +121,10 @@ button { font-family: inherit; }
 .tag { display: inline-block; padding: 5px 12px; border-radius: 100px; background: var(--cream); border: 1px solid var(--line); font-size: 11px; color: var(--ink-soft); }
 .badge { display: inline-block; padding: 5px 12px; border-radius: 100px; font-size: 11px; font-weight: 600; }
 .badge-blush { background: var(--blush-soft); color: var(--accent-deep); }
-.badge-apricot { background: var(--apricot-soft); color: #9A6E4F; }
-.badge-sage { background: var(--sage-soft); color: #6B835F; }
-.badge-lilac { background: var(--lilac-soft); color: #826995; }
-.badge-sky { background: var(--sky-soft); color: #5E8290; }
+.badge-apricot { background: var(--apricot-soft); color: #8A6D2F; }
+.badge-sage { background: var(--sage-soft); color: #566B45; }
+.badge-lilac { background: var(--lilac-soft); color: #6E5B7E; }
+.badge-sky { background: var(--sky-soft); color: #4F6E76; }
 
 /* ---------- 场景入口 ---------- */
 .occasion-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -135,7 +135,7 @@ button { font-family: inherit; }
 .occasion-sage::before { background: var(--sage); }
 .occasion-lilac::before { background: var(--lilac); }
 .occasion-sky::before { background: var(--sky); }
-.occasion:hover { background: var(--blush-soft); }
+.occasion:hover { background: var(--sage-soft); }
 .occasion-img { aspect-ratio: 1; overflow: hidden; }
 .occasion-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .occasion:hover .occasion-img img { transform: scale(1.06); }
@@ -144,7 +144,7 @@ button { font-family: inherit; }
 .occasion-zh { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
 
 /* ---------- 品牌介绍带 ---------- */
-.brand-band { position: relative; background: var(--blush-soft); overflow: hidden; }
+.brand-band { position: relative; background: var(--sage-soft); overflow: hidden; }
 .brand-band::after { content: ""; position: absolute; right: -60px; bottom: -120px; width: 300px; height: 400px; background: url('../images/decor-balloons.svg') no-repeat center / contain; opacity: .5; pointer-events: none; }
 .brand-band-inner { position: relative; z-index: 1; display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
 .brand-quote { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 44px); font-weight: 600; line-height: 1.4; }
@@ -182,7 +182,7 @@ button { font-family: inherit; }
 .detail-section { margin-bottom: 44px; }
 .detail-section h2 { margin: 0 0 16px; font-family: var(--serif); font-size: 24px; font-weight: 600; }
 .detail-section p { margin: 0; color: var(--ink-soft); line-height: 1.9; }
-.detail-note { padding: 24px; border-left: 3px solid var(--accent); background: var(--blush-soft); border-radius: 0 var(--radius) var(--radius) 0; }
+.detail-note { padding: 24px; border-left: 3px solid var(--accent); background: var(--cream); border-radius: 0 var(--radius) var(--radius) 0; }
 .palette { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 .palette span { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
 .detail-aside h2 { margin: 0 0 18px; font-family: var(--serif); font-size: 21px; }
@@ -214,7 +214,7 @@ button { font-family: inherit; }
 
 /* ---------- 404 ---------- */
 .notfound { min-height: 62vh; display: grid; place-items: center; text-align: center; }
-.notfound h1 { font-family: var(--serif); font-size: clamp(72px, 12vw, 160px); margin: 0; font-weight: 600; color: var(--blush); line-height: 1; }
+.notfound h1 { font-family: var(--serif); font-size: clamp(72px, 12vw, 160px); margin: 0; font-weight: 600; color: var(--sage); line-height: 1; }
 .notfound p { margin: 16px 0 28px; color: var(--ink-soft); }
 
 /* ---------- 滚动淡入 ---------- */

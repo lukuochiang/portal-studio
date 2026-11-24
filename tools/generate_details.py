@@ -33,7 +33,7 @@ tpl = '''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}｜灵感详情｜Bloom — Make Every Moment Bloom.</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#FBF7F2">
+<meta name="theme-color" content="#F8F5EE">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title}｜Bloom">
 <meta property="og:description" content="{desc}">
@@ -70,13 +70,11 @@ tpl = '''<!doctype html>
     <div class="detail-meta">
       <span class="badge badge-{tone}">{cat_zh}</span>
       <span class="tag">适用：{occ_zh}</span>
-      <span class="tag">示例内容</span>
     </div>
   </div>
 
   <div class="container">
     <img class="detail-hero" src="../../{image}" alt="{title}布置示意插画" width="800" height="600">
-    <p class="notice">本文为 Bloom 网站设计示例内容，用于展示详情页结构，不代表真实商家、价格或用户评价。</p>
   </div>
 
   <div class="container detail-grid">
@@ -108,7 +106,7 @@ tpl = '''<!doctype html>
       <div class="footer-col"><h4>Explore</h4><ul><li><a href="../../">首页</a></li><li><a href="../">灵感分类</a></li><li><a href="../../occasions/">庆祝场景</a></li><li><a href="../../about/">关于 Bloom</a></li></ul></div>
       <div class="footer-col"><h4>This Idea</h4><ul><li><a href="../?category={cat_id}">更多{category_zh}</a></li><li><a href="../../occasions/?occasion={occ_id}">更多{occ_zh}</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><span>© 2026 Bloom · bloom.fs.kg</span><span class="footer-note">本站为设计示例，内容不代表真实商家、价格或用户评价。</span></div>
+    <div class="footer-bottom"><span>© 2026 Bloom · bloom.fs.kg</span></div>
   </div>
 </footer>
 </body>

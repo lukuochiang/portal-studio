@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#F3D9DA"/>
+  <rect width="64" height="64" rx="16" fill="#E8CDBB"/>
   <g transform="translate(32 27)">
-    <ellipse cx="-12" cy="-5" rx="8.5" ry="10.5" fill="#E4A9AF"/>
-    <ellipse cx="12" cy="-7" rx="7.7" ry="9.6" fill="#C99DB4"/>
-    <ellipse cx="0" cy="6" rx="9" ry="11.2" fill="#F7E1C9"/>
-    <path d="M-12 5.5 q-1 8 2 12 M12 2.6 q2 7 -1 11 M0 17.2 q0 6 -2 9" fill="none" stroke="#A96E78" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
-    <path d="M-12 5.5 q2 10 7 19 M12 2.6 q-3 10 -8 20 M0 17.2 l-4 12 M0 17.2 l4 12" fill="none" stroke="#A96E78" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="-12" cy="-5" rx="8.5" ry="10.5" fill="#C98A6D"/>
+    <ellipse cx="12" cy="-7" rx="7.7" ry="9.6" fill="#8A9E76"/>
+    <ellipse cx="0" cy="6" rx="9" ry="11.2" fill="#E4CFA0"/>
+    <path d="M-12 5.5 q-1 8 2 12 M12 2.6 q2 7 -1 11 M0 17.2 q0 6 -2 9" fill="none" stroke="#7C4631" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    <path d="M-12 5.5 q2 10 7 19 M12 2.6 q-3 10 -8 20 M0 17.2 l-4 12 M0 17.2 l4 12" fill="none" stroke="#7C4631" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
     <ellipse cx="-14" cy="-9" rx="1.8" ry="2.6" fill="#fff" opacity=".7" transform="rotate(-20 -14 -9)"/>
     <ellipse cx="10" cy="-11" rx="1.6" ry="2.3" fill="#fff" opacity=".65" transform="rotate(-20 10 -11)"/>
     <ellipse cx="-2.5" cy="2" rx="1.8" ry="2.6" fill="#fff" opacity=".7" transform="rotate(-20 -2.5 2)"/>

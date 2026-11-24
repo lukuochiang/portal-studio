@@ -10,12 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 IMG = ROOT / 'assets' / 'images'
 IMG.mkdir(parents=True, exist_ok=True)
 
-BLUSH, BLUSH_D = '#F3D9DA', '#DBAFB2'
-APRICOT, APRICOT_D = '#F2D9C4', '#D9B394'
-SAGE, SAGE_D = '#D8E2D0', '#A9BEA0'
-LILAC, LILAC_D = '#E7DDEC', '#C3AFCF'
-SKY, SKY_D = '#DEE9EC', '#AFC7CE'
-CREAM, INK = '#FBF6F0', '#5B4F4A'
+BLUSH, BLUSH_D = '#D9A68F', '#B5765B'
+APRICOT, APRICOT_D = '#E4CFA0', '#B89A5B'
+SAGE, SAGE_D = '#C2CFB6', '#7D9467'
+LILAC, LILAC_D = '#C7BFD0', '#9383A6'
+SKY, SKY_D = '#BFCFD3', '#7896A0'
+CREAM, INK = '#F8F5EE', '#2F352C'
 TONES = {
     'blush': (BLUSH, BLUSH_D), 'apricot': (APRICOT, APRICOT_D),
     'sage': (SAGE, SAGE_D), 'lilac': (LILAC, LILAC_D), 'sky': (SKY, SKY_D),
@@ -45,7 +45,7 @@ def glow(cx, cy, r=180):
 
 
 def shadow(cx, cy, rx=180, ry=22):
-    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#5B4F4A" opacity=".07" filter="url(#soft)"/>'
+    return f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#2F352C" opacity=".08" filter="url(#soft)"/>'
 
 
 def balloon(x, y, color, dark, s=1.0, string=True, tilt=0):
@@ -104,9 +104,9 @@ def scene(tone, kind):
     s = head(tone=tone) + glow(400, 250, 260) + glow(650, 480, 170) + shadow(400, 520)
     if kind == 'balloons':
         s += balloon(235, 245, light, dark, 1.25, tilt=-8)
-        s += balloon(360, 200, CREAM, dark, 1.0, tilt=4)
+        s += balloon(360, 200, SAGE, SAGE_D, 1.0, tilt=4)
         s += balloon(475, 255, dark, dark, 1.1, tilt=-3)
-        s += balloon(585, 205, light, dark, .95, tilt=9)
+        s += balloon(585, 205, SKY, SKY_D, .95, tilt=9)
         s += balloon(410, 310, APRICOT, APRICOT_D, .8, tilt=2)
         s += '<path d="M160 530 Q400 490 640 530" stroke="' + dark + '" stroke-width="2" fill="none" opacity=".45"/>'
         s += flower(680, 470, dark, dark, .8) + stem(680, 520, 680, 470)
