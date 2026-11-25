@@ -103,9 +103,42 @@
   }
   function resultHtml(r) {
     var wu = Object.keys(r.wuxing).map(function (k) { return k + ' ' + r.wuxing[k]; }).join(' · ');
-    var facts = ['四柱：' + r.pillars.join(' '), '日主：' + r.dayMaster, '五行计数：' + wu];
-    var reading = ['日主为' + r.dayMaster + '，可先看它与年月时天干的关系。', '十神给出的是关系标签：' + Object.keys(r.tenGods).map(function (k) { return k + '干' + r.tenGods[k]; }).join('、') + '。', '五行计数只是分布，不代表强弱结论。'];
-    var res = BU_AI.interpret({ title: '八字基础排盘结果', facts: facts, tags: ['八字','五行'], reading: reading, caution: '基础版未包含大运、流年、通根与月令旺衰；不用于确定人生结论。' });
+    var dayEl = GAN_WUXING[GAN.indexOf(r.dayMaster)];
+    var monthBranch = r.branches[1], monthEl = ZHI_WUXING[ZHI.indexOf(monthBranch)];
+    var rel = WUXING_REL[dayEl], ling;
+    if (monthEl === dayEl) ling = '同气';
+    else if (rel.被生 === monthEl) ling = '月令生日主（得生倾向）';
+    else if (rel.生 === monthEl) ling = '日主生月令（泄的倾向）';
+    else if (rel.克 === monthEl) ling = '日主克月令（耗的倾向）';
+    else ling = '月令克日主（制的倾向）';
+    var sorted = Object.keys(r.wuxing).sort(function (a, b) { return r.wuxing[b] - r.wuxing[a]; });
+    var yang = r.stems.filter(function (s) { return GAN.indexOf(s) % 2 === 0; }).length;
+    var group = { 比肩:'比劫', 劫财:'比劫', 食神:'食伤', 伤官:'食伤', 正印:'印', 偏印:'印', 正财:'财', 偏财:'财', 正官:'官杀', 七杀:'官杀' };
+    var posNote = { 年:'年柱偏向早期环境与家族背景', 月:'月柱偏向社会阶段与家庭主场', 时:'时柱偏向后期方向与个人产出' };
+    var godLines = ['年', '月', '时'].map(function (label) {
+      var i = label === '时' ? 3 : (label === '年' ? 0 : 1);
+      return posNote[label] + '：' + r.pillars[i] + '，天干 ' + r.stems[i] + '，十神为' + r.tenGods[label] + '（' + (group[r.tenGods[label]] || '关系标签') + '）。观察这一层在现实中如何出现。';
+    });
+    var sections = [
+      { title: '结构速览', items: [
+        '日主 ' + r.dayMaster + '（' + dayEl + '），月支 ' + monthBranch + '（' + monthEl + '）：' + ling + '。这是简化标记，不等于完整旺衰判断。',
+        '五行分布：' + wu + '。相对偏多的是' + sorted[0] + '，偏少的是' + sorted[sorted.length - 1] + '；计数只反映八个字的分布。',
+        '天干阴阳：阳干 ' + yang + '、阴干 ' + (4 - yang) + '。可作为表达节奏的符号，不做性格定型。'
+      ] },
+      { title: '十神落位', items: godLines },
+      { title: '怎么读这组关系', items: [
+        '先带一个具体问题再看：十神是关系标签，脱离问题就只剩术语。',
+        '优先看组合：年月时三层是否指向同一类倾向，还是彼此拉扯。',
+        '把符号放回现实：用可观察的事件验证，而不是用事件迁就符号。'
+      ] }
+    ];
+    var questions = [
+      '月令这一层，和真实的成长环境是否对得上？',
+      '三个十神里，哪个最像你常用的应对方式？',
+      '偏少的五行，是否正好是你想补的生活面向？'
+    ];
+    var facts = ['四柱：' + r.pillars.join(' '), '日主：' + r.dayMaster + '（' + dayEl + '）', '月令：' + monthBranch + '（' + monthEl + '，' + ling + '）', '五行：' + wu, '十神：' + Object.keys(r.tenGods).map(function (k) { return k + '干' + r.tenGods[k]; }).join('、')];
+    var res = BU_AI.interpret({ title: '八字基础排盘结果', facts: facts, tags: ['八字', '五行', '十神', '月令'], sections: sections, questions: questions, caution: '基础版未包含大运、流年、藏干、通根与完整旺衰；月令标记为简化口径，不用于确定人生结论。' });
     return '<div class="result-grid">' + r.pillars.map(function (p, i) { return '<div class="pillar"><span>' + r.labels[i] + '</span><b>' + p + '</b></div>'; }).join('') + '</div>' +
       '<p><b>日主：</b>' + r.dayMaster + '　<b>五行：</b>' + wu + '</p>' +
       '<p><b>十神：</b>' + Object.keys(r.tenGods).map(function (k) { return k + '干 ' + r.tenGods[k]; }).join('　') + '</p>' +

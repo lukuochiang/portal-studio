@@ -141,7 +141,20 @@
         var a = Number($('[data-year-a]').value), b = Number($('[data-year-b]').value);
         if (!a || !b || a < 1900 || b < 1900) { out.innerHTML = '<div class="notice">请输入 1900 年以后的出生年份。</div>'; return; }
         var za = BU_YINYUAN.zodiac(a), zb = BU_YINYUAN.zodiac(b), r = BU_YINYUAN.pairResult(za, zb);
-        out.innerHTML = '<div class="result"><h3>' + za + ' × ' + zb + '　' + r.score + ' 分</h3><p>' + BU.esc(r.label) + '</p><ul>' + r.notes.map(function (n) { return '<li>' + BU.esc(n) + '</li>'; }).join('') + '</ul></div>' + BU_YINYUAN.resultHtml({ title:'生肖配对趣味结果', facts:[za + ' 与 ' + zb, r.label], reading:r.notes });
+        var hint = r.el === '同气' ? '同气强调节奏相近，也容易一起忽略盲点；可以定期引入不同视角。'
+          : (r.el === '我生' || r.el === '生我') ? '相生组合适合明确分工：谁给支持、谁接住支持，避免单向付出。'
+          : '相克组合更需要先把边界和期待说清，减少靠猜测相处。';
+        out.innerHTML = '<div class="result"><h3>' + za + ' × ' + zb + '　' + r.score + ' 分</h3><p>' + BU.esc(r.label) + '</p></div>' + BU_YINYUAN.resultHtml({
+          title: '生肖配对趣味结果',
+          facts: [za + ' × ' + zb, '得分 ' + r.score + '（规则命中）', '生肖五行：' + r.ea + ' / ' + r.eb + '，' + r.el],
+          tags: ['姻缘'],
+          sections: [
+            { title: '组合信号', items: r.notes.concat(['得分只反映以上规则是否命中，不是关系质量评分。']) },
+            { title: '相处提示', items: [hint, '把「合不合」换成「哪些行为让我舒服或不舒服」，讨论会更具体。', '共同兴趣可以作起点，但现实条件与意愿仍需单独确认。'] },
+            { title: '边界', items: ['生肖关系不判断忠诚、婚姻结果或任何现实事实。', '若已进入真实关系，沟通记录比任何符号都更有参考价值。'] }
+          ],
+          questions: ['你们最常卡住的是事实、感受还是期待？', '哪一件小事让关系更轻松？', '有没有把「生肖不合」当成不沟通的理由？']
+        });
         out._payload = { a:a, b:b, za:za, zb:zb, score:r.score };
         award('yinyuan');
       });
@@ -157,7 +170,29 @@
         function val(prefix) { return { year:$('[data-'+prefix+'-y]').value, month:$('[data-'+prefix+'-m]').value, day:$('[data-'+prefix+'-d]').value, hour:$('[data-'+prefix+'-h]').value, offset:8 }; }
         try {
           var rel = BU_YINYUAN.baziRelation(val('a'), val('b'));
-          out.innerHTML = BU_YINYUAN.resultHtml({ title:'八字日主关系趣味结果', facts:[rel.a + ' / ' + rel.b, '关系：' + rel.type], reading:['日主关系只是相处风格的入口，不能推导婚姻结论。'] });
+          var ea = (rel.a.match(/（(.+?)）/) || [,''])[1], eb = (rel.b.match(/（(.+?)）/) || [,''])[1];
+          var yangA = ['甲','丙','戊','庚','壬'].indexOf(rel.a.charAt(0)) > -1 ? '阳' : '阴';
+          var yangB = ['甲','丙','戊','庚','壬'].indexOf(rel.b.charAt(0)) > -1 ? '阳' : '阴';
+          var TRAIT = { 木:'偏向成长与空间，重视被尊重的节奏', 火:'偏向表达与回应，重视被看见的感觉', 土:'偏向稳定与承诺，重视可预期的安排', 金:'偏向边界与规则，重视清晰的责任', 水:'偏向流动与感受，重视允许变化的空间' };
+          out.innerHTML = BU_YINYUAN.resultHtml({
+            title: '八字日主关系趣味结果',
+            facts: [rel.a + ' / ' + rel.b, '五行关系：' + rel.type, '阴阳：' + yangA + ' / ' + yangB],
+            sections: [
+              { title: '日主五行', items: [
+                '甲方日主 ' + rel.a + '，乙方日主 ' + rel.b + '，五行关系为' + rel.type + '。',
+                '阴阳配对为' + yangA + ' / ' + yangB + '：同阴阳偏向节奏相近，异阴阳偏向表达互补。这只是符号层面的观察。'
+              ] },
+              { title: '风格线索', items: [
+                '甲方（' + ea + '）：' + (TRAIT[ea] || '可观察其偏好') + '。',
+                '乙方（' + eb + '）：' + (TRAIT[eb] || '可观察其偏好') + '。',
+                rel.type === '同气' ? '同气组合容易理解彼此，也可能同时忽略同一类盲点。'
+                  : rel.type === '我生' || rel.type === '生我' ? '相生组合适合把支持说清楚，避免一方长期单向付出。'
+                  : '相克组合更需要明确边界，把差异变成可讨论的议题。'
+              ] },
+              { title: '观察建议', items: ['先看彼此如何谈钱、谈时间、谈边界，再回头看符号。', '把日主当作提问入口，而不是给对方贴标签。', '真实关系由选择和行为构成，不由两组天干决定。'] }
+            ],
+            questions: ['你们对「稳定」的理解一致吗？', '谁在承担没说出口的支持？', '哪类差异最需要被正面讨论？']
+          });
           out._payload = rel;
           award('yinyuan');
         } catch (err) { out.innerHTML = '<div class="notice">' + BU.esc(err.message) + '</div>'; }

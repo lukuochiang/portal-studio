@@ -50,11 +50,53 @@
       '</article>';
   }
   function resultHtml(items, question) {
+    var FOCUS = {
+      '今日提示': '今天最值得留意的一个面向', '你的状态': '你此刻可观察到的状态',
+      '关系走向': '互动中正在形成的方向', '过去': '已经发生并留下影响的部分',
+      '现在': '当下可以直接看到的事实', '建议': '可以马上尝试的调整',
+      '目标': '你真正想抵达的方向', '阻碍': '卡住进程的假设或条件',
+      '资源': '已经可用但未充分使用的方式', '下一步': '最小可执行的一步'
+    };
+    var ACTION = {
+      '火': '先定一个可执行动作，把推动力转成具体步骤。',
+      '水': '给感受命名，再用一句话告诉可信任的人。',
+      '风': '把判断依据写下来，区分事实与推测。',
+      '土': '盘点现有资源与限制，为下一步安排具体时间。'
+    };
+    var counts = { 火:0, 水:0, 风:0, 土:0, 大阿卡纳:0 };
+    items.forEach(function (i) { counts[i.card.element || '大阿卡纳']++; });
+    var dominant = ['火','水','风','土'].sort(function (a, b) { return counts[b] - counts[a]; })[0];
+    var reversed = items.filter(function (i) { return i.reversed; }).length;
+    var details = items.map(function (i) {
+      return i.position + '（' + (FOCUS[i.position] || '这一位置') + '）：' + i.card.name + '（' + (i.reversed ? '逆位' : '正位') + '）指向「' + i.meaning + '」。' +
+        (i.reversed ? '逆位把重点转向内部节奏或延迟，先看是什么在拖住它。' : '正位偏向显现与顺畅，先看它已经在哪里发生。');
+    });
+    var structure = counts['大阿卡纳'] >= Math.ceil(items.length / 2)
+      ? '大阿卡纳占 ' + counts['大阿卡纳'] + ' 张，议题更偏阶段性主题，不必急着落到日常细节。'
+      : '元素分布：火 ' + counts['火'] + '、水 ' + counts['水'] + '、风 ' + counts['风'] + '、土 ' + counts['土'] + '；偏向' + dominant + '，可作为主题线索，不是吉凶判断。';
+    var sections = [
+      { title: '牌面结构', items: [
+        structure,
+        '逆位 ' + reversed + ' / ' + items.length + '。逆位提示内化、延迟或需要调整，不等于坏结果。',
+        '牌位不是命运剧本，而是提问的切入口：同一组牌在不同问题下读法不同。'
+      ] },
+      { title: '逐位解读', items: details },
+      { title: '把牌带回现实', items: [
+        ACTION[dominant] || '先写一个能验证的小动作，再决定要不要深入。',
+        '把「牌说了什么」改写成「我打算观察什么」，解读才有用。',
+        '若问题还没变，隔天再抽一次；若问题已变，应重新提问而不是沿用旧牌。'
+      ] }
+    ];
+    var questions = [
+      '这张牌里，哪一句最像你正在经历的状态？',
+      '逆位提示的延迟，是否有现实中的对应条件？',
+      '今天最小的一步行动是什么？'
+    ];
     var facts = items.map(function (i) { return i.position + '：' + i.card.name + '（' + (i.reversed ? '逆位' : '正位') + '）'; });
-    var reading = items.map(function (i, idx) { return i.position + '看到' + i.card.name + '，' + i.meaning; });
+    facts.push('元素偏向：' + dominant + '；逆位 ' + reversed + ' 张');
     var res = BU_AI.interpret({
       title: question ? '关于「' + question + '」的塔罗提示' : '塔罗提示',
-      facts: facts, tags: ['塔罗'], reading: reading,
+      facts: facts, tags: ['塔罗'], sections: sections, questions: questions,
       caution: '牌面为本站原创文字卡，牌义为原创现代解读；塔罗适合反思与提问，不替代现实判断。'
     });
     return '<div class="tarot-stage">' + items.map(cardHtml).join('') + '</div>' +
