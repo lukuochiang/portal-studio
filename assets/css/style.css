@@ -152,6 +152,38 @@ h1, h2, h3, p { margin: 0; }
 .article p { margin-top: 8px; color: var(--muted); }
 .source-note { margin-top: 10px; font-size: 12px; color: var(--gold-deep); }
 
+/* 每日卜课、印章与小测 */
+.daily-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.daily-card { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.daily-card > .tag { align-self: flex-start; }
+.daily-card .btn { align-self: flex-start; margin-top: 4px; }
+.fortune-stage { width: 100%; }
+[data-badge-progress] { width: 100%; }
+.fortune-card { width: 100%; padding: 14px; background: var(--paper-2); border: 1px solid var(--line); }
+.fortune-card .level { display: inline-block; padding: 2px 8px; background: var(--seal); color: #fff; font-size: 12px; letter-spacing: .1em; }
+.fortune-card h3 { margin: 10px 0 6px; font: 700 20px/1.3 var(--serif); }
+.fortune-card p { margin-top: 6px; font-size: 14px; }
+.fortune-card .tag { margin-top: 10px; }
+.reveal, .tarot-stage .tarot-card, .hex-lines .hex-line { animation: bu-reveal .45s var(--ease) both; }
+.tarot-stage .tarot-card:nth-child(2), .hex-lines .hex-line:nth-child(2) { animation-delay: .06s; }
+.tarot-stage .tarot-card:nth-child(3), .hex-lines .hex-line:nth-child(3) { animation-delay: .12s; }
+.tarot-stage .tarot-card:nth-child(4), .hex-lines .hex-line:nth-child(4) { animation-delay: .18s; }
+.hex-lines .hex-line:nth-child(5) { animation-delay: .24s; }
+.hex-lines .hex-line:nth-child(6) { animation-delay: .3s; }
+@keyframes bu-reveal { from { opacity: 0; transform: translateY(10px) rotateX(-6deg); } to { opacity: 1; transform: none; } }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px; }
+.badge { display: grid; place-items: center; gap: 4px; padding: 10px 4px; border: 1px dashed var(--line); color: var(--muted); text-align: center; }
+.badge span { font: 700 22px/1 var(--serif); }
+.badge small { font-size: 11px; }
+.badge.owned { border-style: solid; border-color: var(--seal); color: var(--seal); background: rgba(154,74,59,.06); }
+.quiz-option { display: block; width: 100%; text-align: left; padding: 10px 14px; margin-top: 8px; border: 1px solid var(--line); background: var(--paper); }
+.quiz-option:hover { border-color: var(--gold); }
+.quiz-option.correct { border-color: var(--jade); background: rgba(78,106,94,.12); color: var(--jade); }
+.quiz-option.wrong { border-color: var(--seal); background: rgba(154,74,59,.1); color: var(--seal); }
+.quiz-option.quiet { opacity: .45; }
+.quiz-feedback { margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+.quiz-feedback .btn { margin-top: 10px; }
+
 /* 页脚 */
 .site-footer { margin-top: 40px; padding: 54px 0 24px; background: var(--ink); color: #EDE3D0; }
 .footer-inner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(140px, .7fr) minmax(260px, 1.3fr); gap: 36px; align-items: start; }
@@ -179,6 +211,8 @@ h1, h2, h3, p { margin: 0; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-art { width: min(100%, 360px); margin: 0 auto; }
   .topic-grid, .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .daily-grid { grid-template-columns: 1fr 1fr; }
+  .daily-grid > :last-child { grid-column: 1 / -1; }
   .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
   .footer-brand-block { grid-column: 1 / -1; }
 }
@@ -189,7 +223,8 @@ h1, h2, h3, p { margin: 0; }
   .mobile-nav { display: none; position: absolute; left: 0; right: 0; top: 68px; padding: 12px 18px 18px; background: var(--paper); border-bottom: 1px solid var(--line); }
   .mobile-nav.open { display: grid; gap: 10px; }
   .section { padding: 54px 0; }
-  .topic-grid, .grid-2, .grid-3, .grid-4, .form-grid, .result-grid, .tarot-stage { grid-template-columns: 1fr; }
+  .topic-grid, .grid-2, .grid-3, .grid-4, .form-grid, .result-grid, .tarot-stage, .daily-grid { grid-template-columns: 1fr; }
+  .daily-grid > :last-child { grid-column: auto; }
   .hero { padding: 46px 0 56px; }
   .hero h1 { font-size: clamp(76px, 26vw, 120px); }
   .footer-inner { grid-template-columns: 1fr; gap: 24px; }

@@ -4,6 +4,55 @@
   var $ = BU.$, $$ = BU.$$;
   function page() { return document.body.getAttribute('data-page') || ''; }
 
+  function badgeList() { return BU.store.get('badges', []); }
+  function award(id) {
+    var list = badgeList();
+    if (list.indexOf(id) > -1) return false;
+    var def = (window.BU_BADGES || []).filter(function (b) { return b.id === id; })[0];
+    if (!def) return false;
+    list.push(id);
+    BU.store.set('badges', list);
+    BU.toast('解锁卜册印章 · ' + def.name);
+    return true;
+  }
+  function checkinList() { return BU.store.get('checkins', []); }
+  function dayDiff(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
+  function streakDays() {
+    var list = checkinList().slice().sort();
+    if (!list.length) return 0;
+    if (dayDiff(list[list.length - 1], BU.todayKey()) > 1) return 0;
+    var n = 1;
+    for (var i = list.length - 1; i > 0; i--) {
+      if (dayDiff(list[i - 1], list[i]) === 1) n++; else break;
+    }
+    return n;
+  }
+  function doCheckin() {
+    var k = BU.todayKey(), list = checkinList();
+    if (list.indexOf(k) > -1) return false;
+    list.push(k);
+    BU.store.set('checkins', list);
+    award('daily');
+    if (streakDays() >= 7) award('daily7');
+    return true;
+  }
+  function renderBadges() {
+    $$('[data-badge-progress], [data-badge-wall]').forEach(function (box) {
+      var owned = badgeList(), all = window.BU_BADGES || [];
+      box.innerHTML = '<div class="badge-grid">' + all.map(function (b) {
+        var on = owned.indexOf(b.id) > -1;
+        return '<div class="badge' + (on ? ' owned' : '') + '" title="' + BU.esc(b.desc) + '"><span>' + BU.esc(on ? b.glyph : '·') + '</span><small>' + BU.esc(on ? b.name : '未解锁') + '</small></div>';
+      }).join('') + '</div>' + (box.hasAttribute('data-badge-progress') ? '<p class="muted" style="margin-top:12px">已收集 ' + owned.length + ' / ' + all.length + ' 枚印章</p>' : '');
+    });
+  }
+  function fortune(seed) {
+    var r = BU.rng(seed || (BU.todayKey() + ':fortune'));
+    return BU.pick(window.BU_FORTUNES || [], r);
+  }
+  function fortuneHtml(f) {
+    return '<div class="fortune-card reveal"><span class="level">' + BU.esc(f.level) + '</span><h3>' + BU.esc(f.title) + '</h3><p>' + BU.esc(f.text) + '</p><p class="muted">' + BU.esc(f.advice) + '</p><span class="tag">' + BU.esc(f.tag) + '</span></div>';
+  }
+
   function initHome() {
     var daily = BU_TAROT.daily()[0];
     var box = $('[data-daily-tarot]');
@@ -11,6 +60,30 @@
     var hex = BU_ADVANCED.dailyHexagram();
     var hbox = $('[data-daily-hex]');
     if (hbox) hbox.textContent = hex.no + ' · ' + hex.name;
+
+    var check = $('[data-checkin]');
+    if (check) {
+      var streak = $('[data-streak]');
+      function paintCheckin() {
+        var done = checkinList().indexOf(BU.todayKey()) > -1;
+        if (streak) streak.textContent = '已连续签到 ' + streakDays() + ' 天';
+        check.textContent = done ? '今日已签到' : '今日签到';
+        check.disabled = done;
+      }
+      paintCheckin();
+      check.addEventListener('click', function () {
+        if (doCheckin()) { paintCheckin(); renderBadges(); BU.toast('签到成功'); }
+      });
+    }
+    var fbox = $('[data-fortune-result]');
+    if (fbox) {
+      fbox.innerHTML = fortuneHtml(fortune());
+      var dailyBtn = $('[data-fortune-draw]');
+      var randomBtn = $('[data-fortune-random]');
+      if (dailyBtn) dailyBtn.addEventListener('click', function () { fbox.innerHTML = fortuneHtml(fortune()); });
+      if (randomBtn) randomBtn.addEventListener('click', function () { fbox.innerHTML = fortuneHtml(fortune(Date.now() + ':' + Math.random())); });
+    }
+    renderBadges();
   }
 
   function initTarot() {
@@ -24,6 +97,7 @@
       var items = BU_TAROT.draw(spread, question);
       out.innerHTML = BU_TAROT.resultHtml(items, question);
       out._payload = { items: items.map(function (i) { return { p:i.position, c:i.card.name, r:i.reversed }; }), question: question };
+      award('tarot');
     });
     document.addEventListener('click', function (e) {
       if (!e.target.matches('[data-tarot-save]')) return;
@@ -48,6 +122,7 @@
         var r = BU_BAZI.calculate(input);
         out.innerHTML = BU_BAZI.resultHtml(r);
         out._payload = { pillars: r.pillars, dayMaster: r.dayMaster, input: input };
+        award('bazi');
       } catch (err) { out.innerHTML = '<div class="notice">' + BU.esc(err.message) + '</div>'; }
     });
     document.addEventListener('click', function (e) {
@@ -68,6 +143,7 @@
         var za = BU_YINYUAN.zodiac(a), zb = BU_YINYUAN.zodiac(b), r = BU_YINYUAN.pairResult(za, zb);
         out.innerHTML = '<div class="result"><h3>' + za + ' × ' + zb + '　' + r.score + ' 分</h3><p>' + BU.esc(r.label) + '</p><ul>' + r.notes.map(function (n) { return '<li>' + BU.esc(n) + '</li>'; }).join('') + '</ul></div>' + BU_YINYUAN.resultHtml({ title:'生肖配对趣味结果', facts:[za + ' 与 ' + zb, r.label], reading:r.notes });
         out._payload = { a:a, b:b, za:za, zb:zb, score:r.score };
+        award('yinyuan');
       });
     }
     var signBox = $('[data-yinyuan-sign]');
@@ -83,6 +159,7 @@
           var rel = BU_YINYUAN.baziRelation(val('a'), val('b'));
           out.innerHTML = BU_YINYUAN.resultHtml({ title:'八字日主关系趣味结果', facts:[rel.a + ' / ' + rel.b, '关系：' + rel.type], reading:['日主关系只是相处风格的入口，不能推导婚姻结论。'] });
           out._payload = rel;
+          award('yinyuan');
         } catch (err) { out.innerHTML = '<div class="notice">' + BU.esc(err.message) + '</div>'; }
       });
     }
@@ -96,7 +173,7 @@
     var out = $('[data-liuyu-result]');
     var draw = $('[data-liuyu-draw]');
     var manualForm = $('[data-liuyu-manual]');
-    function show(r) { out.innerHTML = BU_LIYU.resultHtml(r); out._payload = { ben:r.ben, bian:r.bian, values:r.values, moving:r.moving }; }
+    function show(r) { out.innerHTML = BU_LIYU.resultHtml(r); out._payload = { ben:r.ben, bian:r.bian, values:r.values, moving:r.moving }; award('liuyu'); }
     if (draw) draw.addEventListener('click', function () { show(BU_LIYU.cast()); });
     if (manualForm) manualForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -128,7 +205,7 @@
       var answers = {};
       BU.$$('[data-fs]', form).forEach(function (el) { answers[el.getAttribute('data-fs')] = el.value; });
       var r = BU_FENGSHUI.analyze(answers);
-      out.innerHTML = BU_FENGSHUI.resultHtml(r); out._payload = r;
+      out.innerHTML = BU_FENGSHUI.resultHtml(r); out._payload = r; award('fengshui');
     });
     document.addEventListener('click', function (e) {
       if (!e.target.matches('[data-fengshui-save]')) return;
@@ -145,9 +222,52 @@
     if (h) { var d = BU_ADVANCED.dailyHexagram(); h.textContent = d.no + ' · ' + d.name; }
   }
 
+  function initQuiz() {
+    var stage = $('[data-quiz-stage]');
+    if (!stage) return;
+    var scoreBox = $('[data-quiz-score]');
+    var best = Number(BU.store.get('quizBest', 0)) || 0;
+    var state = null;
+    function paintBest() { if (scoreBox) scoreBox.textContent = '最佳 ' + best + ' / 5'; }
+    function paint() {
+      if (!state) {
+        stage.innerHTML = '<p class="section-desc">从题库随机抽 5 题，答对越多越懂本站规则。</p><button class="btn small" type="button" data-quiz-start>开始答题</button>';
+        return;
+      }
+      if (state.i >= state.questions.length) {
+        var perfect = state.score === state.questions.length;
+        if (perfect) award('quiz');
+        if (state.score > best) { best = state.score; BU.store.set('quizBest', best); }
+        paintBest();
+        stage.innerHTML = '<div class="quiz-done"><h3>答对 ' + state.score + ' / ' + state.questions.length + '</h3><p class="muted">' + (perfect ? '全部答对，明理印章已解锁。' : '再试一轮，题目顺序会重新洗牌。') + '</p><button class="btn small" type="button" data-quiz-retry>再来一次</button></div>';
+        return;
+      }
+      var q = state.questions[state.i];
+      stage.innerHTML = '<div class="quiz-q"><span class="tag">第 ' + (state.i + 1) + ' / ' + state.questions.length + ' 题</span><h3>' + BU.esc(q.q) + '</h3><div class="quiz-options">' + q.options.map(function (o, i) { return '<button class="quiz-option" type="button" data-opt="' + i + '">' + BU.esc(o) + '</button>'; }).join('') + '</div><div class="quiz-feedback" data-quiz-feedback></div></div>';
+    }
+    stage.addEventListener('click', function (e) {
+      if (e.target.matches('[data-quiz-start], [data-quiz-retry]')) {
+        state = { questions: BU.shuffle(window.BU_QUIZ || [], BU.rng(Date.now() + ':' + Math.random())).slice(0, 5), i: 0, score: 0, locked: false };
+        paint(); return;
+      }
+      if (e.target.matches('[data-quiz-next]')) { state.i++; state.locked = false; paint(); return; }
+      var btn = e.target.closest('[data-opt]');
+      if (!btn || state.locked) return;
+      var idx = Number(btn.getAttribute('data-opt')), q = state.questions[state.i], ok = idx === q.answer;
+      state.locked = true;
+      if (ok) state.score++;
+      $$('[data-opt]', stage).forEach(function (b, i) { b.classList.add(i === q.answer ? 'correct' : (i === idx ? 'wrong' : 'quiet')); });
+      $('[data-quiz-feedback]', stage).innerHTML = '<p>' + (ok ? '答对了。' : '差一点。') + BU.esc(q.why) + '</p><button class="btn small" type="button" data-quiz-next>下一题</button>';
+    });
+    paintBest();
+    paint();
+  }
+
   function initKnowledge() {
     var list = $('[data-knowledge-list]');
     if (!list) return;
+    list.addEventListener('toggle', function (e) { if (e.target.tagName === 'DETAILS' && e.target.open) award('reader'); }, true);
+    initQuiz();
     var all = window.BU_KNOWLEDGE || [];
     function render(cat) {
       var items = cat === '全部' ? all : all.filter(function (a) { return a.cat === cat; });
@@ -181,6 +301,12 @@
     box.innerHTML = list.length ? list.map(function (r) {
       return '<article class="article"><div class="meta-row"><span class="tag">' + BU.esc(r.type) + '</span><span>' + new Date(r.at).toLocaleString() + '</span></div><h3>' + BU.esc(r.title) + '</h3><p>' + BU.esc(JSON.stringify(r.payload).slice(0, 180)) + '</p></article>';
     }).join('') : '<p class="muted">暂无本地记录。点击各功能里的“保存到本地”后会出现在这里。</p>';
+    var wall = $('[data-badge-wall]');
+    if (wall) {
+      var streak = $('[data-record-streak]');
+      if (streak) streak.textContent = '连续签到 ' + streakDays() + ' 天';
+      renderBadges();
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
