@@ -138,7 +138,7 @@
       '偏少的五行，是否正好是你想补的生活面向？'
     ];
     var facts = ['四柱：' + r.pillars.join(' '), '日主：' + r.dayMaster + '（' + dayEl + '）', '月令：' + monthBranch + '（' + monthEl + '，' + ling + '）', '五行：' + wu, '十神：' + Object.keys(r.tenGods).map(function (k) { return k + '干' + r.tenGods[k]; }).join('、')];
-    var res = BU_AI.interpret({ title: '八字基础排盘结果', facts: facts, tags: ['八字', '五行', '十神', '月令'], sections: sections, questions: questions, caution: '基础版未包含大运、流年、藏干、通根与完整旺衰；月令标记为简化口径，不用于确定人生结论。' });
+    var res = BU_AI.interpret({ title: '八字基础排盘结果', module: 'bazi', facts: facts, tags: ['八字', '五行', '十神', '月令'], sections: sections, questions: questions, caution: '基础版未包含大运、流年、藏干、通根与完整旺衰；月令标记为简化口径，不用于确定人生结论。' });
     return '<div class="result-grid">' + r.pillars.map(function (p, i) { return '<div class="pillar"><span>' + r.labels[i] + '</span><b>' + p + '</b></div>'; }).join('') + '</div>' +
       '<p><b>日主：</b>' + r.dayMaster + '　<b>五行：</b>' + wu + '</p>' +
       '<p><b>十神：</b>' + Object.keys(r.tenGods).map(function (k) { return k + '干 ' + r.tenGods[k]; }).join('　') + '</p>' +

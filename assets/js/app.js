@@ -4,6 +4,12 @@
   var $ = BU.$, $$ = BU.$$;
   function page() { return document.body.getAttribute('data-page') || ''; }
 
+  function collect(key, ids) {
+    var list = BU.store.get(key, []);
+    ids.forEach(function (id) { if (list.indexOf(id) < 0) list.push(id); });
+    BU.store.set(key, list);
+    return list;
+  }
   function badgeList() { return BU.store.get('badges', []); }
   function award(id) {
     var list = badgeList();
@@ -53,6 +59,19 @@
     return '<div class="fortune-card reveal"><span class="level">' + BU.esc(f.level) + '</span><h3>' + BU.esc(f.title) + '</h3><p>' + BU.esc(f.text) + '</p><p class="muted">' + BU.esc(f.advice) + '</p><span class="tag">' + BU.esc(f.tag) + '</span></div>';
   }
 
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest('.tarot-card');
+    if (card) { card.classList.toggle('flipped'); return; }
+    var btn = e.target.closest('[data-perspective]');
+    if (!btn) return;
+    var wrap = btn.closest('.perspective');
+    if (!wrap) return;
+    $$('[data-perspective]', wrap).forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var panel = $('[data-perspective-panel]', wrap);
+    if (panel) panel.innerHTML = BU_AI.perspectiveHtml(btn.getAttribute('data-module'), btn.getAttribute('data-perspective'));
+  });
+
   function initHome() {
     var daily = BU_TAROT.daily()[0];
     var box = $('[data-daily-tarot]');
@@ -97,6 +116,7 @@
       var items = BU_TAROT.draw(spread, question);
       out.innerHTML = BU_TAROT.resultHtml(items, question);
       out._payload = { items: items.map(function (i) { return { p:i.position, c:i.card.name, r:i.reversed }; }), question: question };
+      collect('tarotSeen', items.map(function (i) { return i.card.id; }));
       award('tarot');
     });
     document.addEventListener('click', function (e) {
@@ -208,8 +228,13 @@
     var out = $('[data-liuyu-result]');
     var draw = $('[data-liuyu-draw]');
     var manualForm = $('[data-liuyu-manual]');
-    function show(r) { out.innerHTML = BU_LIYU.resultHtml(r); out._payload = { ben:r.ben, bian:r.bian, values:r.values, moving:r.moving }; award('liuyu'); }
-    if (draw) draw.addEventListener('click', function () { show(BU_LIYU.cast()); });
+    function show(r) { out.innerHTML = BU_LIYU.resultHtml(r); out._payload = { ben:r.ben, bian:r.bian, values:r.values, moving:r.moving }; collect('hexSeen', [String(r.ben.no), String(r.bian.no)]); award('liuyu'); }
+    if (draw) draw.addEventListener('click', function () {
+      var r = BU_LIYU.cast();
+      draw.disabled = true;
+      out.innerHTML = '<div class="coin-stage"><span class="coin">卜</span><span class="coin">卜</span><span class="coin">卜</span><p>三枚铜钱起卦中…</p></div>';
+      setTimeout(function () { show(r); draw.disabled = false; }, 720);
+    });
     if (manualForm) manualForm.addEventListener('submit', function (e) {
       e.preventDefault();
       try { show(BU_LIYU.manual($('[data-liuyu-values]').value.split(/[\s,，]+/))); }
@@ -341,6 +366,22 @@
       var streak = $('[data-record-streak]');
       if (streak) streak.textContent = '连续签到 ' + streakDays() + ' 天';
       renderBadges();
+    }
+    var col = $('[data-collection]');
+    if (col) {
+      var seenTarot = BU.store.get('tarotSeen', []), seenHex = BU.store.get('hexSeen', []);
+      var deck = BU_TAROT ? BU_TAROT.deck() : [];
+      var hexNames = window.BU_HEXAGRAMS || [];
+      function row(name, seen, total, names) {
+        var pct = Math.round(seen.length / Math.max(total, 1) * 100);
+        return '<div class="collection-row"><div class="meta-row"><b>' + BU.esc(name) + '</b><span>' + seen.length + ' / ' + total + '</span></div>' +
+          '<div class="collection-bar"><i style="width:' + pct + '%"></i></div>' +
+          '<p class="collection-names">' + (names.length ? BU.esc(names.slice(0, 12).join('、')) + (names.length > 12 ? ' 等' : '') : '还没有收集，去抽牌或起卦吧。') + '</p></div>';
+      }
+      col.innerHTML = row('塔罗牌册', seenTarot, deck.length, seenTarot.map(function (id) {
+        var c = deck.filter(function (x) { return x.id === id; })[0];
+        return c ? c.name : id;
+      })) + row('六爻卦册', seenHex, hexNames.length, seenHex.map(function (n) { return hexNames[Number(n) - 1] || n; }));
     }
   }
 

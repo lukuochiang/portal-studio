@@ -40,13 +40,23 @@
   function cardHtml(item, index) {
     var c = item.card;
     if (!c) return '';
-    return '<article class="tarot-card' + (item.reversed ? ' reversed' : '') + '">' +
-      '<span class="pos">' + BU.esc(item.position) + '</span>' +
-      '<span class="roman">' + BU.esc(c.code) + '</span>' +
-      '<span class="glyph">' + BU.esc(c.glyph) + '</span>' +
-      '<span class="name">' + BU.esc(c.name) + '</span>' +
-      '<span class="orientation">' + (item.reversed ? '逆位' : '正位') + '</span>' +
-      '<span class="sr-only">' + BU.esc(item.meaning) + '</span>' +
+    return '<article class="tarot-card' + (item.reversed ? ' reversed' : '') + '" title="点击翻看牌义">' +
+      '<div class="tarot-inner">' +
+        '<div class="tarot-face tarot-front">' +
+          '<span class="pos">' + BU.esc(item.position) + '</span>' +
+          '<span class="roman">' + BU.esc(c.code) + '</span>' +
+          '<span class="glyph">' + BU.esc(c.glyph) + '</span>' +
+          '<span class="name">' + BU.esc(c.name) + '</span>' +
+          '<span class="orientation">' + (item.reversed ? '逆位' : '正位') + '</span>' +
+          '<span class="flip-hint">点击翻牌</span>' +
+        '</div>' +
+        '<div class="tarot-face tarot-back">' +
+          '<span class="pos">' + BU.esc(item.position) + ' · 牌义</span>' +
+          '<h4>' + BU.esc(c.name) + '</h4>' +
+          '<p>' + BU.esc(item.meaning) + '</p>' +
+          '<small>点击返回牌面</small>' +
+        '</div>' +
+      '</div>' +
       '</article>';
   }
   function resultHtml(items, question) {
@@ -96,7 +106,7 @@
     facts.push('元素偏向：' + dominant + '；逆位 ' + reversed + ' 张');
     var res = BU_AI.interpret({
       title: question ? '关于「' + question + '」的塔罗提示' : '塔罗提示',
-      facts: facts, tags: ['塔罗'], sections: sections, questions: questions,
+      module: 'tarot', facts: facts, tags: ['塔罗'], sections: sections, questions: questions,
       caution: '牌面为本站原创文字卡，牌义为原创现代解读；塔罗适合反思与提问，不替代现实判断。'
     });
     return '<div class="tarot-stage">' + items.map(cardHtml).join('') + '</div>' +

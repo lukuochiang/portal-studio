@@ -123,6 +123,13 @@ h1, h2, h3, p { margin: 0; }
 .reading-section li, .reading-questions li { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
 .reading-questions { margin-top: 16px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); }
 .reading-questions b { color: var(--ink); }
+.perspective { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.perspective-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.perspective-view { padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); }
+.perspective-view h4 { font: 700 15px/1.4 var(--serif); color: var(--gold-deep); }
+.perspective-view ul { margin: 8px 0 0; padding-left: 20px; }
+.perspective-view li { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.perspective-view .muted { margin-top: 10px; font-size: 13px; }
 .result-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
 .pillar { padding: 14px 10px; border: 1px solid var(--line); background: var(--surface); text-align: center; }
 .pillar b { display: block; font: 700 20px/1.3 var(--serif); }
@@ -131,15 +138,23 @@ h1, h2, h3, p { margin: 0; }
 
 /* 塔罗牌 */
 .tarot-stage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
-.tarot-card { position: relative; min-height: 270px; padding: 18px; border: 1px solid var(--gold); background: linear-gradient(160deg, var(--surface), var(--paper-2)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.tarot-card::before { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(178,138,69,.35); }
+.tarot-card { position: relative; min-height: 270px; perspective: 900px; cursor: pointer; }
+.tarot-inner { position: relative; width: 100%; height: 100%; min-height: 270px; transform-style: preserve-3d; transition: transform .55s var(--ease); }
+.tarot-card.flipped .tarot-inner { transform: rotateY(180deg); }
+.tarot-face { position: absolute; inset: 0; backface-visibility: hidden; padding: 18px; border: 1px solid var(--gold); background: linear-gradient(160deg, var(--surface), var(--paper-2)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.tarot-face::before { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(178,138,69,.35); pointer-events: none; }
+.tarot-back { transform: rotateY(180deg); background: var(--paper-2); }
+.tarot-back h4 { font: 700 20px/1.3 var(--serif); }
+.tarot-back p { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+.tarot-back small { position: absolute; bottom: 18px; color: var(--muted); font-size: 12px; }
 .tarot-card .roman { font: 700 12px/1 var(--serif); letter-spacing: .2em; color: var(--gold-deep); }
 .tarot-card .glyph { margin: 16px 0; font: 700 52px/1 var(--serif); color: var(--seal); }
 .tarot-card .name { font: 700 20px/1.3 var(--serif); }
 .tarot-card .pos { position: absolute; top: 18px; left: 18px; font-size: 12px; color: var(--muted); }
 .tarot-card .orientation { margin-top: 8px; font-size: 13px; color: var(--gold-deep); }
-.tarot-card.reversed { transform: rotate(180deg); }
-.tarot-card.reversed > * { transform: rotate(180deg); }
+.tarot-card .flip-hint { position: absolute; bottom: 18px; font-size: 12px; color: var(--gold-deep); }
+.tarot-card.reversed .glyph { transform: rotate(180deg); }
+.tarot-card.reversed .orientation { color: var(--seal); }
 
 /* 卦象 */
 .hex-lines { display: grid; gap: 8px; margin: 16px 0; }
@@ -148,6 +163,12 @@ h1, h2, h3, p { margin: 0; }
 .hex-line.yin i:first-child { background: transparent; }
 .hex-line.yin i:last-child { background: transparent; }
 .hex-line.moving::after { content: '动'; margin-left: 8px; font-size: 12px; color: var(--seal); }
+.coin-stage { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; min-height: 180px; perspective: 500px; }
+.coin-stage p { width: 100%; text-align: center; color: var(--muted); font-size: 13px; }
+.coin { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; font: 700 22px/1 var(--serif); color: var(--gold-deep); animation: bu-toss .5s ease-in-out infinite alternate; }
+.coin:nth-child(2) { animation-delay: .12s; }
+.coin:nth-child(3) { animation-delay: .24s; }
+@keyframes bu-toss { from { transform: rotateY(0) translateY(0); } to { transform: rotateY(180deg) translateY(-10px); } }
 
 /* 知识库 */
 .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
@@ -182,6 +203,11 @@ h1, h2, h3, p { margin: 0; }
 .badge span { font: 700 22px/1 var(--serif); }
 .badge small { font-size: 11px; }
 .badge.owned { border-style: solid; border-color: var(--seal); color: var(--seal); background: rgba(154,74,59,.06); }
+.collection-row { margin-top: 14px; }
+.collection-row .meta-row { justify-content: space-between; }
+.collection-bar { height: 6px; margin-top: 6px; background: var(--paper-2); }
+.collection-bar i { display: block; height: 100%; background: var(--seal); }
+.collection-names { margin-top: 6px; font-size: 12px; color: var(--muted); }
 .quiz-option { display: block; width: 100%; text-align: left; padding: 10px 14px; margin-top: 8px; border: 1px solid var(--line); background: var(--paper); }
 .quiz-option:hover { border-color: var(--gold); }
 .quiz-option.correct { border-color: var(--jade); background: rgba(78,106,94,.12); color: var(--jade); }

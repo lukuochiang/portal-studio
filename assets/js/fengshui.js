@@ -65,7 +65,7 @@
       '你记录的「问题」是事实，还是对空间的猜测？'
     ];
     var facts = ['观察评分：' + r.score + '/50', '整体：' + r.level, '优先项：' + (r.priorities.length ? r.priorities.slice(0, 3).map(function (d) { return d.key; }).join('、') : '无')];
-    var res = BU_AI.interpret({ title: '阳宅环境观察结果', facts: facts, tags: ['风水'], sections: sections, questions: questions,
+    var res = BU_AI.interpret({ title: '阳宅环境观察结果', module: 'fengshui', facts: facts, tags: ['风水'], sections: sections, questions: questions,
       caution: '这是基于常见居住舒适度的现代观察清单，不是八宅/玄空的实地排盘，不构成风水定论。' });
     return BU_AI.render(res) + '<div class="actions" style="margin-top:16px"><button class="btn small soft" type="button" data-fengshui-save>保存到本地</button></div>';
   }

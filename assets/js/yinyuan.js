@@ -49,7 +49,7 @@
   function resultHtml(data) {
     var facts = data.facts || [];
     var res = BU_AI.interpret({
-      title: data.title || '姻缘趣味结果', facts: facts, tags: ['姻缘'],
+      title: data.title || '姻缘趣味结果', module: 'yinyuan', facts: facts, tags: ['姻缘'],
       sections: data.sections || [],
       reading: (data.reading && data.reading.length) ? data.reading : ['未命中本站规则中的特殊组合，可从日常相处与沟通方式观察。'],
       questions: data.questions || [],

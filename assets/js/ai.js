@@ -9,6 +9,19 @@
     });
     return (hits.length ? hits : all).slice(0, 3);
   }
+  function perspectiveHtml(module, id) {
+    var cfg = (window.BU_PERSPECTIVES || {})[module];
+    if (!cfg) return '';
+    var v = cfg.views.filter(function (x) { return x.id === id; })[0] || cfg.views[0];
+    return '<div class="perspective-view"><h4>' + BU.esc(v.name) + '</h4><ul>' + list(v.items) + '</ul><p class="muted">' + BU.esc(v.question) + '</p></div>';
+  }
+  function perspectivePanel(module) {
+    var cfg = (window.BU_PERSPECTIVES || {})[module];
+    if (!cfg) return '';
+    return '<div class="perspective"><b>' + BU.esc(cfg.label) + '</b><div class="perspective-tabs">' + cfg.views.map(function (v, i) {
+      return '<button class="chip' + (i === 0 ? ' active' : '') + '" type="button" data-perspective="' + v.id + '" data-module="' + module + '">' + BU.esc(v.name) + '</button>';
+    }).join('') + '</div><div data-perspective-panel>' + perspectiveHtml(module, cfg.views[0].id) + '</div></div>';
+  }
   function interpret(input) {
     var facts = input.facts || [];
     var tags = input.tags || [];
@@ -16,6 +29,7 @@
     return {
       label: BU_AI_LABELS.local,
       title: input.title || '本地解读',
+      module: input.module || '',
       facts: facts,
       sections: input.sections || [],
       reading: input.reading || [],
@@ -42,9 +56,10 @@
     if (result.questions && result.questions.length) {
       html += '<div class="reading-questions"><b>可带回的问题</b>' + list(result.questions) + '</div>';
     }
+    if (result.module) html += perspectivePanel(result.module);
     html += '<p><b>' + BU.esc(BU_AI_LABELS.source) + '：</b>' + (result.sources || []).map(function (s) { return BU.esc(s.title) + '（' + BU.esc(s.note) + '）'; }).join('；') + '</p>' +
       '<div class="notice"><b>' + BU.esc(BU_AI_LABELS.caution) + '：</b>' + BU.esc(result.caution) + '</div></div>';
     return html;
   }
-  window.BU_AI = { interpret: interpret, render: render, articlesFor: articlesFor };
+  window.BU_AI = { interpret: interpret, render: render, articlesFor: articlesFor, perspectiveHtml: perspectiveHtml };
 })();

@@ -110,7 +110,7 @@
     ];
     var facts = ['本卦：' + r.ben.no + ' ' + r.ben.name, '上卦：' + r.upperTrigram.name + '（' + ue + '），下卦：' + r.lowerTrigram.name + '（' + le + '）',
       '动爻：' + (r.moving.length ? movingLayers : '无'), '变卦：' + r.bian.no + ' ' + r.bian.name + '（' + changedLower.name + '/' + changedUpper.name + '）'];
-    var res = BU_AI.interpret({ title: '六爻起卦结果', facts: facts, tags: ['六爻', '易经'], sections: sections, questions: questions,
+    var res = BU_AI.interpret({ title: '六爻起卦结果', module: 'liuyu', facts: facts, tags: ['六爻', '易经'], sections: sections, questions: questions,
       caution: '本站只展示规则计算结果与原创现代解读，不展示未经核验的卦辞、爻辞原文；动爻分层为现代反思工具。' });
     return '<div class="grid-2"><div><h3>本卦 · ' + BU.esc(r.ben.name) + '</h3><div class="hex-lines">' + linesHtml(r) + '</div></div>' +
       '<div><div class="kv"><dt>下卦</dt><dd>' + BU.esc(r.lowerTrigram.name) + '</dd><dt>上卦</dt><dd>' + BU.esc(r.upperTrigram.name) + '</dd><dt>动爻</dt><dd>' + BU.esc(r.moving.join('、') || '无') + '</dd><dt>变卦</dt><dd>' + BU.esc(r.bian.name) + '</dd></div></div></div>' + BU_AI.render(res) +
