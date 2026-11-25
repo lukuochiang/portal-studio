@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卜 · BU｜探古今之术，寻心中之问</title>
+<meta name="description" content="卜 · BU：八字、姻缘、风水、塔罗、六爻与进阶术数的知识整理和互动体验。">
+<meta name="theme-color" content="#F5EEE0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>window.BU_BASE='';</script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/core.js" defer></script>
+<script src="assets/js/ai.js" defer></script>
+<script src="assets/js/tarot.js" defer></script>
+<script src="assets/js/bazi.js" defer></script>
+<script src="assets/js/yinyuan.js" defer></script>
+<script src="assets/js/liuyu.js" defer></script>
+<script src="assets/js/fengshui.js" defer></script>
+<script src="assets/js/advanced.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="home">
+<div data-shell>
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">传统术数文化 × 现代互动体验</span>
+        <h1><span class="seal-char">卜</span></h1>
+        <p class="hero-sub">探古今之术，寻心中之问。</p>
+        <p class="hero-copy">八字、姻缘、风水、塔罗、六爻。从传统智慧出发，以现代方式探索未知；计算结果由规则生成，解读尽量标明依据。</p>
+        <div class="actions hero-actions">
+          <a class="btn" href="#topics">开始探索</a>
+          <a class="btn soft" href="knowledge/index.html">先读知识库</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-ring"></div>
+        <div class="hero-glyph">卜</div>
+        <div class="daily-chip">今日卦象 · <span data-daily-hex></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="topics">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Six Paths</span>
+        <h2 class="section-title">六条入门路径</h2>
+        <p class="section-desc">从想问的问题出发，而不是从术语开始。每个入口都标明规则、依据和边界。</p>
+      </div>
+      <div class="topic-grid">
+        <a class="topic" href="bazi/"><span class="topic-id">01 · TIME</span><h3>八字命理</h3><p>输入公历出生信息，生成四柱与五行分布。</p><span class="topic-arrow">进入排盘 →</span></a>
+        <a class="topic" href="yinyuan/"><span class="topic-id">02 · BOND</span><h3>姻缘测算</h3><p>生肖、日主与趣味签，只作轻松参考。</p><span class="topic-arrow">进入测算 →</span></a>
+        <a class="topic" href="fengshui/"><span class="topic-id">03 · SPACE</span><h3>风水堪舆</h3><p>从采光、通风、动线开始观察居住空间。</p><span class="topic-arrow">进入观察 →</span></a>
+        <a class="topic" href="tarot/"><span class="topic-id">04 · CARDS</span><h3>塔罗占卜</h3><p>每日一牌、单张抽牌与三张牌阵。</p><span class="topic-arrow">进入牌阵 →</span></a>
+        <a class="topic" href="liuyu/"><span class="topic-id">05 · LINES</span><h3>六爻占卜</h3><p>铜钱起卦，看本卦、动爻与变卦。</p><span class="topic-arrow">进入起卦 →</span></a>
+        <a class="topic" href="advanced/"><span class="topic-id">06 · DEPTH</span><h3>进阶术数</h3><p>奇门、紫微、易经与佛学典籍的入口。</p><span class="topic-arrow">进入进阶 →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="card">
+        <span class="kicker">Daily Card</span>
+        <h2 class="section-title">今日一牌</h2>
+        <p class="section-desc">按日期固定生成，适合作为一天的提问入口。</p>
+        <div class="result" data-daily-tarot></div>
+        <p style="margin-top:16px"><a class="btn small" href="tarot/">查看完整牌阵</a></p>
+      </div>
+      <div class="card">
+        <span class="kicker">Reading Room</span>
+        <h2 class="section-title">先懂规则，再看结果</h2>
+        <p class="section-desc">本站把“计算事实、可核验依据、现代解读、边界提醒”分开呈现，避免把解释冒充原文。</p>
+        <div class="divider"></div>
+        <div class="kv"><dt>排盘</dt><dd>规则模块完成，结果可复现</dd><dt>解读</dt><dd>无 Key 时使用本地模板</dd><dt>存储</dt><dd>默认只存浏览器本地</dd></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-head"><span class="kicker">Knowledge</span><h2 class="section-title">传统术数知识库</h2><p class="section-desc">从基础名词到使用边界，先建立判断力，再使用工具。</p></div>
+      <div class="grid-4">
+        <div class="card"><h3>天干地支</h3><p>十干十二支如何组成六十甲子。</p></div>
+        <div class="card"><h3>五行关系</h3><p>相生相克不是性格标签，而是关系模型。</p></div>
+        <div class="card"><h3>塔罗结构</h3><p>78 张牌、大阿卡纳与小阿卡纳。</p></div>
+        <div class="card"><h3>资料边界</h3><p>原文、注释、现代观点必须分开。</p></div>
+      </div>
+      <p style="margin-top:22px"><a class="btn soft" href="knowledge/index.html">进入知识库</a></p>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container grid-2">
+      <div>
+        <span class="kicker">Classics</span>
+        <h2 class="section-title">古籍与经典</h2>
+        <p class="section-desc">只列通行书目与阅读方法，不编造原文、章节或出处。引用前应核对版本与解释口径。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3>《周易》</h3><p>易学经典 · 阅读时区分经、传与后学注释。</p></div>
+        <div class="card"><h3>《三命通会》</h3><p>八字典籍 · 版本差异需核对。</p></div>
+        <div class="card"><h3>《阳宅十书》</h3><p>阳宅文献 · 不等同于现代住宅结论。</p></div>
+        <div class="card"><h3>CBETA</h3><p>佛学典籍数据库 · 引用标注经号。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">关于卜</h2>
+      <p class="section-desc wide">「卜」既是占卜、卜问的汉字，也是探索未知、寻求启发的一种姿态。网站不宣称百分之百准确，不制造灾祸焦虑，也不以恐惧引导消费。</p>
+      <p class="section-desc" style="margin-top:12px"><a href="about/index.html">阅读使用说明与免责声明 →</a></p>
+    </div>
+  </section>
+</main>
+</div>
+</body>
+</html>
