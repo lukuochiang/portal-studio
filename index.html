@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOUL. — Developer Portfolio</title>
+  <meta name="description" content="SOUL. 霓虹开发者作品集：关于我、项目与技能的全息仪表盘。">
+  <meta name="keywords" content="开发者,作品集,前端,项目,技能,developer,portfolio">
+  <meta name="theme-color" content="#0d1320">
+  <script>
+    (function () {
+      var key = 'soul.theme', choice = 'system';
+      try { choice = localStorage.getItem(key) || 'system'; } catch (e) {}
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var mode = choice === 'system' ? (dark ? 'dark' : 'light') : choice;
+      var root = document.documentElement;
+      root.setAttribute('data-theme', mode);
+      root.setAttribute('data-theme-choice', choice);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', mode === 'dark' ? '#0d1320' : '#e9eef6');
+    })();
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SOUL.">
+  <meta property="og:title" content="SOUL. — Developer Portfolio">
+  <meta property="og:description" content="霓虹开发者作品集：关于我、项目与技能的全息仪表盘。">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://soul.fs.kg/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="stage">
+    <div class="board" id="board">
+
+      <!-- ============ SIDE RAIL ============ -->
+      <aside class="rail rail--side" aria-label="侧边导航与面板">
+        <div class="brand">DEVELOPER<span class="brand-caret" aria-hidden="true"></span></div>
+
+        <div class="countdown-card" id="countdown" role="timer" aria-label="当前时间">
+          <div class="countdown-head"><span class="countdown-eyebrow">LOCAL TIME</span></div>
+          <div class="countdown-units">
+            <div class="countdown-unit">
+              <div class="flip-card" id="flipHours" data-value="00">
+                <div class="flip-card__half flip-card__half--top"><span>00</span></div>
+                <div class="flip-card__half flip-card__half--bottom"><span>00</span></div>
+                <div class="flip-card__flip flip-card__flip--top"><span>00</span></div>
+                <div class="flip-card__flip flip-card__flip--bottom"><span>00</span></div>
+              </div>
+              <span class="countdown-label">HOURS</span>
+            </div>
+            <div class="countdown-unit">
+              <div class="flip-card" id="flipMins" data-value="00">
+                <div class="flip-card__half flip-card__half--top"><span>00</span></div>
+                <div class="flip-card__half flip-card__half--bottom"><span>00</span></div>
+                <div class="flip-card__flip flip-card__flip--top"><span>00</span></div>
+                <div class="flip-card__flip flip-card__flip--bottom"><span>00</span></div>
+              </div>
+              <span class="countdown-label">MIN</span>
+            </div>
+            <div class="countdown-unit">
+              <div class="flip-card" id="flipSecs" data-value="00">
+                <div class="flip-card__half flip-card__half--top"><span>00</span></div>
+                <div class="flip-card__half flip-card__half--bottom"><span>00</span></div>
+                <div class="flip-card__flip flip-card__flip--top"><span>00</span></div>
+                <div class="flip-card__flip flip-card__flip--bottom"><span>00</span></div>
+              </div>
+              <span class="countdown-label">SEC</span>
+            </div>
+          </div>
+          <div class="countdown-axis" id="cdAxis" aria-label="本周日期"></div>
+        </div>
+
+        <nav class="rail-nav" aria-label="分区导航">
+          <div class="rail-group rail-group--about">
+            <button class="rail-title" type="button" data-focus="about"><span class="rail-title__dot"></span>ABOUT ME</button>
+            <button class="rail-sub" type="button" data-detail="about"><i></i>Introduction</button>
+          </div>
+
+          <div class="rail-group rail-group--skills">
+            <button class="rail-title" type="button" data-focus="skills"><span class="rail-title__dot"></span>SKILLS</button>
+            <button class="rail-sub" type="button" data-detail="skills"><i></i>Frontend</button>
+            <button class="rail-sub" type="button" data-detail="skills"><i></i>Backend</button>
+          </div>
+
+          <div class="rail-group rail-group--contact">
+            <button class="rail-title" type="button" data-focus="contact"><span class="rail-title__dot"></span>CONTACT</button>
+            <button class="rail-sub" type="button" data-detail="contact"><i></i>Email</button>
+          </div>
+        </nav>
+
+        <div class="side-extras">
+          <div class="code-window" role="button" tabindex="0" data-copy-code aria-label="复制代码片段" title="点击复制代码片段">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="win-title">ABOUT ME</span>
+            </div>
+            <div class="code-body">
+              <div class="code-line"><span class="c-key">const</span> <span class="c-var">developer</span> = {</div>
+              <div class="code-line code-line--1"><span class="c-key">name</span>: <span class="c-str">'SOUL'</span>,</div>
+              <div class="code-line code-line--2"><span class="c-key">role</span>: <span class="c-str">'Creative Coder'</span>,</div>
+              <div class="code-line code-line--1"><span class="c-key">focus</span>: [<span class="c-str">'UI'</span>, <span class="c-str">'DX'</span>]</div>
+              <div class="code-line">};</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ============ MAIN ============ -->
+      <main class="main" id="main">
+        <div class="main-top">
+          <div class="hero-copy">
+            <h1 class="hero-title">ABOUT ME</h1>
+            <p class="hero-role">DEVELOPER <span>/ CREATIVE CODER</span></p>
+            <p class="hero-tagline">Designing &amp; building digital experiences<br>with a little bit of soul.</p>
+
+            <div class="socials" aria-label="联系入口">
+              <a class="social social--cyan" href="mailto:lukc@v.cd" aria-label="发送邮件" title="发送邮件"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+              <button class="social social--pink" type="button" id="copyEmail" aria-label="复制邮箱地址" title="复制邮箱地址"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+              <button class="social social--theme" type="button" id="themeToggle" aria-label="切换主题" title="切换主题"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></button>
+            </div>
+
+            <p class="hero-desc">Code is craft. I turn complex ideas into calm, usable interfaces — and enjoy every small detail along the way.</p>
+          </div>
+
+          <div class="portrait-stage">
+            <div class="halo halo--outer" aria-hidden="true"></div>
+            <div class="halo halo--arc" aria-hidden="true"></div>
+            <div class="halo halo--inner" aria-hidden="true"></div>
+            <div class="portrait-frame" role="button" tabindex="0" data-detail="about" aria-label="查看关于我" title="查看关于我">
+              <img class="portrait-art" src="./assets/portrait.jpg" alt="开发者头像" width="400" height="400">
+            </div>
+            <span class="orb orb--dot" role="img" aria-label="当前在线" title="当前在线"></span>
+          </div>
+        </div>
+
+        <div class="cards" id="cards">
+          <article class="fcard fcard--cyan" data-detail="about" tabindex="0">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M3 12a9 9 0 0 1 2.5-6.2M21 12a9 9 0 0 0-2.5-6.2"/></svg></div>
+            <h3>ABOUT ME</h3>
+            <p>A curious developer who cares about craft, clarity and the small details that make things feel alive.</p>
+            <button class="fcard-btn" type="button">VIEW MORE</button>
+          </article>
+
+          <article class="fcard fcard--lime" data-detail="projects" tabindex="0">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="m9 13-2 2 2 2M15 13l2 2-2 2"/></svg></div>
+            <h3>PROJECTS</h3>
+            <p>From tiny utilities to full products. Every project is a story of a problem worth solving.</p>
+            <button class="fcard-btn" type="button">VIEW MORE</button>
+          </article>
+
+          <article class="fcard fcard--blue" data-detail="skills" tabindex="0">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18M10 12v2h4v-2"/></svg></div>
+            <h3>SKILLS</h3>
+            <p>Frontend, backend and everything in between. Always learning, always sharpening the toolkit.</p>
+            <button class="fcard-btn" type="button">VIEW MORE</button>
+          </article>
+
+          <article class="fcard fcard--pink" data-detail="contact" tabindex="0">
+            <div class="fcard-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 20l1.9-4.5A7.5 7.5 0 1 1 20 11.5z"/><path d="M9 11h6M9 14h4"/></svg></div>
+            <h3>CONTACT</h3>
+            <p>Have an idea, a question or just want to say hello? My inbox is always open.</p>
+            <button class="fcard-btn" type="button">VIEW MORE</button>
+          </article>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <div class="modal" id="detailModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-close aria-label="关闭">×</button>
+      <span class="modal-eyebrow" id="modalEyebrow">SOUL. / PORTFOLIO</span>
+      <h2 id="modalTitle">ABOUT ME</h2>
+      <p id="modalText"></p>
+      <a class="modal-mail" href="mailto:lukc@v.cd">SAY HELLO →</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
