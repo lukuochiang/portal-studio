@@ -4,7 +4,7 @@ window.CINS_SITE = {
   domain: 'cins.nastu.net',
   tagline: '专业保险顾问 · 家庭保障规划',
   phone: '15072367281',   // 一键拨打：tel:15072367281
-  hours: '7×24 小时',      // 服务时间
+  hours: '全天可留言，工作时间内回复', // 服务时间
   cmsEndpoint: null       // 例如：'data/content.json'，通过 HTTP 访问时会尝试加载并覆盖下方内容
 };
 
@@ -116,12 +116,12 @@ window.CINS_SERVICES = {
 };
 
 window.CINS_INSIGHT_CATEGORIES = [
-  { key: 'all', label: '全部', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>' },
-  { key: 'basics', label: '保险基础知识', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>' },
-  { key: 'health', label: '重疾与医疗保障', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6l7-3z"/><path d="M12 8v7M8.5 11.5h7"/></svg>' },
-  { key: 'pension', label: '社保与养老', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0H3z"/><path d="M12 12v6a2.5 2.5 0 0 0 5 0"/></svg>' },
-  { key: 'tax', label: '税优政策', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 10l3 3 3-3M12 13v4M10 15h4"/></svg>' },
-  { key: 'claim', label: '理赔与保单管理', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4"/><path d="M9 12l1.5 1.5L13 11M9 17h6"/></svg>' }
+  { key: 'all', label: '全部', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>' },
+  { key: 'basics', label: '保险基础知识', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6V5Z"/></svg>' },
+  { key: 'health', label: '重疾与医疗保障', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.1-2.7 7.3-7 8.5-4.3-1.2-7-4.4-7-8.5V6l7-3Z"/><path d="M12 8v8M8 12h8"/></svg>' },
+  { key: 'pension', label: '社保与养老', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0H3Z"/><path d="M12 12v6a2.5 2.5 0 0 0 5 0"/></svg>' },
+  { key: 'tax', label: '税优政策', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4"/><path d="m9.5 11 2.5 3 2.5-3M12 14v4M10 15.5h4"/></svg>' },
+  { key: 'claim', label: '理赔与保单管理', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4"/><path d="m9 17.5 2 2 4-4"/></svg>' }
 ];
 
 window.CINS_ARTICLES = {

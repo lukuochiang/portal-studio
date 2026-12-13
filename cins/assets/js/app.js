@@ -11,17 +11,19 @@
   /* 年份与联系信息 */
   $('#year').textContent = String(new Date().getFullYear());
 
-  if (site.phone) {
-    var digits = String(site.phone).replace(/[^\d+]/g, '');
-    var phoneLink = $('#phoneLink');
-    $('#phoneText').textContent = site.phone;
-    phoneLink.setAttribute('href', 'tel:' + digits);
-    phoneLink.hidden = false;
+  function setPhone(phone) {
+    var link = $('#phoneLink');
+    link.setAttribute('href', 'tel:' + String(phone).replace(/[^\d+]/g, ''));
+    link.setAttribute('aria-label', '拨打电话 ' + phone);
+    $('#phoneText').textContent = phone;
+    link.hidden = false;
     $('#phonePending').hidden = true;
   }
-  if (site.hours) {
-    $$('[data-contact-hours]').forEach(function (el) { el.textContent = site.hours; });
+  function setHours(hours) {
+    $$('[data-contact-hours]').forEach(function (node) { node.textContent = hours; });
   }
+  if (site.phone) setPhone(site.phone);
+  if (site.hours) setHours(site.hours);
 
   /* 顶部状态与当前区域 */
   var header = document.getElementById('siteHeader');
@@ -67,7 +69,9 @@
   var modalTitle = $('#modalTitle');
   var modalKicker = $('#modalKicker');
   var modalBody = $('#modalBody');
+  var modalFoot = $('#modalFoot');
   var lastFocused = null;
+  var closeTimer = null;
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -78,35 +82,52 @@
   function addParagraphs(target, paragraphs) {
     (paragraphs || []).forEach(function (text) { target.appendChild(el('p', null, text)); });
   }
-  function iconItem(markup, text) {
-    var li = el('li', 'with-icon');
-    li.innerHTML = markup;
-    li.appendChild(el('span', null, text));
-    return li;
+  var iconPhone = '<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h3l1.3 3.6-2 1.4a11.5 11.5 0 0 0 5.2 5.2l1.4-2 3.6 1.3v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5 5.7a2 2 0 0 1 2-2.2Z"/></svg>';
+  var iconClock = '<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3.2 2"/></svg>';
+
+  function defaultFooter(target) {
+    var button = el('button', 'btn btn-navy btn-sm', '知道了');
+    button.type = 'button';
+    button.setAttribute('data-close-modal', '');
+    target.appendChild(button);
   }
-  var iconWechat = '<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a3 3 0 0 1-3 3H9l-4 3v-4.5A3 3 0 0 1 4 13V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6z"/><path d="M8 10h8M8 13h5"/></svg>';
-  var iconPhone = '<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L16 12.5l4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>';
-  var iconClock = '<svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>';
-  function openModal(kicker, title, builder) {
-    lastFocused = document.activeElement;
+  function openModal(kicker, title, builder, footerBuilder) {
+    if (closeTimer) { window.clearTimeout(closeTimer); closeTimer = null; }
+    if (modal.hidden) lastFocused = document.activeElement;
+    modal.classList.remove('is-closing');
     modalKicker.textContent = kicker || '';
     modalTitle.textContent = title || '';
     modalBody.replaceChildren();
     builder(modalBody);
+    modalFoot.replaceChildren();
+    (footerBuilder || defaultFooter)(modalFoot);
     modal.hidden = false;
     document.body.classList.add('modal-open');
     $('.modal-close').focus();
   }
   function closeModal() {
-    if (modal.hidden) return;
-    modal.hidden = true;
-    document.body.classList.remove('modal-open');
-    if (lastFocused && lastFocused.focus) lastFocused.focus();
+    if (modal.hidden || modal.classList.contains('is-closing')) return;
+    modal.classList.add('is-closing');
+    var finish = function () {
+      modal.hidden = true;
+      modal.classList.remove('is-closing');
+      document.body.classList.remove('modal-open');
+      if (lastFocused && document.contains(lastFocused) && lastFocused.focus) lastFocused.focus();
+      lastFocused = null;
+    };
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finish();
+      return;
+    }
+    closeTimer = window.setTimeout(function () { closeTimer = null; finish(); }, 200);
   }
-  $$('[data-close-modal]').forEach(function (btn) { btn.addEventListener('click', closeModal); });
+  modal.addEventListener('click', function (e) {
+    if (e.target.closest('[data-close-modal]')) closeModal();
+  });
   document.addEventListener('keydown', function (e) {
     if (!modal.hidden && e.key === 'Tab') {
-      var focusables = $$('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])', $('.modal-panel'));
+      var focusables = $$('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])', $('.modal-panel'))
+        .filter(function (node) { return !node.hidden && node.offsetParent !== null; });
       if (!focusables.length) return;
       var first = focusables[0];
       var last = focusables[focusables.length - 1];
@@ -181,38 +202,90 @@
     });
   });
 
-  /* 二维码放大 */
-  $('#qrOpen').addEventListener('click', function () {
+  /* 微信二维码：复用页面已有真实二维码，不生成或占位 */
+  function qrSource() {
     var img = $('#qrOpen img');
+    return img ? (img.dataset.zoomSrc || img.getAttribute('src') || '') : '';
+  }
+  function openQrModal() {
+    var source = qrSource();
+    if (!source) return;
     openModal('WECHAT', '微信咨询', function (body) {
       var big = el('img', 'modal-qr');
-      big.src = img.dataset.zoomSrc || img.getAttribute('src');
+      big.src = source;
       big.alt = '微信咨询二维码，扫码添加顾问';
       body.appendChild(big);
       body.appendChild(el('p', null, '扫码添加顾问，或通过页面中的电话联系。请在添加时说明咨询主题，便于提前准备。'));
     });
-  });
+  }
+  $('#qrOpen').addEventListener('click', openQrModal);
 
-  /* 咨询方式 */
+  /* 预约一对一咨询 */
+  function buildConsultationBody(body) {
+    body.appendChild(el('p', 'consult-lead', '无论是家庭保障规划、保单检视，还是理赔相关问题，都可以先与顾问沟通，了解适合自己的服务方式。'));
+
+    var channels = el('div', 'consult-channels');
+    var wechat = el('div', 'consult-channel');
+    wechat.appendChild(el('h3', null, '微信咨询'));
+    wechat.appendChild(el('p', null, '添加顾问微信，提前说明咨询需求。'));
+    if (qrSource()) {
+      var qr = el('img', 'consult-qr');
+      qr.src = $('#qrOpen img').getAttribute('src');
+      qr.alt = '微信咨询二维码，点击查看大图';
+      qr.width = 112;
+      qr.height = 112;
+      qr.addEventListener('click', openQrModal);
+      wechat.appendChild(qr);
+    } else {
+      wechat.appendChild(el('p', 'consult-missing', '微信二维码尚未配置，请通过电话联系。'));
+    }
+
+    var phone = el('div', 'consult-channel');
+    phone.appendChild(el('h3', null, '电话咨询'));
+    phone.appendChild(el('p', null, '适合希望直接沟通保障规划、保单检视或理赔问题的情形。'));
+    if (site.phone) {
+      var phoneLink = el('a', 'consult-phone');
+      phoneLink.href = 'tel:' + String(site.phone).replace(/[^\d+]/g, '');
+      phoneLink.setAttribute('aria-label', '拨打电话 ' + site.phone);
+      phoneLink.innerHTML = iconPhone;
+      phoneLink.appendChild(el('span', null, site.phone));
+      phone.appendChild(phoneLink);
+    } else {
+      phone.appendChild(el('p', 'consult-missing', '电话尚未配置，请通过微信咨询。'));
+    }
+
+    channels.appendChild(wechat);
+    channels.appendChild(phone);
+    body.appendChild(channels);
+
+    var meta = el('p', 'consult-meta');
+    meta.innerHTML = iconClock;
+    meta.appendChild(el('span', null, '服务时间：' + (site.hours || '待补充')));
+    body.appendChild(meta);
+    body.appendChild(el('p', 'modal-note consult-note', '咨询主要提供保障信息梳理与规划建议，具体保险产品及相关服务以实际授权和业务范围为准。'));
+  }
+
+  function buildConsultationFooter(foot) {
+    if (site.phone) {
+      var call = el('a', 'btn btn-gold btn-sm', '拨打电话');
+      call.href = 'tel:' + String(site.phone).replace(/[^\d+]/g, '');
+      call.setAttribute('aria-label', '拨打电话 ' + site.phone);
+      foot.appendChild(call);
+    }
+    if (qrSource()) {
+      var wechat = el('button', 'btn btn-outline-brand btn-sm', '微信咨询');
+      wechat.type = 'button';
+      wechat.setAttribute('aria-label', '查看微信咨询二维码');
+      wechat.addEventListener('click', openQrModal);
+      foot.appendChild(wechat);
+    } else {
+      foot.appendChild(el('span', 'consult-foot-note', '微信二维码尚未配置，请通过电话联系。'));
+    }
+  }
+
   $$('[data-consult]').filter(function (node) { return node.tagName === 'BUTTON'; }).forEach(function (btn) {
     btn.addEventListener('click', function () {
-      openModal('CONSULTATION', '预约专业咨询', function (body) {
-        body.appendChild(el('p', null, 'CINS 采用一对一咨询方式。你可以先通过微信说明想讨论的问题，我们会根据情况确认沟通时间。'));
-        var list = el('ul');
-        list.appendChild(iconItem(iconWechat, '微信：扫描页面二维码添加顾问'));
-        if (site.phone) {
-          var item = iconItem(iconPhone, '电话：');
-          var link = el('a', null, site.phone);
-          link.href = 'tel:' + String(site.phone).replace(/[^\d+]/g, '');
-          item.appendChild(link);
-          list.appendChild(item);
-        } else {
-          list.appendChild(iconItem(iconPhone, '电话：待补充'));
-        }
-        list.appendChild(iconItem(iconClock, '服务时间：' + (site.hours || '待补充')));
-        body.appendChild(list);
-        body.appendChild(el('p', 'modal-note', '咨询仅提供信息梳理与规划建议，不构成产品推荐或收益承诺。'));
-      });
+      openModal('CONSULTATION', '预约一对一咨询', buildConsultationBody, buildConsultationFooter);
     });
   });
 
@@ -241,14 +314,12 @@
   function applyContent(payload) {
     if (payload.site) {
       if (payload.site.phone) {
-        var link = $('#phoneLink');
-        $('#phoneText').textContent = payload.site.phone;
-        link.href = 'tel:' + String(payload.site.phone).replace(/[^\d+]/g, '');
-        link.hidden = false;
-        $('#phonePending').hidden = true;
+        site.phone = payload.site.phone;
+        setPhone(site.phone);
       }
       if (payload.site.hours) {
-        $$('[data-contact-hours]').forEach(function (n) { n.textContent = payload.site.hours; });
+        site.hours = payload.site.hours;
+        setHours(site.hours);
       }
     }
     if (payload.services) {
