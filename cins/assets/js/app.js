@@ -8,9 +8,7 @@
   var articles = window.CINS_ARTICLES || {};
   var categories = window.CINS_INSIGHT_CATEGORIES || [];
 
-  /* 年份与联系信息 */
-  $('#year').textContent = String(new Date().getFullYear());
-
+  /* 联系信息 */
   var phoneRevealed = false;
 
   function maskPhone(phone) {
@@ -195,6 +193,30 @@
   /* 文章分类与详情 */
   var filterWrap = $('#insightFilters');
   var articleNodes = $$('.article');
+  var featuredNodes = [];
+  var seenCategory = {};
+  articleNodes.forEach(function (node) {
+    var category = node.dataset.category;
+    if (!seenCategory[category]) {
+      seenCategory[category] = true;
+      featuredNodes.push(node);
+    }
+  });
+  function setHomeInsights(key) {
+    var count = 0;
+    articleNodes.forEach(function (node) {
+      var visible = key === 'all'
+        ? featuredNodes.indexOf(node) !== -1
+        : node.dataset.category === key;
+      node.hidden = !visible;
+      if (visible) {
+        node.classList.add('is-visible');
+        count++;
+      }
+    });
+    $('#insightEmpty').hidden = count > 0;
+    $('#insightMore').hidden = count < 5;
+  }
   categories.forEach(function (cat, index) {
     var btn = el('button', 'filter-btn' + (index === 0 ? ' is-active' : ''));
     if (cat.icon) btn.innerHTML = cat.icon;
@@ -207,23 +229,15 @@
   filterWrap.addEventListener('click', function (e) {
     var btn = e.target.closest('.filter-btn');
     if (!btn) return;
+    var key = btn.dataset.category;
     $$('.filter-btn', filterWrap).forEach(function (item) {
       var active = item === btn;
       item.classList.toggle('is-active', active);
       item.setAttribute('aria-pressed', String(active));
     });
-    var key = btn.dataset.category;
-    var count = 0;
-    articleNodes.forEach(function (node) {
-      var visible = key === 'all' || node.dataset.category === key;
-      node.hidden = !visible;
-      if (visible) {
-        node.classList.add('is-visible');
-        count++;
-      }
-    });
-    $('#insightEmpty').hidden = count > 0;
+    setHomeInsights(key);
   });
+  setHomeInsights('all');
 
   articleNodes.forEach(function (node) {
     node.addEventListener('click', function () {
@@ -344,11 +358,115 @@
     }
   }
 
+  function openConsultationModal() {
+    openModal('CONSULTATION', '预约一对一咨询', buildConsultationBody, buildConsultationFooter);
+  }
   $$('[data-consult]').filter(function (node) { return node.tagName === 'BUTTON'; }).forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      openModal('CONSULTATION', '预约一对一咨询', buildConsultationBody, buildConsultationFooter);
+    btn.addEventListener('click', openConsultationModal);
+  });
+
+  /* 浮动快捷入口 */
+  var installPrompt = null;
+  var topAction = $('[data-quick="top"]');
+  function syncTopAction() {
+    if (topAction) topAction.hidden = window.scrollY <= 120;
+  }
+  syncTopAction();
+  window.addEventListener('scroll', syncTopAction, { passive: true });
+
+  var quickBrand = $('#quickBrand');
+  var quickRail = $('#quickRail');
+  function applyQuickRail(collapsed) {
+    if (!quickBrand || !quickRail) return;
+    quickRail.hidden = collapsed;
+    quickBrand.setAttribute('aria-expanded', String(!collapsed));
+    quickBrand.setAttribute('aria-label', collapsed ? '展开快捷入口' : '折叠快捷入口');
+  }
+  var storedRail = null;
+  try { storedRail = localStorage.getItem('cins-quick-rail'); } catch (e) {}
+  applyQuickRail(storedRail === 'collapsed');
+  if (quickBrand && quickRail) {
+    quickBrand.addEventListener('click', function () {
+      var collapsed = !quickRail.hidden;
+      applyQuickRail(collapsed);
+      try { localStorage.setItem('cins-quick-rail', collapsed ? 'collapsed' : 'expanded'); } catch (e) {}
+    });
+  }
+
+  var themeLabels = { light: '日间模式', dark: '夜间模式' };
+  function normalizeTheme(value) {
+    return ['auto', 'light', 'dark'].indexOf(value) !== -1 ? value : 'auto';
+  }
+  function resolveTheme(pref) {
+    return pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function currentThemePreference() {
+    var stored = null;
+    try { stored = localStorage.getItem('cins-theme'); } catch (e) {}
+    return normalizeTheme(stored || document.documentElement.getAttribute('data-theme-preference'));
+  }
+  function applyTheme(pref) {
+    pref = normalizeTheme(pref);
+    var resolved = resolveTheme(pref);
+    document.documentElement.setAttribute('data-theme-preference', pref);
+    document.documentElement.setAttribute('data-theme', resolved);
+    try { localStorage.setItem('cins-theme', pref); } catch (e) {}
+    var meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', resolved === 'dark' ? '#12171C' : '#FF5F16');
+    var button = $('[data-quick="theme"]');
+    if (button) {
+      var label = themeLabels[resolved];
+      button.setAttribute('aria-label', '当前主题：' + label + '，点击切换');
+      button.setAttribute('title', label);
+      button.setAttribute('data-label', label);
+    }
+  }
+  function nextTheme(pref) {
+    return resolveTheme(pref) === 'dark' ? 'light' : 'dark';
+  }
+  function handleInstall() {
+    if (installPrompt) {
+      installPrompt.prompt();
+      installPrompt.userChoice.then(function () { installPrompt = null; });
+      return;
+    }
+    openModal('ADD TO DESKTOP', '添加到桌面', function (body) {
+      body.appendChild(el('p', null, '请在浏览器菜单中选择“添加到主屏幕”或“安装应用”，即可把 CINS 放到桌面，之后可像普通应用一样打开。'));
+      body.appendChild(el('p', 'modal-note', 'iPhone / iPad：点击底部分享按钮 → 添加到主屏幕。Chrome / Edge：点击右上角菜单 → 安装应用或添加到桌面。'));
+    });
+  }
+  function runQuickAction(action) {
+    if (action === 'consult') openConsultationModal();
+    else if (action === 'community') openCommunityQrModal();
+    else if (action === 'insights') window.location.href = './insights.html';
+    else if (action === 'install') handleInstall();
+    else if (action === 'theme') applyTheme(nextTheme(currentThemePreference()));
+    else if (action === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else if (action === 'reload') window.location.reload();
+  }
+  $$('[data-quick]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      runQuickAction(button.getAttribute('data-quick'));
     });
   });
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installPrompt = e;
+  });
+  applyTheme(currentThemePreference());
+  if (window.matchMedia) {
+    var systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    var onSystemThemeChange = function () {
+      if (currentThemePreference() === 'auto') applyTheme('auto');
+    };
+    if (systemThemeQuery.addEventListener) systemThemeQuery.addEventListener('change', onSystemThemeChange);
+    else if (systemThemeQuery.addListener) systemThemeQuery.addListener(onSystemThemeChange);
+  }
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
 
   /* 滚动淡入 */
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

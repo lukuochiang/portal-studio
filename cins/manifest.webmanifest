@@ -1,0 +1,15 @@
+{
+  "name": "CINS｜专业保险顾问 · 全方位保障规划",
+  "short_name": "CINS",
+  "description": "独立、专业、中立的个人保险咨询品牌，提供保险咨询、保障规划与知识分享。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#FF5F16",
+  "icons": [
+    { "src": "./assets/images/pwa-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/images/pwa-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

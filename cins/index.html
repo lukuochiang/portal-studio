@@ -16,6 +16,21 @@
   <link rel="canonical" href="https://cins.nastu.net/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./assets/images/pwa-icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <script>
+    (function () {
+      document.documentElement.dataset.themePreference = 'auto';
+      document.documentElement.dataset.theme = 'light';
+      try {
+        let pref = localStorage.getItem('cins-theme') || 'auto';
+        if (['auto', 'light', 'dark'].indexOf(pref) === -1) pref = 'auto';
+        const dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.themePreference = pref;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"CINS","url":"https://cins.nastu.net/","description":"独立、专业、中立的个人保险咨询品牌，提供家庭保障规划与持续服务。"}
@@ -59,7 +74,7 @@
       <div class="hero-media" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow eyebrow--light"><span class="rule" aria-hidden="true"></span>CONSULTANT + INSURANCE <span class="sep">/</span> 独立保险咨询</p>
+          <p class="eyebrow eyebrow--light"><span class="rule" aria-hidden="true"></span><span class="eyebrow-en">CONSULTANT + INSURANCE</span><span class="sep">/</span><span class="eyebrow-cn">独立保险咨询</span></p>
           <h1 id="heroTitle">为每一个人，<br>为每一个家庭，<br><span class="hero-line">构建更安心的<span class="hl">保障未来。</span></span></h1>
           <p class="hero-en">Professional Insurance Consulting &amp; Comprehensive Protection Planning</p>
           <p class="hero-lede">从风险识别到保障规划，从保单检视到理赔协助，为个人及家庭提供专业、持续的保险咨询服务。</p>
@@ -260,7 +275,7 @@
             <p class="eyebrow"><span class="rule" aria-hidden="true"></span>04 <span class="sep">/</span> INSIGHTS</p>
             <h2 id="insightsTitle" class="display">专业知识与资讯</h2>
           </div>
-          <p class="section-note">用可被理解的语言解释保障。内容持续更新，仅作知识分享，具体责任以保险合同及保险公司正式条款为准。</p>
+          <p class="section-note">首页仅展示精选内容，完整文章与搜索请前往资讯页。内容仅作知识分享，具体责任以保险合同及保险公司正式条款为准。</p>
         </div>
 
         <div class="insight-filters reveal" id="insightFilters" role="group" aria-label="文章分类筛选"></div>
@@ -281,11 +296,6 @@
             <span class="article-main"><strong>社保缴满年限之后，还需要注意什么？</strong><span class="article-excerpt">缴费年限、待遇构成与延续方式，都是长期规划里的一部分。</span></span>
             <span class="article-arrow" aria-hidden="true">↗</span>
           </button>
-          <button class="article reveal" type="button" data-article="personal-pension" data-category="pension" aria-haspopup="dialog">
-            <span class="article-cat">个人养老金</span>
-            <span class="article-main"><strong>个人养老金账户：适合谁，怎么用？</strong><span class="article-excerpt">先理解账户机制与领取条件，再判断是否与自己的节奏匹配。</span></span>
-            <span class="article-arrow" aria-hidden="true">↗</span>
-          </button>
           <button class="article reveal" type="button" data-article="tax-policy" data-category="tax" aria-haspopup="dialog">
             <span class="article-cat">税优政策</span>
             <span class="article-main"><strong>“抵扣”与“免税”不是一回事</strong><span class="article-excerpt">读懂政策语言，避免把阶段性优惠理解成长期确定收益。</span></span>
@@ -298,45 +308,110 @@
           </button>
           <button class="article reveal" type="button" data-article="policy-roles" data-category="basics" aria-haspopup="dialog">
             <span class="article-cat">保险基础知识</span>
-            <span class="article-main"><strong>投保人、被保险人、受益人：保单里的三种身份</strong><span class="article-excerpt">谁持有保单、谁受到保障、谁领取保险金，先分清这三件事。</span></span>
+            <span class="article-main"><strong>投保人、被保险人、受益人：保单里的三种身份</strong><span class="article-excerpt">谁持有保单、谁受到保障、谁领取保险金，先分清这三种身份。</span></span>
             <span class="article-arrow" aria-hidden="true">↗</span>
           </button>
           <button class="article reveal" type="button" data-article="policy-terms" data-category="basics" aria-haspopup="dialog">
             <span class="article-cat">保险基础知识</span>
-            <span class="article-main"><strong>保额、保费、免赔额、现金价值：先分清这四个词</strong><span class="article-excerpt">读条款前先把常用名词弄明白，沟通效率会高很多。</span></span>
+            <span class="article-main"><strong>保额、保费、免赔额、现金价值：先分清这四个词</strong><span class="article-excerpt">读条款前先弄清保额、保费、免赔额与现金价值。</span></span>
             <span class="article-arrow" aria-hidden="true">↗</span>
           </button>
           <button class="article reveal" type="button" data-article="waiting-period" data-category="basics" aria-haspopup="dialog">
             <span class="article-cat">保险基础知识</span>
-            <span class="article-main"><strong>犹豫期与等待期：两个容易混淆的时间</strong><span class="article-excerpt">一个关系到退保，一个关系到理赔，分别出现在合同的不同位置。</span></span>
-            <span class="article-arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="article reveal" type="button" data-article="insurance-purpose" data-category="basics" aria-haspopup="dialog">
-            <span class="article-cat">保险基础知识</span>
-            <span class="article-main"><strong>保险到底解决什么问题？</strong><span class="article-excerpt">从风险转移到经济补偿，理解它作为规划工具的基本作用。</span></span>
+            <span class="article-main"><strong>犹豫期与等待期：两个容易混淆的时间</strong><span class="article-excerpt">一个关系到退保，一个关系到理赔，分别出现在合同不同位置。</span></span>
             <span class="article-arrow" aria-hidden="true">↗</span>
           </button>
           <button class="article reveal" type="button" data-article="coverage-order" data-category="basics" aria-haspopup="dialog">
             <span class="article-cat">保险基础知识</span>
-            <span class="article-main"><strong>保障规划的顺序：先基础风险，再长期目标</strong><span class="article-excerpt">把意外、医疗与收入补偿放在前面，教育和养老随后展开。</span></span>
+            <span class="article-main"><strong>保障规划的顺序：先基础风险，再长期目标</strong><span class="article-excerpt">先覆盖基础风险，再讨论教育与养老等长期目标。</span></span>
             <span class="article-arrow" aria-hidden="true">↗</span>
           </button>
-          <button class="article reveal" type="button" data-article="accident-coverage" data-category="basics" aria-haspopup="dialog">
-            <span class="article-cat">保险基础知识</span>
-            <span class="article-main"><strong>意外险看哪几项责任？</strong><span class="article-excerpt">意外医疗、意外伤残与意外身故，各自解决不同的问题。</span></span>
-            <span class="article-arrow" aria-hidden="true">↗</span>
-          </button>
+
           <button class="article reveal" type="button" data-article="medical-vs-critical" data-category="health" aria-haspopup="dialog">
             <span class="article-cat">重疾与医疗保障</span>
-            <span class="article-main"><strong>医疗险与重疾险：一个报销费用，一个补偿收入</strong><span class="article-excerpt">两类保障并不互相替代，理解分工才好判断缺口。</span></span>
+            <span class="article-main"><strong>医疗险与重疾险：一个报销费用，一个补偿收入</strong><span class="article-excerpt">两类保障分工不同，理解差异才好判断缺口。</span></span>
             <span class="article-arrow" aria-hidden="true">↗</span>
           </button>
+          <button class="article reveal" type="button" data-article="medical-deductible" data-category="health" aria-haspopup="dialog">
+            <span class="article-cat">重疾与医疗保障</span>
+            <span class="article-main"><strong>医疗险的免赔额与报销范围，先看哪里</strong><span class="article-excerpt">先看免赔额与报销范围，再比较保额数字。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="critical-definition" data-category="health" aria-haspopup="dialog">
+            <span class="article-cat">重疾与医疗保障</span>
+            <span class="article-main"><strong>重疾定义与赔付条件，为什么要逐条看</strong><span class="article-excerpt">疾病名称只是入口，定义与赔付条件更值得细看。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="medical-budget" data-category="health" aria-haspopup="dialog">
+            <span class="article-cat">重疾与医疗保障</span>
+            <span class="article-main"><strong>家庭医疗预算：医保、商保与自付部分怎么分工</strong><span class="article-excerpt">医保、商业医疗险与家庭自付部分需要一起看。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <button class="article reveal" type="button" data-article="personal-pension" data-category="pension" aria-haspopup="dialog">
+            <span class="article-cat">社保与养老</span>
+            <span class="article-main"><strong>个人养老金账户：适合谁，怎么用？</strong><span class="article-excerpt">先理解账户机制与领取条件，再判断是否匹配自己的节奏。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="pension-structure" data-category="pension" aria-haspopup="dialog">
+            <span class="article-cat">社保与养老</span>
+            <span class="article-main"><strong>养老金由哪些部分组成，先建立整体框架</strong><span class="article-excerpt">先分清养老待遇的各个层次，再判断长期缺口。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="flexible-social-security" data-category="pension" aria-haspopup="dialog">
+            <span class="article-cat">社保与养老</span>
+            <span class="article-main"><strong>灵活就业人员的社保衔接，重点检查这几件事</strong><span class="article-excerpt">缴费连续性与多地记录归集，是灵活就业参保的重点。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="retirement-cashflow" data-category="pension" aria-haspopup="dialog">
+            <span class="article-cat">社保与养老</span>
+            <span class="article-main"><strong>退休前的现金流清单，别只看养老金账户</strong><span class="article-excerpt">退休后的现金流清单，不应只看养老金账户。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <button class="article reveal" type="button" data-article="special-deduction" data-category="tax" aria-haspopup="dialog">
+            <span class="article-cat">税优政策</span>
+            <span class="article-main"><strong>专项附加扣除：先理解“扣除”发生在哪一步</strong><span class="article-excerpt">扣除作用于应纳税所得额，理解计算位置很重要。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="annual-settlement" data-category="tax" aria-haspopup="dialog">
+            <span class="article-cat">税优政策</span>
+            <span class="article-main"><strong>个税年度汇算：常见需要核对的信息</strong><span class="article-excerpt">收入、已缴税额与扣除项目，是汇算时的核对重点。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="tax-health-insurance" data-category="tax" aria-haspopup="dialog">
+            <span class="article-cat">税优政策</span>
+            <span class="article-main"><strong>税优相关保障工具，先看适用条件</strong><span class="article-excerpt">优惠附带条件，先看适用范围与资金稳定性。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="tax-and-cashflow" data-category="tax" aria-haspopup="dialog">
+            <span class="article-cat">税优政策</span>
+            <span class="article-main"><strong>税收优惠与现金流：别把“以后省税”当成确定收益</strong><span class="article-excerpt">未来省税不等于确定收益，先评估流动性。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+
           <button class="article reveal" type="button" data-article="claim-denial" data-category="claim" aria-haspopup="dialog">
             <span class="article-cat">理赔与保单管理</span>
-            <span class="article-main"><strong>理赔被拒的常见原因，先看这两类问题</strong><span class="article-excerpt">如实告知与条款匹配，是投保和申请理赔时都要重视的环节。</span></span>
+            <span class="article-main"><strong>理赔被拒的常见原因，先看这两类问题</strong><span class="article-excerpt">如实告知与条款匹配，是理赔阶段最常见的两类问题。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="claim-reporting" data-category="claim" aria-haspopup="dialog">
+            <span class="article-cat">理赔与保单管理</span>
+            <span class="article-main"><strong>报案时间点为什么重要，流程里要注意什么</strong><span class="article-excerpt">及时报案并记录受理信息，可以减少后续反复沟通。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="truthful-disclosure" data-category="claim" aria-haspopup="dialog">
+            <span class="article-cat">理赔与保单管理</span>
+            <span class="article-main"><strong>如实告知：投保阶段最容易被忽视的环节</strong><span class="article-excerpt">投保时如实告知，比出险后补救更重要。</span></span>
+            <span class="article-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="article reveal" type="button" data-article="post-claim-review" data-category="claim" aria-haspopup="dialog">
+            <span class="article-cat">理赔与保单管理</span>
+            <span class="article-main"><strong>保单理赔后，为什么还要做一次年检</strong><span class="article-excerpt">结案后回顾保障，往往是保单年检的好起点。</span></span>
             <span class="article-arrow" aria-hidden="true">↗</span>
           </button>
         </div>
+        <a class="insight-more" id="insightMore" href="./insights.html">查看更多资讯 <span aria-hidden="true">→</span></a>
         <p class="insight-empty" id="insightEmpty" hidden>该分类下暂未发布内容。</p>
       </div>
     </section>
@@ -394,10 +469,6 @@
               <span class="contact-value contact-value--pending" id="phonePending">待补充</span>
             </div>
             <div class="contact-row">
-              <span class="contact-label"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10a2 2 0 0 1-2 2H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg>在线咨询</span>
-              <button class="text-link text-link--button" type="button" data-consult aria-haspopup="dialog" aria-controls="modal">预约一对一咨询 <span aria-hidden="true">→</span></button>
-            </div>
-            <div class="contact-row">
               <span class="contact-label"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3.2 2"/></svg>服务时间</span>
               <span class="contact-value contact-value--pending" data-contact-hours>待补充</span>
             </div>
@@ -449,35 +520,33 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-main">
-        <div class="footer-brand">
-          <span class="footer-logo">CINS</span>
-          <p class="footer-desc"><span class="footer-desc-en">CINS Insurance Consultant</span><span>专业保险顾问 · 全方位保障规划</span></p>
-        </div>
-        <div class="footer-statement">
-          <ul class="footer-principles">
-            <li><svg class="principle-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20c.6-3.6 3.1-5.6 6.5-5.6s5.9 2 6.5 5.6"/></svg>独立</li>
-            <li><svg class="principle-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg>专业</li>
-            <li><svg class="principle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M7 19h10M5 8h14"/><path d="m7 8-3 6h6L7 8Zm10 0-3 6h6l-3-6Z"/></svg>中立</li>
-            <li><svg class="principle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.1-2.7 7.3-7 8.5-4.3-1.2-7-4.4-7-8.5V6l7-3Z"/><path d="m8.7 12 2.4 2.4 4.2-4.7"/></svg>可信赖</li>
-          </ul>
-          <p class="footer-tagline">CINS — Your Protection, Our Commitment.</p>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <div class="footer-meta">
-          <p>© <span id="year">2026</span> CINS. All Rights Reserved.</p>
-          <span>CONSULTANT + INSURANCE</span>
-        </div>
-        <p class="disclaimer">免责声明：网站内容仅用于保险知识分享与咨询交流，具体保险责任、保障范围及理赔条件以保险合同和保险公司正式条款为准。</p>
-      </div>
-    </div>
-  </footer>
+  <div data-site-footer></div>
 
   <svg id="phoneIconOn" class="contact-icon icon-source" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
   <svg id="phoneIconOff" class="contact-icon icon-source" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.7 5.4A10.9 10.9 0 0 1 12 5c6 0 9.5 6 9.5 6a15.8 15.8 0 0 1-3.2 3.8"/><path d="M6.2 7.4A15.4 15.4 0 0 0 2.5 11s3.5 6 9.5 6c1.2 0 2.3-.2 3.3-.5"/><path d="M10 10a2.8 2.8 0 0 0 3.9 3.9"/></svg>
+
+  <div class="quick-dock" id="quickDock">
+    <button class="quick-brand" id="quickBrand" type="button" data-label="点我" aria-controls="quickRail" aria-expanded="true" aria-label="折叠快捷入口">
+      <svg class="quick-brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect class="quick-logo-frame" x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+        <path class="quick-logo-c" d="M28.5 12.5a10 10 0 1 0 0 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="quick-logo-cross" d="M21 13.5v13M21 20h7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="quick-logo-dot" cx="29.5" cy="20" r="1.6" fill="currentColor"/>
+      </svg>
+    </button>
+    <div class="quick-rail" id="quickRail" role="group" aria-label="CINS 快捷入口">
+      <button class="quick-rail-btn" type="button" data-quick="consult" data-label="预约咨询" aria-label="预约咨询" title="预约咨询"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10a2 2 0 0 1-2 2H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg></button>
+      <button class="quick-rail-btn" type="button" data-quick="community" data-label="加入社群" aria-label="加入社群" title="加入社群"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c.5-3.2 2.7-5 6-5s5.5 1.8 6 5"/><path d="M17 6a3 3 0 0 1 0 5.6M18 14c2 .6 3.2 2.2 3.5 5"/></svg></button>
+      <button class="quick-rail-btn" type="button" data-quick="insights" data-label="资讯专区" aria-label="资讯专区" title="资讯专区"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4V5Z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6V5Z"/></svg></button>
+      <button class="quick-rail-btn" type="button" data-quick="install" data-label="添加桌面" aria-label="添加桌面" title="添加桌面"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button>
+      <button class="quick-rail-btn" type="button" data-quick="theme" data-label="切换主题" aria-label="切换主题" title="切换主题">
+        <svg class="theme-icon theme-icon--day" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="theme-icon theme-icon--night" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+      <button class="quick-rail-btn" type="button" data-quick="top" data-label="回到顶部" aria-label="回到顶部" title="回到顶部" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></button>
+      <button class="quick-rail-btn" type="button" data-quick="reload" data-label="刷新页面" aria-label="刷新页面" title="刷新页面"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M19 12a7 7 0 1 1-2-5"/></svg></button>
+    </div>
+  </div>
 
   <div class="modal" id="modal" hidden>
     <div class="modal-backdrop" data-close-modal></div>
@@ -491,6 +560,7 @@
   </div>
 
   <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/footer.js"></script>
   <script src="./assets/js/app.js"></script>
 </body>
 </html>
