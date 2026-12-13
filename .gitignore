@@ -1,0 +1,32 @@
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Dependencies / build output
+node_modules/
+dist/
+build/
+out/
+.vercel/
+.netlify/
+
+# Python helpers
+__pycache__/
+*.py[cod]
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*~
+
+# Local environment (keep examples tracked)
+.env
+.env.*
+!.env.example
