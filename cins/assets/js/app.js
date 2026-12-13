@@ -11,17 +11,52 @@
   /* 年份与联系信息 */
   $('#year').textContent = String(new Date().getFullYear());
 
+  var phoneRevealed = false;
+
+  function maskPhone(phone) {
+    var digits = String(phone || '').replace(/\D/g, '');
+    return digits.length === 11 ? digits.slice(0, 3) + '****' + digits.slice(-4) : String(phone || '');
+  }
+  function displayedPhone() {
+    return phoneRevealed ? site.phone : maskPhone(site.phone);
+  }
+  function updatePhoneDisplays() {
+    $$('[data-phone-text]').forEach(function (node) { node.textContent = displayedPhone(); });
+    var source = $(phoneRevealed ? '#phoneIconOff' : '#phoneIconOn');
+    $$('.phone-toggle').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(phoneRevealed));
+      button.setAttribute('aria-label', phoneRevealed ? '隐藏完整电话号码' : '显示完整电话号码');
+      if (source) {
+        var icon = source.cloneNode(true);
+        icon.removeAttribute('id');
+        icon.classList.remove('icon-source');
+        button.replaceChildren(icon);
+      }
+    });
+  }
+  function makePhoneToggle() {
+    var button = $('#phoneToggle').cloneNode(true);
+    button.removeAttribute('id');
+    return button;
+  }
   function setPhone(phone) {
     var link = $('#phoneLink');
     link.setAttribute('href', 'tel:' + String(phone).replace(/[^\d+]/g, ''));
     link.setAttribute('aria-label', '拨打电话 ' + phone);
-    $('#phoneText').textContent = phone;
+    $('#phoneValue').hidden = false;
     link.hidden = false;
     $('#phonePending').hidden = true;
+    updatePhoneDisplays();
   }
   function setHours(hours) {
     $$('[data-contact-hours]').forEach(function (node) { node.textContent = hours; });
   }
+  document.addEventListener('click', function (e) {
+    var button = e.target.closest('.phone-toggle');
+    if (!button) return;
+    phoneRevealed = !phoneRevealed;
+    updatePhoneDisplays();
+  });
   if (site.phone) setPhone(site.phone);
   if (site.hours) setHours(site.hours);
 
@@ -202,23 +237,43 @@
     });
   });
 
-  /* 微信二维码：复用页面已有真实二维码，不生成或占位 */
-  function qrSource() {
-    var img = $('#qrOpen img');
-    return img ? (img.dataset.zoomSrc || img.getAttribute('src') || '') : '';
+  /* 二维码放大：复用页面已有真实二维码，不生成或占位 */
+  function qrSource(img) {
+    var target = img || $('#qrOpen img');
+    return target ? (target.dataset.zoomSrc || target.getAttribute('src') || '') : '';
+  }
+  function openQrDialog(options) {
+    if (!options.source) return;
+    openModal(options.kicker, options.title, function (body) {
+      var big = el('img', 'modal-qr');
+      big.src = options.source;
+      big.alt = options.alt;
+      body.appendChild(big);
+      body.appendChild(el('p', null, options.note));
+    });
   }
   function openQrModal() {
-    var source = qrSource();
-    if (!source) return;
-    openModal('WECHAT', '微信咨询', function (body) {
-      var big = el('img', 'modal-qr');
-      big.src = source;
-      big.alt = '微信咨询二维码，扫码添加顾问';
-      body.appendChild(big);
-      body.appendChild(el('p', null, '扫码添加顾问，或通过页面中的电话联系。请在添加时说明咨询主题，便于提前准备。'));
+    var img = $('#qrOpen img');
+    openQrDialog({
+      source: qrSource(img),
+      kicker: 'WECHAT',
+      title: '微信咨询',
+      alt: '微信咨询二维码，扫码添加顾问',
+      note: '扫码添加顾问，进行一对一沟通。请在添加时说明咨询主题，便于提前准备。'
+    });
+  }
+  function openCommunityQrModal() {
+    var img = $('#communityQrOpen img');
+    openQrDialog({
+      source: qrSource(img),
+      kicker: 'CINS COMMUNITY',
+      title: '加入 CINS 社群',
+      alt: 'CINS 保险与保障交流群二维码，扫码加入',
+      note: '扫码加入「CINS｜保险与保障交流群」。如二维码已失效，请通过页面中的电话或“预约一对一咨询”联系顾问获取最新二维码。'
     });
   }
   $('#qrOpen').addEventListener('click', openQrModal);
+  $('#communityQrOpen').addEventListener('click', openCommunityQrModal);
 
   /* 预约一对一咨询 */
   function buildConsultationBody(body) {
@@ -244,12 +299,18 @@
     phone.appendChild(el('h3', null, '电话咨询'));
     phone.appendChild(el('p', null, '适合希望直接沟通保障规划、保单检视或理赔问题的情形。'));
     if (site.phone) {
+      var phoneRow = el('div', 'consult-phone-row');
       var phoneLink = el('a', 'consult-phone');
       phoneLink.href = 'tel:' + String(site.phone).replace(/[^\d+]/g, '');
       phoneLink.setAttribute('aria-label', '拨打电话 ' + site.phone);
       phoneLink.innerHTML = iconPhone;
-      phoneLink.appendChild(el('span', null, site.phone));
-      phone.appendChild(phoneLink);
+      var phoneNumber = el('span', null, displayedPhone());
+      phoneNumber.setAttribute('data-phone-text', '');
+      phoneLink.appendChild(phoneNumber);
+      phoneRow.appendChild(phoneLink);
+      phoneRow.appendChild(makePhoneToggle());
+      phone.appendChild(phoneRow);
+      updatePhoneDisplays();
     } else {
       phone.appendChild(el('p', 'consult-missing', '电话尚未配置，请通过微信咨询。'));
     }

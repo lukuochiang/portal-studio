@@ -2,9 +2,12 @@
 window.CINS_SITE = {
   name: 'CINS',
   domain: 'cins.nastu.net',
-  tagline: '专业保险顾问 · 家庭保障规划',
+  tagline: '专业保险顾问 · 全方位保障规划',
   phone: '15072367281',   // 一键拨打：tel:15072367281
   hours: '全天可留言，工作时间内回复', // 服务时间
+  communityName: 'CINS｜保险与保障交流群',
+  communityQr: './assets/images/wechat-community-qr.png',       // 公开社群二维码（展示）
+  communityQrLarge: './assets/images/wechat-community-qr-large.png', // 公开社群二维码（放大）
   cmsEndpoint: null       // 例如：'data/content.json'，通过 HTTP 访问时会尝试加载并覆盖下方内容
 };
 

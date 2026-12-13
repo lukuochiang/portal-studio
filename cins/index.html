@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CINS｜专业保险顾问 · 家庭保障规划</title>
+  <title>CINS｜专业保险顾问 · 全方位保障规划</title>
   <meta name="description" content="CINS（CONSULTANT + INSURANCE）是独立、专业、中立的个人保险咨询品牌。提供社保咨询、重疾医疗、教育养老、保单年检与理赔协助等家庭保障规划服务。">
   <meta name="keywords" content="CINS,保险咨询,家庭保障规划,独立保险顾问,保单年检,理赔协助,社保咨询,重疾医疗">
   <meta name="theme-color" content="#FF5F16">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CINS">
-  <meta property="og:title" content="CINS｜专业保险顾问 · 家庭保障规划">
+  <meta property="og:title" content="CINS｜专业保险顾问 · 全方位保障规划">
   <meta property="og:description" content="Protection is more than a policy. 保障不只是一份保单，更是一份长期责任。">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
@@ -60,15 +60,17 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow eyebrow--light"><span class="rule" aria-hidden="true"></span>CONSULTANT + INSURANCE <span class="sep">/</span> 独立保险咨询</p>
-          <h1 id="heroTitle">为每一个家庭，<br><span class="hero-line">构建更安心的<span class="hl">保障未来。</span></span></h1>
-          <p class="hero-en">Professional Insurance Consulting &amp; Family Protection Planning</p>
+          <h1 id="heroTitle">为每一个人，<br>为每一个家庭，<br><span class="hero-line">构建更安心的<span class="hl">保障未来。</span></span></h1>
+          <p class="hero-en">Professional Insurance Consulting &amp; Comprehensive Protection Planning</p>
           <p class="hero-lede">从风险识别到保障规划，从保单检视到理赔协助，为个人及家庭提供专业、持续的保险咨询服务。</p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="#services">了解我们的服务 <span aria-hidden="true">→</span></a>
             <a class="btn btn-outline-light" href="#contact" data-consult>预约专业咨询</a>
           </div>
           <ul class="hero-points" aria-label="服务特点">
-            <li>独立中立</li><li>一对一咨询</li><li>长期陪伴</li>
+            <li><svg class="hero-point-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M7 19h10M5 8h14"/><path d="m7 8-3 6h6L7 8Zm10 0-3 6h6l-3-6Z"/></svg>独立中立</li>
+            <li><svg class="hero-point-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10a2 2 0 0 1-2 2H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg>一对一咨询</li>
+            <li><svg class="hero-point-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.1-2.7 7.3-7 8.5-4.3-1.2-7-4.4-7-8.5V6l7-3Z"/><path d="m8.7 12 2.4 2.4 4.2-4.7"/></svg>长期陪伴</li>
           </ul>
         </div>
       </div>
@@ -84,7 +86,7 @@
         </div>
         <div class="philosophy-grid">
           <div class="philosophy-lead reveal">
-            <p class="lead">保险不只是产品选择，更是对家庭责任、未来生活和风险管理的长期规划。</p>
+            <p class="lead">保险不只是产品选择，更是对人生责任、家庭未来和风险管理的长期规划。</p>
             <p>CINS 不绑定任何一家保险公司，也不以单纯销售产品为目的。我们坚持从实际需求出发，帮助客户理解保障、梳理保单、合理配置资源——让每一个决定都建立在清楚的依据之上。</p>
             <p class="signature">Protection is more than a policy.</p>
           </div>
@@ -383,7 +385,12 @@
           <div class="contact-detail reveal">
             <div class="contact-row">
               <span class="contact-label"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h3l1.3 3.6-2 1.4a11.5 11.5 0 0 0 5.2 5.2l1.4-2 3.6 1.3v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5 5.7a2 2 0 0 1 2-2.2Z"/></svg>联系电话</span>
-              <a class="contact-value" id="phoneLink" href="#" hidden><span id="phoneText"></span><span class="tel-hint" aria-hidden="true">拨打</span></a>
+              <div class="contact-phone" id="phoneValue" hidden>
+                <a class="contact-value" id="phoneLink" href="#"><span id="phoneText" data-phone-text></span><span class="tel-hint" aria-hidden="true">拨打</span></a>
+                <button class="phone-toggle" id="phoneToggle" type="button" aria-label="显示完整电话号码" aria-pressed="false">
+                  <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+                </button>
+              </div>
               <span class="contact-value contact-value--pending" id="phonePending">待补充</span>
             </div>
             <div class="contact-row">
@@ -401,6 +408,43 @@
             <p class="contact-tip">请在联系时简要说明你希望讨论的主题，例如“家庭保障梳理”或“保单年检”，便于提前准备。</p>
           </div>
         </div>
+
+        <div class="community reveal" id="community" aria-labelledby="communityTitle">
+          <div class="community-head">
+            <p class="eyebrow"><span class="rule" aria-hidden="true"></span>CINS COMMUNITY</p>
+            <h3 id="communityTitle">加入 CINS 社群</h3>
+            <p class="community-sub">让交流创造价值，让保障更有方向。</p>
+          </div>
+
+          <div class="community-grid">
+            <div class="community-copy">
+              <p class="community-intro">分享保险知识、保障经验与行业资讯，和更多关注风险管理的人一起交流。</p>
+              <p class="community-note">上方微信咨询用于添加个人顾问一对一沟通；本区域二维码用于加入公开交流群，两者不同。</p>
+
+              <div class="community-block">
+                <h4>公开社群</h4>
+                <p class="community-group-name">CINS｜保险与保障交流群</p>
+                <p class="community-hint">扫码加入群聊，与关注保障规划的人交流。群二维码可能定期更新；如扫码失败，请联系顾问获取最新二维码。</p>
+              </div>
+
+              <div class="community-block">
+                <h4>其他社群</h4>
+                <ul class="community-list">
+                  <li><strong>保险规划与服务</strong><span>专业服务社群 · 咨询后邀请加入</span></li>
+                  <li><strong>保险俱乐部</strong><span>品质会员社群 · 申请或邀请加入</span></li>
+                </ul>
+                <button class="text-link text-link--button community-contact" type="button" data-consult aria-haspopup="dialog" aria-controls="modal">咨询顾问 <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+
+            <div class="community-qr">
+              <button class="community-qr-btn" type="button" id="communityQrOpen" aria-haspopup="dialog" aria-label="放大 CINS 社群二维码">
+                <img src="./assets/images/wechat-community-qr.png" data-zoom-src="./assets/images/wechat-community-qr-large.png" alt="CINS 保险与保障交流群二维码，扫码加入">
+                <span>点击二维码放大 · 扫码加入社群</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -410,7 +454,7 @@
       <div class="footer-main">
         <div class="footer-brand">
           <span class="footer-logo">CINS</span>
-          <p class="footer-desc">CINS Insurance Consultant<br>专业保险顾问 · 家庭保障规划</p>
+          <p class="footer-desc"><span class="footer-desc-en">CINS Insurance Consultant</span><span>专业保险顾问 · 全方位保障规划</span></p>
         </div>
         <div class="footer-statement">
           <ul class="footer-principles">
@@ -431,6 +475,9 @@
       </div>
     </div>
   </footer>
+
+  <svg id="phoneIconOn" class="contact-icon icon-source" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+  <svg id="phoneIconOff" class="contact-icon icon-source" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.7 5.4A10.9 10.9 0 0 1 12 5c6 0 9.5 6 9.5 6a15.8 15.8 0 0 1-3.2 3.8"/><path d="M6.2 7.4A15.4 15.4 0 0 0 2.5 11s3.5 6 9.5 6c1.2 0 2.3-.2 3.3-.5"/><path d="M10 10a2.8 2.8 0 0 0 3.9 3.9"/></svg>
 
   <div class="modal" id="modal" hidden>
     <div class="modal-backdrop" data-close-modal></div>
