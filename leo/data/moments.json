@@ -1,0 +1,70 @@
+{
+  "_demo": true,
+  "_notice": "DEMO DATA — 以下均为示例内容，并非 LEO 的真实作品或真实经历。请替换为经过筛选与隐私处理的真实素材。",
+  "items": [
+    {
+      "id": "mo-001",
+      "title": {
+        "en": "A Little Dance",
+        "cn": "一小段舞"
+      },
+      "date": "2026-02-14",
+      "category": "dance",
+      "cover": "assets/images/moment-01.svg",
+      "description": {
+        "en": "A short movement piece made up at home.",
+        "cn": "在家即兴编的一小段动作。"
+      },
+      "video": "",
+      "demo": true
+    },
+    {
+      "id": "mo-002",
+      "title": {
+        "en": "First Piano Piece",
+        "cn": "第一首钢琴曲"
+      },
+      "date": "2025-12-20",
+      "category": "talent",
+      "cover": "assets/images/moment-02.svg",
+      "description": {
+        "en": "A few bars learned by ear.",
+        "cn": "靠耳朵记住的几个小节。"
+      },
+      "video": "",
+      "demo": true
+    },
+    {
+      "id": "mo-003",
+      "title": {
+        "en": "Museum Day",
+        "cn": "博物馆的一天"
+      },
+      "date": "2026-04-06",
+      "category": "activity",
+      "cover": "assets/images/moment-03.svg",
+      "description": {
+        "en": "A day looking at colours and shapes.",
+        "cn": "看颜色和形状的一天。"
+      },
+      "video": "",
+      "demo": true
+    },
+    {
+      "id": "mo-004",
+      "title": {
+        "en": "Spring Picnic",
+        "cn": "春日野餐"
+      },
+      "date": "2026-03-29",
+      "category": "memory",
+      "cover": "assets/images/moment-04.svg",
+      "description": {
+        "en": "",
+        "cn": ""
+      },
+      "video": "",
+      "demo": true
+    }
+  ]
+}

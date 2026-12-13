@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720"><defs><pattern id="dot" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="4" fill="#26405E" opacity=".07"/></pattern><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient></defs><rect width="1200" height="720" fill="#FFF0E0"/><rect width="1200" height="720" fill="url(#dot)"/><g transform="translate(240 130) scale(0.8)" opacity=".9"><ellipse cx="0" cy="0" rx="60" ry="34" fill="#FFFFFF"/><ellipse cx="-45" cy="10" rx="40" ry="26" fill="#FFFFFF"/><ellipse cx="45" cy="10" rx="40" ry="26" fill="#FFFFFF"/></g><g transform="translate(980 160) scale(0.7)" opacity=".9"><ellipse cx="0" cy="0" rx="60" ry="34" fill="#FFFFFF"/><ellipse cx="-45" cy="10" rx="40" ry="26" fill="#FFFFFF"/><ellipse cx="45" cy="10" rx="40" ry="26" fill="#FFFFFF"/></g><polygon points="160.0,158.0 165.8,172.0 180.9,173.2 169.4,183.1 172.9,197.8 160.0,189.9 147.1,197.8 150.6,183.1 139.1,173.2 154.2,172.0" fill="#FFC93C" opacity="1"/><polygon points="1040.0,202.0 1044.8,213.4 1057.1,214.4 1047.7,222.5 1050.6,234.6 1040.0,228.1 1029.4,234.6 1032.3,222.5 1022.9,214.4 1035.2,213.4" fill="#FF7A3D" opacity="1"/><polygon points="600.0,600.0 605.3,612.7 619.0,613.8 608.6,622.8 611.8,636.2 600.0,629.0 588.2,636.2 591.4,622.8 581.0,613.8 594.7,612.7" fill="#4A6FE8" opacity="1"/><rect x="18" y="18" width="1164" height="616" rx="42" fill="none" stroke="#26405E" stroke-width="8" opacity=".85"/><circle cx="60" cy="60" r="10" fill="#FF7A3D"/><circle cx="1140" cy="60" r="10" fill="#4A6FE8"/><circle cx="60" cy="648" r="10" fill="#FFC93C"/><g transform="translate(600 380) scale(1.9 1.9)">
+      <!-- tail -->
+      <path d="M-118 40 Q-200 30 -205 -30 Q-160 5 -108 4 Z" fill="#3FA46E"/>
+      <!-- back spikes -->
+      <polygon points="-70,-58 -52,-104 -30,-60" fill="#FF7A3D"/>
+      <polygon points="-30,-62 -8,-112 14,-64" fill="#FF7A3D"/>
+      <polygon points="12,-62 34,-104 54,-58" fill="#FF7A3D"/>
+      <!-- body -->
+      <ellipse cx="0" cy="20" rx="120" ry="92" fill="#5FC48D" stroke="#26405E" stroke-width="6"/>
+      <ellipse cx="10" cy="48" rx="78" ry="58" fill="#DFF6E7"/>
+      <!-- legs -->
+      <ellipse cx="-58" cy="104" rx="30" ry="20" fill="#3FA46E" stroke="#26405E" stroke-width="6"/>
+      <ellipse cx="58" cy="104" rx="30" ry="20" fill="#3FA46E" stroke="#26405E" stroke-width="6"/>
+      <!-- head -->
+      <ellipse cx="0" cy="-52" rx="86" ry="72" fill="#5FC48D" stroke="#26405E" stroke-width="6"/>
+      <!-- eyes -->
+      <circle cx="-30" cy="-62" r="20" fill="#fff" stroke="#26405E" stroke-width="5"/>
+      <circle cx="30" cy="-62" r="20" fill="#fff" stroke="#26405E" stroke-width="5"/>
+      <circle cx="-26" cy="-58" r="9" fill="#26405E"/>
+      <circle cx="34" cy="-58" r="9" fill="#26405E"/>
+      <!-- smile -->
+      <path d="M-34 -24 Q0 6 34 -24" fill="none" stroke="#26405E" stroke-width="6" stroke-linecap="round"/>
+      <!-- cheek -->
+      <circle cx="-58" cy="-30" r="10" fill="#FF8FB1" opacity=".7"/>
+      <circle cx="58" cy="-30" r="10" fill="#FF8FB1" opacity=".7"/>
+      <!-- nostrils -->
+      <circle cx="-12" cy="-40" r="4" fill="#26405E"/>
+      <circle cx="12" cy="-40" r="4" fill="#26405E"/>
+    </g><rect x="410" y="600" width="380" height="56" rx="28" fill="#fff" opacity=".9" stroke="#26405E" stroke-width="5"/><text x="600" y="638" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#26405E">恐龙宝宝睡觉</text><text x="1000" y="678" text-anchor="end" font-family="Arial" font-size="20" font-weight="700" fill="#26405E" opacity=".45">DEMO</text></svg>

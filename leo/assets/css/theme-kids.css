@@ -1,0 +1,109 @@
+/* Leo's World — kid-friendly overlay: dinosaur + little hero theme.
+   Loaded after components.css and before responsive.css so it can warm up
+   the base tokens and add playful decorations without breaking layout. */
+
+:root {
+  --bg: #FFF9EC;
+  --surface: #FFFFFF;
+  --surface-alt: #FFF3DE;
+  --ink: #26405E;
+  --ink-soft: #52657E;
+  --muted: #8496AD;
+  --main: #FF7A3D;
+  --main-bright: #FF9A5C;
+  --deep: #3FA46E;
+  --orange: #FFE1C9;
+  --green: #D9F2E2;
+  --blue: #DCE8FF;
+  --pink: #FFDCE8;
+  --yellow: #FFE9A8;
+  --purple: #EBE0FF;
+  --line: #F0E3CE;
+  --line-strong: #26405E;
+  --grid-line: rgba(38, 64, 94, .055);
+  --on-accent: #FFFFFF;
+  --hard: #26405E;
+  --radius-sm: 14px;
+  --radius: 20px;
+  --radius-lg: 26px;
+  --shadow: 5px 5px 0 var(--hard);
+  --shadow-hover: 8px 8px 0 var(--hard);
+}
+
+html[data-dark="1"] {
+  --bg: #16233A;
+  --surface: #22314C;
+  --surface-alt: #1B2A43;
+  --ink: #F3F8FF;
+  --ink-soft: #C8D7EE;
+  --muted: #94A8C6;
+  --main: #FF9A5C;
+  --main-bright: #FFC08A;
+  --deep: #5FD79C;
+  --orange: #4A3226;
+  --green: #244536;
+  --blue: #263A63;
+  --pink: #4A2C3A;
+  --yellow: #4A4020;
+  --purple: #372C55;
+  --line: #354966;
+  --line-strong: #5FD79C;
+  --grid-line: rgba(120, 190, 230, .06);
+  --on-accent: #16233A;
+  --hard: #0C1424;
+}
+
+/* ---------- playful background: dotted grid + soft colour blobs ---------- */
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 154, 92, .12), transparent 30%),
+    radial-gradient(circle at 88% 22%, rgba(95, 215, 156, .10), transparent 26%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: auto, auto, 38px 38px, 38px 38px;
+}
+
+/* softer, chunkier borders on cards */
+.category-card, .work-card, .creation-card, .moment-card, .note-card {
+  border-width: 3px;
+}
+
+/* hero sticker as bright badges with a tiny star */
+.sticker { font-weight: 800; letter-spacing: .01em; }
+.sticker--one { background: var(--yellow); }
+.sticker--two { background: var(--green); }
+
+/* make eyebrow look like a little label */
+.eyebrow { color: var(--main); }
+
+/* category icons get a bigger, rounder stage */
+.category-card__icon { width: 52px; height: 52px; border-radius: 16px; font-size: 26px; }
+.category-card:nth-child(1) .category-card__icon { background: var(--green); }
+.category-card:nth-child(2) .category-card__icon { background: var(--orange); }
+.category-card:nth-child(3) .category-card__icon { background: var(--blue); }
+.category-card:nth-child(4) .category-card__icon { background: var(--pink); }
+
+/* buttons feel chunky and toy-like */
+.btn { min-height: 48px; border-radius: 14px; font-size: 15px; }
+.btn--primary { background: var(--main); }
+
+/* chips = big tappable targets for little fingers */
+.chip { min-height: 42px; border-radius: 12px; }
+
+/* arrows/accents in hero */
+.category-card__arrow { color: var(--main); }
+
+/* decorative footer paw print */
+.site-footer__inner { position: relative; }
+.site-footer__inner::after {
+  content: "🐾";
+  position: absolute; right: 6px; top: -6px;
+  font-size: 26px; opacity: .18;
+  transform: rotate(-18deg);
+}
+
+@media (max-width: 640px) {
+  .category-card__icon { width: 46px; height: 46px; font-size: 22px; }
+  .btn { min-height: 46px; }
+}

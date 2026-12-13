@@ -1,0 +1,138 @@
+{
+  "_demo": true,
+  "_notice": "DEMO DATA — 以下均为示例内容，并非 LEO 的真实作品或真实经历。请替换为经过筛选与隐私处理的真实素材。",
+  "items": [
+    {
+      "id": "cr-001",
+      "title": {
+        "en": "Cardboard Castle",
+        "cn": "纸板城堡"
+      },
+      "date": "2026-02-10",
+      "category": "paper-craft",
+      "cover": "assets/images/creation-01.svg",
+      "description": {
+        "en": "A castle built from recycled cardboard and a lot of patience.",
+        "cn": "用回收纸板和很多耐心搭起来的城堡。"
+      },
+      "process": {
+        "en": "Sketch, cut, fold, paint, repeat.",
+        "cn": "画草图、裁剪、折叠、上色，再来一次。"
+      },
+      "gallery": [
+        "assets/images/creation-01.svg",
+        "assets/images/creation-02.svg",
+        "assets/images/creation-03.svg"
+      ]
+    },
+    {
+      "id": "cr-002",
+      "title": {
+        "en": "Little Brick House",
+        "cn": "积木小屋"
+      },
+      "date": "2025-12-28",
+      "category": "building",
+      "cover": "assets/images/creation-04.svg",
+      "description": {
+        "en": "A tiny house with an imaginary garden.",
+        "cn": "一座带着想象花园的小房子。"
+      },
+      "process": {
+        "en": "",
+        "cn": ""
+      },
+      "gallery": [
+        "assets/images/creation-04.svg",
+        "assets/images/creation-05.svg"
+      ]
+    },
+    {
+      "id": "cr-003",
+      "title": {
+        "en": "Painted Leaf Bookmark",
+        "cn": "树叶书签"
+      },
+      "date": "2026-03-16",
+      "category": "diy",
+      "cover": "assets/images/creation-06.svg",
+      "description": {
+        "en": "Pressed leaves turned into bookmarks.",
+        "cn": "把压平的树叶变成书签。"
+      },
+      "process": {
+        "en": "Collect leaves, paint, dry, add a ribbon.",
+        "cn": "捡树叶、上色、晾干、加丝带。"
+      },
+      "gallery": [
+        "assets/images/creation-06.svg",
+        "assets/images/creation-07.svg",
+        "assets/images/creation-08.svg"
+      ]
+    },
+    {
+      "id": "cr-004",
+      "title": {
+        "en": "Moodboard Collage",
+        "cn": "灵感拼贴"
+      },
+      "date": "2025-10-09",
+      "category": "collage",
+      "cover": "assets/images/creation-09.svg",
+      "description": {
+        "en": "Colours and pictures cut from old magazines.",
+        "cn": "从旧杂志里剪下来的颜色和图片。"
+      },
+      "process": {
+        "en": "",
+        "cn": ""
+      },
+      "gallery": [
+        "assets/images/creation-09.svg"
+      ]
+    },
+    {
+      "id": "cr-005",
+      "title": {
+        "en": "Clay Mini Garden",
+        "cn": "黏土小花园"
+      },
+      "date": "2026-01-25",
+      "category": "clay",
+      "cover": "assets/images/creation-10.svg",
+      "description": {
+        "en": "A tiny garden made of soft clay.",
+        "cn": "用软软的黏土做的小花园。"
+      },
+      "process": {
+        "en": "Shape, smooth, bake, paint.",
+        "cn": "捏形状、抹平、烘干、上色。"
+      },
+      "gallery": [
+        "assets/images/creation-10.svg",
+        "assets/images/creation-11.svg"
+      ]
+    },
+    {
+      "id": "cr-006",
+      "title": {
+        "en": "Starry Night Mobile",
+        "cn": "星空挂饰"
+      },
+      "date": "2025-11-30",
+      "category": "diy",
+      "cover": "assets/images/creation-12.svg",
+      "description": {
+        "en": "Paper stars hanging from a thin string.",
+        "cn": "用纸做的星星挂在细线上。"
+      },
+      "process": {
+        "en": "",
+        "cn": ""
+      },
+      "gallery": [
+        "assets/images/creation-12.svg"
+      ]
+    }
+  ]
+}

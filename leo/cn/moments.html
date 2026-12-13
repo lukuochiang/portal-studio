@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moments — LEO's World</title>
+  <meta name="description" content="Small moments worth remembering: dance, little performances and special days.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Moments — LEO's World">
+  <meta property="og:description" content="Little moments, kept carefully.">
+  <meta property="og:url" content="https://leo.fs.kg/moments.html">
+  <meta property="og:image" content="https://leo.fs.kg/assets/images/moment-01.svg">
+  <meta name="theme-color" content="#FFF9EC">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/theme-kids.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <script src="data/bundle.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/gallery.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body data-page="moments">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-link" href="cn/index.html" aria-label="LEO's World home">
+        <span class="brand-mark">🥚</span>
+        <span>LEO's World</span>
+      </a>
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a href="cn/index.html" data-i18n="nav.home">Home</a>
+        <a href="cn/artwork.html" data-i18n="nav.artwork">Artwork</a>
+        <a href="cn/creations.html" data-i18n="nav.creations">Creations</a>
+        <a href="cn/moments.html" data-i18n="nav.moments">Moments</a>
+        <a href="cn/about.html" data-i18n="nav.about">About</a>
+      </nav>
+      <div class="header-tools">
+        <div class="lang-switch" role="group" data-i18n-aria="nav.language" aria-label="Language">
+          <a href="/en/index.html" data-lang="en">EN</a>
+          <a href="/cn/index.html" data-lang="cn">中文</a>
+        </div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Follow system">
+          <svg class="theme-icon theme-icon--auto" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          <span class="theme-btn__label" id="themeLabel">AUTO</span>
+        </button>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Open menu" data-i18n-aria="nav.menu"
+              aria-expanded="false" aria-controls="siteNav"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-hero reveal">
+        <span class="eyebrow" data-i18n="page.moments.eyebrow">Little memories</span>
+        <h1 data-i18n="page.moments.title">My Moments</h1>
+        <p data-i18n="page.moments.desc">舞蹈、才艺展示和有纪念意义的小日子。点击卡片查看内容。</p>
+      </div>
+
+      <div class="demo-banner reveal">
+        <span class="demo-banner__mark">DEMO</span>
+        <span data-i18n="demo.moments"><strong>默认不公开原始影像素材。</strong>当前封面均为 DEMO 占位图、视频为空；
+          加入真实视频前请裁切画面、移除地理与设备元数据，并确认不包含可识别的隐私信息。</span>
+      </div>
+
+      <div class="moment-grid" id="momentsGrid" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong>LEO's World</strong>
+        <p>Big Ideas, Little Dino!</p>
+      </div>
+      <div class="site-footer__meta">
+        © 2026 Kuochiang.Lu · <a href="https://leo.fs.kg">leo.fs.kg</a> · <a href="mailto:lukc@v.cd">lukc@v.cd</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" data-i18n-aria="top">↑</button>
+</body>
+</html>

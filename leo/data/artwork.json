@@ -1,0 +1,126 @@
+{
+  "_demo": true,
+  "_notice": "DEMO DATA — 以下均为示例内容，并非 LEO 的真实作品或真实经历。请替换为经过筛选与隐私处理的真实素材。",
+  "items": [
+    {
+      "id": "art-001",
+      "title": {
+        "en": "Sunshine Garden",
+        "cn": "阳光花园"
+      },
+      "date": "2026-01-12",
+      "category": "painting",
+      "cover": "assets/images/art-01.svg",
+      "description": {
+        "en": "Warm colours and a little imaginary garden.",
+        "cn": "暖暖的颜色和一个想象中的小花园。"
+      },
+      "featured": true
+    },
+    {
+      "id": "art-002",
+      "title": {
+        "en": "Little Blue Boat",
+        "cn": "蓝色小船"
+      },
+      "date": "2025-11-03",
+      "category": "watercolor",
+      "cover": "assets/images/art-02.svg",
+      "description": {
+        "en": "A quiet afternoon on paper.",
+        "cn": "一个安静的下午，画在纸上。"
+      },
+      "featured": true
+    },
+    {
+      "id": "art-003",
+      "title": {
+        "en": "Rainbow Hills",
+        "cn": "彩虹山丘"
+      },
+      "date": "2026-02-18",
+      "category": "oil-pastel",
+      "cover": "assets/images/art-03.svg",
+      "description": {
+        "en": "",
+        "cn": ""
+      },
+      "featured": false
+    },
+    {
+      "id": "art-004",
+      "title": {
+        "en": "My Favourite Tree",
+        "cn": "我最喜欢的树"
+      },
+      "date": "2025-09-27",
+      "category": "colored-pencil",
+      "cover": "assets/images/art-04.svg",
+      "description": {
+        "en": "A tree from a made-up place.",
+        "cn": "一棵来自想象之地的小树。"
+      },
+      "featured": false
+    },
+    {
+      "id": "art-005",
+      "title": {
+        "en": "Doodle Day",
+        "cn": "涂鸦的一天"
+      },
+      "date": "2026-03-05",
+      "category": "doodle",
+      "cover": "assets/images/art-05.svg",
+      "description": {
+        "en": "",
+        "cn": ""
+      },
+      "featured": false
+    },
+    {
+      "id": "art-006",
+      "title": {
+        "en": "Ocean Dream",
+        "cn": "海洋梦"
+      },
+      "date": "2025-12-14",
+      "category": "painting",
+      "cover": "assets/images/art-06.svg",
+      "description": {
+        "en": "Blue, green and a little bit of wonder.",
+        "cn": "蓝色、绿色，还有一点点奇妙。"
+      },
+      "featured": true
+    },
+    {
+      "id": "art-007",
+      "title": {
+        "en": "Paper Flowers",
+        "cn": "纸做的花"
+      },
+      "date": "2026-04-02",
+      "category": "mixed",
+      "cover": "assets/images/art-07.svg",
+      "description": {
+        "en": "",
+        "cn": ""
+      },
+      "featured": false
+    },
+    {
+      "id": "art-008",
+      "title": {
+        "en": "Weekend Colours",
+        "cn": "周末的颜色"
+      },
+      "date": "2025-08-21",
+      "category": "drawing",
+      "cover": "assets/images/art-08.svg",
+      "description": {
+        "en": "A slow weekend with colours.",
+        "cn": "一个慢慢悠悠、满是颜色的周末。"
+      },
+      "featured": false
+    }
+  ]
+}

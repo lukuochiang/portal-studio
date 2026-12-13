@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <base href="./">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEO's World</title>
+  <meta name="description" content="A Little World of Creativity.">
+  <script>
+    const zh = /^(zh|cn)/i.test(navigator.language || '');
+    location.replace(zh ? 'cn/index.html' : 'en/index.html');
+  </script>
+</head>
+<body>
+  <p><a href="en/index.html">English</a> · <a href="cn/index.html">中文</a></p>
+</body>
+</html>

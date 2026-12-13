@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPC圈 · 中转入口</title>
+  <meta name="description" content="OPC圈中转入口：从当前域名前往 OPC圈官网 opcquan.com，让独自在跑的创业者，找到属于自己的城市、圈子和同路人。">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#fff7ed" id="theme-color">
+
+  <link rel="canonical" href="https://www.opcquan.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://www.opcquan.com" crossorigin>
+  <link rel="dns-prefetch" href="//www.opcquan.com">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OPC圈">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="OPC圈 · 中转入口">
+  <meta property="og:description" content="从当前域名前往 OPC圈官网 opcquan.com，找到属于自己的城市、圈子和同路人。">
+  <meta property="og:url" content="https://www.opcquan.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OPC圈 · 中转入口">
+  <meta name="twitter:description" content="从当前域名前往 OPC圈官网 opcquan.com，找到属于自己的城市、圈子和同路人。">
+
+  <style>
+    :root {
+      --bg: linear-gradient(155deg, #fff7ed 0%, #fffdf9 40%, #f3eee5 100%);
+      --fg: #292524;
+      --muted: #78716c;
+      --ink: #1c1917;
+      --accent: #ea580c;
+      --line: #e8e0d4;
+      --panel: #fffdf9;
+      --panel-alt: #fff7ec;
+      --notch: #fffaf3;
+      --shadow: 0 28px 70px rgba(76, 45, 18, 0.11), 0 2px 8px rgba(76, 45, 18, 0.05);
+      --cta: linear-gradient(105deg, #c2410c, #f97316);
+      --cta-fg: #ffffff;
+      --grid: rgba(120, 80, 40, 0.05);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: linear-gradient(155deg, #1C1917 0%, #211e1a 45%, #141821 100%);
+      --fg: #ECEAE4;
+      --muted: #A8A29E;
+      --ink: #F5F0E8;
+      --accent: #fb923c;
+      --line: #38332c;
+      --panel: #211e1a;
+      --panel-alt: #27231d;
+      --notch: #1c1917;
+      --shadow: 0 28px 70px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.2);
+      --cta: linear-gradient(105deg, #c2410c, #ea580c);
+      --cta-fg: #ffffff;
+      --grid: rgba(255, 255, 255, 0.045);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: linear-gradient(155deg, #1C1917 0%, #211e1a 45%, #141821 100%);
+        --fg: #ECEAE4;
+        --muted: #A8A29E;
+        --ink: #F5F0E8;
+        --accent: #fb923c;
+        --line: #38332c;
+        --panel: #211e1a;
+        --panel-alt: #27231d;
+        --notch: #1c1917;
+        --shadow: 0 28px 70px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.2);
+        --cta: linear-gradient(105deg, #c2410c, #ea580c);
+        --cta-fg: #ffffff;
+        --grid: rgba(255, 255, 255, 0.045);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1240px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 64px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- 背景：静态网格 + 同心圆 + 斜向色带（无 blur / 无常驻合成层） ---------- */
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .backdrop::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 40px 40px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 20%, transparent 82%);
+              mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 20%, transparent 82%);
+    }
+
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: -14%;
+      width: 44%;
+      height: 160%;
+      transform: rotate(15deg);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%);
+    }
+
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .glow--orange {
+      top: -16vw;
+      right: -9vw;
+      width: 54vw;
+      height: 54vw;
+      border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, transparent), transparent 68%);
+    }
+
+    .glow--amber {
+      top: 6vw;
+      right: 4vw;
+      width: 30vw;
+      height: 30vw;
+      border: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+
+    .glow--soft {
+      bottom: -20vw;
+      left: -12vw;
+      width: 42vw;
+      height: 42vw;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%);
+    }
+
+    /* ---------- 顶部导航 ---------- */
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 28px 0 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand__mark {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--cta);
+      color: var(--cta-fg);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 26%, transparent);
+    }
+
+    .brand__name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .wordmark__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+    }
+
+    .wordmark__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: beacon 2.6s ease-in-out infinite;
+    }
+
+    @keyframes beacon {
+      0%, 100% { opacity: .45; transform: scale(.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .topbar__right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .topbar__meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .theme-toggle {
+      flex: none;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--panel);
+      color: var(--muted);
+      cursor: pointer;
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .theme-toggle[hidden] { display: none; }
+    .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; color: var(--fg); }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      display: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .theme-toggle .theme-ico { display: none; }
+
+    html[data-theme-choice="system"] .theme-ico--system,
+    html[data-theme-choice="light"] .theme-ico--light,
+    html[data-theme-choice="dark"] .theme-ico--dark { display: block; }
+
+    /* ---------- 主体：左叙事 / 右票券 ---------- */
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      align-items: center;
+      gap: clamp(36px, 6vw, 92px);
+      padding: clamp(48px, 8vh, 96px) 0 clamp(40px, 7vh, 80px);
+    }
+
+    .intro { min-width: 0; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 22px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(38px, 5.2vw, 66px);
+      line-height: 1.14;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    h1 em {
+      display: block;
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 26em;
+      font-size: clamp(15px, 1.5vw, 17px);
+      color: var(--muted);
+      text-wrap: balance;
+    }
+
+    /* 路线时间线：当前域名 → 官网 */
+
+    .route {
+      margin: clamp(30px, 4vw, 46px) 0 0;
+      padding: 2px 0 2px 24px;
+      border-left: 1px dashed color-mix(in srgb, var(--accent) 42%, var(--line));
+    }
+
+    .stop {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+    }
+
+    .stop + .stop {
+      margin-top: 4px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--panel);
+      border: 2px solid var(--accent);
+    }
+
+    .stop--target::before {
+      background: var(--accent);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+
+    .stop__body {
+      flex: 1 1 160px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .stop__label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .stop__host {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(14px, 1.6vw, 17px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .copy-btn {
+      flex: none;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      transition: color .2s ease, border-color .2s ease, background .2s ease;
+    }
+
+    .copy-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--panel-alt); }
+    .copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* 票券式主行动卡 */
+
+    .card {
+      position: relative;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 26px;
+      background: var(--cta);
+      color: var(--cta-fg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .card__body { padding: 30px 26px 26px; }
+
+    .card__eyebrow {
+      margin: 0 0 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+
+    .ticket__word {
+      margin: 0 0 14px;
+      font-size: clamp(48px, 6vw, 72px);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      color: var(--ink);
+    }
+
+    .ticket__word span {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 2px 10px 4px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+      font-size: .28em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
+      color: var(--accent);
+    }
+
+    .ticket__hint {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    /* 票券撕线：虚线 + 两端凹口 */
+    .card__cut {
+      position: relative;
+      height: 1px;
+      margin: 24px -26px 24px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .card__cut::before,
+    .card__cut::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--notch);
+      border: 1px solid var(--line);
+    }
+
+    .card__cut::before { left: -9px; }
+    .card__cut::after { right: -9px; }
+
+    .dest {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 22px;
+    }
+
+    .dest__label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .dest__arrow {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .dest__host {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(21px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .cta {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      color: var(--cta-fg);
+      background: var(--cta);
+      font-size: 17px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 26px color-mix(in srgb, var(--accent) 28%, transparent);
+      transition: transform .2s ease, box-shadow .25s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px color-mix(in srgb, var(--accent) 36%, transparent);
+    }
+
+    .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .cta svg {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform .2s ease;
+    }
+
+    .cta:hover svg { transform: translateX(3px); }
+
+    .card__foot {
+      margin: 14px 0 0;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ---------- toast / footer ---------- */
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 10;
+      transform: translate(-50%, 12px);
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(28, 25, 23, .92);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      max-width: min(90vw, 460px);
+      text-align: center;
+      overflow-wrap: anywhere;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 0 32px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* 长版权文案在窄屏下均衡换行，避免末尾只剩一个孤字 */
+    footer > span {
+      min-width: 0;
+      letter-spacing: 0.02em;
+      text-wrap: balance;
+    }
+
+    .footer__meta {
+      flex: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      white-space: nowrap;
+    }
+
+    /* ---------- responsive ---------- */
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+        padding: 48px 0 52px;
+      }
+
+      h1 { font-size: clamp(36px, 7.4vw, 58px); }
+      .card { width: 100%; max-width: 560px; }
+      .glow--orange { width: 74vw; height: 74vw; }
+      .glow--amber { display: none; }
+      .glow--soft { width: 60vw; height: 60vw; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 0 18px; }
+      .topbar { padding-top: 20px; }
+      .topbar__meta { display: none; }
+      .brand { gap: 9px; }
+      .brand__name { font-size: 12px; letter-spacing: 0.16em; }
+      .card__top { padding: 12px 18px; letter-spacing: 0.1em; }
+      .card__body { padding: 24px 18px 22px; }
+      .card__cut { margin-left: -18px; margin-right: -18px; }
+      .ticket__word { font-size: 52px; }
+      .cta { font-size: 16px; padding: 15px 16px; }
+      .stop { flex-wrap: wrap; }
+      .copy-btn { margin-left: auto; }
+      footer { flex-direction: column; gap: 8px; padding-bottom: 26px; }
+      .footer__meta { white-space: normal; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wordmark__dot { animation: none !important; }
+      * { transition: none !important; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      try {
+        var v = localStorage.getItem('opc.theme');
+        if (!v) {
+          v = localStorage.getItem('theme') || 'system';
+          if (v === 'light' || v === 'dark') localStorage.setItem('opc.theme', v);
+        }
+        var choice = (v === 'light' || v === 'dark') ? v : 'system';
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme-choice', choice);
+        document.documentElement.setAttribute('data-theme', choice === 'system' ? (dark ? 'dark' : 'light') : choice);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="glow glow--orange"></div>
+    <div class="glow glow--amber"></div>
+    <div class="glow glow--soft"></div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">OPC</span>
+        <span class="brand__name">OPC 圈</span>
+        <span class="wordmark__tag"><span class="wordmark__dot" aria-hidden="true"></span>安全跳转</span>
+      </div>
+
+      <div class="topbar__right">
+        <span class="topbar__meta">TRANSIT / 01</span>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden aria-label="Theme: follow system">
+          <svg class="theme-ico theme-ico--system" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path>
+          </svg>
+          <svg class="theme-ico theme-ico--light" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="theme-ico theme-ico--dark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">OPC 圈 · 中转入口</p>
+        <h1 id="page-title">让独自在跑的你，<em>找到同路人。</em></h1>
+        <p class="lede">面向超级个体与创业者的社区平台。你正停在中转站，下一站是官网。</p>
+
+        <div class="route" role="group" aria-label="跳转路线">
+          <div class="stop">
+            <div class="stop__body">
+              <span class="stop__label">当前站点 · FROM</span>
+              <code class="stop__host" id="hostname">opcquan.com</code>
+            </div>
+            <button class="copy-btn" id="copyHost" type="button" aria-label="复制当前域名">复制</button>
+          </div>
+
+          <div class="stop stop--target">
+            <div class="stop__body">
+              <span class="stop__label">目的地 · TO</span>
+              <span class="stop__host">www.opcquan.com</span>
+            </div>
+            <button class="copy-btn" id="copyTarget" type="button" data-copy="https://www.opcquan.com/" aria-label="复制官网地址">复制地址</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="card" aria-label="前往 OPC圈 的通行卡">
+        <div class="card__top">
+          <span>BOARDING PASS · 通行凭证</span>
+          <span aria-hidden="true">01 / OPC</span>
+        </div>
+
+        <div class="card__body">
+          <p class="card__eyebrow">OPC 圈 · TRANSIT</p>
+          <p class="ticket__word">OPC<span>圈</span></p>
+          <p class="ticket__hint">城市、圈子、同路人，都在下一站。本页只负责把你送到官网。</p>
+
+          <div class="card__cut" aria-hidden="true"></div>
+
+          <p class="dest">
+            <span class="dest__label">即将前往</span>
+            <span class="dest__arrow" aria-hidden="true">→</span>
+            <span class="dest__host">opcquan.com</span>
+          </p>
+
+          <a class="cta" id="go" href="https://www.opcquan.com/" rel="noopener noreferrer">
+            <span>前往 OPC圈</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+          </a>
+
+          <p class="card__foot">安全外链 · 本页仅作中转，不收集任何信息</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 OPC—让每一个独自在跑的创业者，找到属于自己的城市、圈子和同路人。</span>
+      <span class="footer__meta">OPC TRANSIT · 01</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var el = document.getElementById('hostname');
+      var host = window.location.hostname;
+      if (el && host) {
+        el.textContent = host;
+      }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'opc.theme';
+      var ORDER = ['system', 'light', 'dark'];
+      var LABELS = {
+        system: 'Theme: follow system. Switch to light.',
+        light: 'Theme: light. Switch to dark.',
+        dark: 'Theme: dark. Switch to follow system.'
+      };
+      var COLORS = {
+        light: '#fff7ed',
+        dark: '#1C1917'
+      };
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var meta = document.getElementById('theme-color');
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function stored() {
+        try {
+          var v = localStorage.getItem(STORAGE_KEY);
+          if (!v) {
+            v = localStorage.getItem('theme') || 'system';
+            if (v === 'light' || v === 'dark') localStorage.setItem(STORAGE_KEY, v);
+          }
+          return (v === 'light' || v === 'dark') ? v : 'system';
+        } catch (e) {
+          return 'system';
+        }
+      }
+
+      function current() {
+        var v = root.getAttribute('data-theme-choice');
+        return (v === 'light' || v === 'dark') ? v : 'system';
+      }
+
+      function effectiveFor(mode) {
+        return mode === 'system' ? (media.matches ? 'dark' : 'light') : mode;
+      }
+
+      function effective() {
+        return effectiveFor(current());
+      }
+
+      function apply(mode, persist) {
+        root.setAttribute('data-theme-choice', mode);
+        root.setAttribute('data-theme', effectiveFor(mode));
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, mode);
+          } catch (e) {}
+        }
+        btn.setAttribute('aria-label', LABELS[mode]);
+        btn.setAttribute('title', LABELS[mode]);
+        meta.setAttribute('content', COLORS[effective()]);
+      }
+
+      function onSystemChange() {
+        if (current() === 'system') {
+          apply('system', false);
+        }
+      }
+
+      if (media.addEventListener) {
+        media.addEventListener('change', onSystemChange);
+      } else if (media.addListener) {
+        media.addListener(onSystemChange);
+      }
+
+      btn.addEventListener('click', function () {
+        apply(ORDER[(ORDER.indexOf(current()) + 1) % ORDER.length], true);
+      });
+
+      apply(stored(), false);
+      btn.hidden = false;
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function toast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2200);
+      }
+
+      function fallback(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          ta.remove();
+          if (ok) { toast('已复制：' + text); return; }
+        } catch (e) {}
+        /* 本地 file:// 或受限环境无法自动复制时，至少把地址完整交给用户 */
+        toast('浏览器限制了自动复制，地址：' + text);
+      }
+
+      function copy(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () { toast('已复制：' + text); },
+            function () { fallback(text); }
+          );
+          return;
+        }
+        fallback(text);
+      }
+
+      var targetBtn = document.getElementById('copyTarget');
+      if (targetBtn) {
+        targetBtn.addEventListener('click', function () {
+          copy(targetBtn.getAttribute('data-copy') || 'https://www.opcquan.com/');
+        });
+      }
+
+      var hostBtn = document.getElementById('copyHost');
+      if (hostBtn) {
+        hostBtn.addEventListener('click', function () {
+          copy(window.location.hostname || 'opcquan.com');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
