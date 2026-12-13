@@ -140,7 +140,9 @@
   var filterWrap = $('#insightFilters');
   var articleNodes = $$('.article');
   categories.forEach(function (cat, index) {
-    var btn = el('button', 'filter-btn' + (index === 0 ? ' is-active' : ''), cat.label);
+    var btn = el('button', 'filter-btn' + (index === 0 ? ' is-active' : ''));
+    if (cat.icon) btn.innerHTML = cat.icon;
+    btn.appendChild(el('span', null, cat.label));
     btn.type = 'button';
     btn.dataset.category = cat.key;
     btn.setAttribute('aria-pressed', String(index === 0));

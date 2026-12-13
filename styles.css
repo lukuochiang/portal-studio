@@ -203,23 +203,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .service-more { position: absolute; left: 26px; bottom: 24px; font-size: 11px; letter-spacing: .08em; color: var(--gold); }
 
 /* Planning */
-.timeline { position: relative; display: grid; gap: 0; border-top: 1px solid var(--mist); }
+.timeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .stage {
-  display: grid; grid-template-columns: 170px 1fr; gap: 32px; align-items: start;
-  padding: 26px 0; border-bottom: 1px solid var(--mist);
+  position: relative; padding: 28px; border: 1px solid var(--mist); border-radius: 12px;
+  background: #fff; transition: transform .3s, box-shadow .3s, border-color .3s;
 }
-.stage-index { display: flex; align-items: center; gap: 14px; padding-top: 2px; }
+.stage:hover { transform: translateY(-4px); border-color: rgba(255, 95, 22, .4); box-shadow: 0 18px 40px rgba(32, 40, 48, .06); }
+.stage-head { display: flex; align-items: center; gap: 14px; }
 .stage-icon {
-  width: 44px; height: 44px; padding: 10px; border: 1px solid rgba(255, 95, 22, .2);
+  width: 48px; height: 48px; padding: 11px; border: 1px solid rgba(255, 95, 22, .2);
   border-radius: 10px; background: var(--brand-tint); color: var(--brand);
   fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
 }
-.stage-meta { display: flex; flex-direction: column; gap: 3px; }
+.stage-heading { display: flex; flex-direction: column; gap: 3px; }
 .stage-no { font-family: var(--display); font-size: 12px; letter-spacing: .08em; color: var(--gold); }
-.stage-label { font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--ink); }
-.stage-body h3 { font-size: 22px; font-weight: 500; line-height: 1.5; color: var(--ink); }
-.stage-body h3 span { margin-left: 12px; font-family: var(--display); font-size: 14px; font-style: italic; color: var(--gold); }
-.stage-body p { max-width: 68ch; margin-top: 10px; font-size: 14px; line-height: 1.9; color: var(--muted); }
+.stage h3 { font-size: 19px; font-weight: 700; line-height: 1.4; color: var(--ink); }
+.stage h3 span { margin-left: 10px; font-family: var(--display); font-size: 13px; font-style: italic; color: var(--gold); }
+.stage-body p { margin-top: 18px; font-size: 14px; line-height: 1.9; color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .tags li { padding: 5px 13px; border: 1px solid var(--mist); font-size: 12px; color: var(--ink); }
 .planning-note { margin-top: 24px; font-size: 12px; color: var(--muted); }
@@ -227,8 +227,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Insights */
 .insight-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
 .filter-btn {
-  padding: 8px 16px; border: 1px solid var(--mist); background: transparent;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border: 1px solid var(--mist); background: transparent;
   font-size: 12px; color: var(--muted); cursor: pointer; transition: all .22s;
+}
+.filter-btn svg {
+  width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
 }
 .filter-btn:hover { border-color: var(--gold); color: var(--navy); }
 .filter-btn.is-active { background: var(--brand); border-color: var(--brand); color: #fff; }
@@ -380,7 +385,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .brand-mark { grid-row: auto; }
   .philosophy-grid { grid-template-columns: 1fr; }
   .section-head--split { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .stage { grid-template-columns: 150px 1fr; gap: 20px; }
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 36px); }
@@ -410,9 +414,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .value-no { right: 0; }
   .service-grid { grid-template-columns: 1fr; }
   .service { min-height: 220px; }
-  .stage { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
-  .stage-index { gap: 10px; }
-  .stage-icon { width: 34px; height: 34px; padding: 7px; }
+  .timeline { grid-template-columns: 1fr; gap: 14px; }
+  .stage { padding: 24px; }
+  .stage-head { gap: 12px; }
+  .stage-icon { width: 42px; height: 42px; padding: 9px; }
   .article { grid-template-columns: 1fr 24px; gap: 8px; padding: 22px 6px 22px 2px; }
   .article-cat { grid-column: 1 / -1; }
   .article-arrow { grid-column: 2; grid-row: 2; }

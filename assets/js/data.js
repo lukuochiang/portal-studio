@@ -116,12 +116,12 @@ window.CINS_SERVICES = {
 };
 
 window.CINS_INSIGHT_CATEGORIES = [
-  { key: 'all', label: '全部' },
-  { key: 'basics', label: '保险基础知识' },
-  { key: 'health', label: '重疾与医疗保障' },
-  { key: 'pension', label: '社保与养老' },
-  { key: 'tax', label: '税优政策' },
-  { key: 'claim', label: '理赔与保单管理' }
+  { key: 'all', label: '全部', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>' },
+  { key: 'basics', label: '保险基础知识', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>' },
+  { key: 'health', label: '重疾与医疗保障', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6l7-3z"/><path d="M12 8v7M8.5 11.5h7"/></svg>' },
+  { key: 'pension', label: '社保与养老', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0H3z"/><path d="M12 12v6a2.5 2.5 0 0 0 5 0"/></svg>' },
+  { key: 'tax', label: '税优政策', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 10l3 3 3-3M12 13v4M10 15h4"/></svg>' },
+  { key: 'claim', label: '理赔与保单管理', icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4"/><path d="M9 12l1.5 1.5L13 11M9 17h6"/></svg>' }
 ];
 
 window.CINS_ARTICLES = {
