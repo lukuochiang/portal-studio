@@ -29,33 +29,7 @@
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <header class="site-header" id="siteHeader">
-    <div class="wrap header-inner">
-      <a class="brand" href="./index.html" aria-label="CINS 首页">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <rect x="1" y="1" width="38" height="38" rx="9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
-          <path d="M28.5 12.5a10 10 0 1 0 0 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M21 13.5v13M21 20h7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="29.5" cy="20" r="1.6" fill="currentColor"/>
-        </svg>
-        <span class="brand-word">CINS</span>
-        <span class="brand-sub">Insurance Consultant</span>
-      </a>
-
-      <nav class="nav" id="nav" aria-label="主导航">
-        <a href="./index.html#home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z"/><path d="M9.5 20v-6h5v6"/></svg>首页</a>
-        <a href="./index.html#services"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></svg>服务</a>
-        <a href="./index.html#planning"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m15 9-2.2 4.8L8 16l2.2-4.8L15 9Z"/></svg>规划</a>
-        <a href="./insights.html" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg>资讯</a>
-        <a href="./index.html#about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-3.6 3.3-5.5 7-5.5s6.3 1.9 7 5.5"/></svg>关于</a>
-        <a href="./index.html#contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10a2 2 0 0 1-2 2H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></svg>联系</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="menu-btn" id="menuToggle" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
-      </div>
-    </div>
-  </header>
+  <div data-site-header data-page="insights"></div>
 
   <main id="main">
     <section class="insights-hero">
@@ -86,12 +60,7 @@
 
   <div class="quick-dock" id="quickDock">
     <button class="quick-brand" id="quickBrand" type="button" data-label="点我" aria-controls="quickRail" aria-expanded="true" aria-label="折叠快捷入口">
-      <svg class="quick-brand-logo" viewBox="0 0 40 40" aria-hidden="true">
-        <rect class="quick-logo-frame" x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
-        <path class="quick-logo-c" d="M28.5 12.5a10 10 0 1 0 0 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        <path class="quick-logo-cross" d="M21 13.5v13M21 20h7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle class="quick-logo-dot" cx="29.5" cy="20" r="1.6" fill="currentColor"/>
-      </svg>
+      <img class="quick-brand-logo" src="./assets/images/cins-logo-animated.svg" alt="" width="44" height="44">
     </button>
     <div class="quick-rail" id="quickRail" role="group" aria-label="CINS 快捷入口">
       <button class="quick-rail-btn" type="button" data-quick="home" data-label="返回首页" aria-label="返回首页" title="返回首页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z"/><path d="M9.5 20v-6h5v6"/></svg></button>
@@ -119,6 +88,7 @@
   </div>
 
   <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/header.js"></script>
   <script src="./assets/js/footer.js"></script>
   <script src="./assets/js/insights.js"></script>
 </body>

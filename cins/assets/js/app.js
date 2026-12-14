@@ -438,7 +438,7 @@
   function runQuickAction(action) {
     if (action === 'consult') openConsultationModal();
     else if (action === 'community') openCommunityQrModal();
-    else if (action === 'insights') window.location.href = './insights.html';
+    else if (action === 'insights') window.open('./insights.html', '_blank', 'noopener,noreferrer');
     else if (action === 'install') handleInstall();
     else if (action === 'theme') applyTheme(nextTheme(currentThemePreference()));
     else if (action === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });

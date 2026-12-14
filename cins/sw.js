@@ -1,4 +1,4 @@
-var CACHE_NAME = 'cins-shell-v2';
+var CACHE_NAME = 'cins-shell-v3';
 var SHELL = [
   './',
   './index.html',
@@ -6,6 +6,9 @@ var SHELL = [
   './assets/js/app.js',
   './assets/js/data.js',
   './assets/js/footer.js',
+  './assets/js/header.js',
+  './assets/images/cins-logo.svg',
+  './assets/images/cins-logo-animated.svg',
   './favicon.svg',
   './assets/images/pwa-icon-192.png',
   './assets/images/pwa-icon-512.png'

@@ -157,8 +157,9 @@
   var menuToggle = $('#menuToggle');
   var nav = $('#nav');
   menuToggle.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
+    var open = nav.classList.toggle('is-open');
     menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? '收起菜单' : '展开菜单');
   });
 
   var themeLabels = { light: '日间模式', dark: '夜间模式' };
