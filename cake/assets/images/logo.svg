@@ -1,8 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="甜屿 CAKE">
-  <circle cx="24" cy="24" r="23" fill="#f9dfe7"/>
-  <path d="M12 28c0-5 5.4-9 12-9s12 4 12 9Z" fill="#fffaf3" stroke="#8b5e3c" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M12 28h24l-2.6 8.2a3 3 0 0 1-2.9 2.1H17.5a3 3 0 0 1-2.9-2.1L12 28Z" fill="#f3e2cd" stroke="#8b5e3c" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M24 18c.6-2.6 2.6-3.9 5-3.6" fill="none" stroke="#8b5e3c" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="24" cy="20" r="3.2" fill="#f2a9a0" stroke="#8b5e3c" stroke-width="1.4"/>
-  <path d="M6 40c3.4-2 6.7-2 10 0s6.6 2 10 0 6.6-2 10 0 6.6 2 10 0" fill="none" stroke="#f2a9a0" stroke-width="2.2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="甜屿里 SWEET ISLE">
+  <path d="M13 13l1.5 4.5L19 19l-4.5 1.5L13 25l-1.5-4.5L7 19l4.5-1.5L13 13Z" fill="#D6455B" opacity=".85"/>
+  <circle cx="55" cy="18" r="2.2" fill="#F7CED0"/>
+  <circle cx="9" cy="35" r="1.8" fill="#F7CED0"/>
+  <circle cx="57" cy="43" r="2.4" fill="#D6455B" opacity=".75"/>
+
+  <path d="M15 42c0-9.4 7.6-17 17-17s17 7.6 17 17" fill="#FFF3E8" stroke="#BB5A3C" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M15 42c4.2 4 8.4 1 12.6 3.2s8.4-1 12.6 1.8 8-2 11.8.4V52H15V42Z" fill="#FCE3D8" stroke="#BB5A3C" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M19 34.5c4.4-2.2 8.8-2.2 13.2 0s8.8 2.2 13.2 0" fill="none" stroke="#FFF9F3" stroke-width="2.4" stroke-linecap="round"/>
+
+  <path d="M32 25c1-7.5 6.5-12 13-11.5" fill="none" stroke="#BB5A3C" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="31" cy="26" r="7.6" fill="#D6455B"/>
+  <path d="M26.4 22.2c1.4-1.8 3-2.5 4.6-2.6" fill="none" stroke="#FFF9F3" stroke-width="2.2" stroke-linecap="round"/>
+
+  <path d="M4 49c7-4.4 13-4.4 20 0s13 4.4 20 0 12-4.4 16 0" fill="none" stroke="#F7CED0" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M6 53c6.5-3.6 12-3.6 18.5 0s12 3.6 18.5 0 11-3.6 15 0" fill="none" stroke="#D6455B" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+  <path d="M12 57c5-2.4 9-2.4 14 0s9 2.4 14 0" fill="none" stroke="#F7CED0" stroke-width="2" stroke-linecap="round"/>
+
+  <path d="M48 34c4.2 3 7.4 7 9.4 11.6" fill="none" stroke="#BB5A3C" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M50 34.5c-1-4.4 0-7.6 3.2-9.8 2 4.2 1 7.4-1.2 9.8Z" fill="#FCE3D8" stroke="#BB5A3C" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M53.4 38c2.2-3.2 5.4-4.4 8.6-3.4-1.2 4-4.2 6.2-7.4 5.4Z" fill="#FCE3D8" stroke="#BB5A3C" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M51.4 41.6c3.2-1 6.4 0 8.4 3.2-4.2 2-7.4 1-8.4-1.4Z" fill="#FCE3D8" stroke="#BB5A3C" stroke-width="1.8" stroke-linejoin="round"/>
 </svg>

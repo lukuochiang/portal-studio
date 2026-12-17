@@ -1,14 +1,14 @@
-/* 甜屿 CAKE — 全站统一配置与内容数据，修改这里即可更新所有页面 */
+/* 甜屿里 — 全站统一配置与内容数据，修改这里即可更新所有页面 */
 window.CAKE_SITE = {
-  name: '甜屿 CAKE',
+  name: '甜屿里 SWEET ISLE',
   domain: 'cake.fs.kg',
-  slogan: 'A Little Island of Sweetness',
+  slogan: '让每一份甜蜜，都成为日常的小岛。',
   email: null,
   phone: null,
   wechat: {
-    displayId: 'TianyuCake_Demo',
-    qrImage: 'assets/images/wechat-qr.svg',
-    note: '添加时请备注产品名称或「甜屿咨询」，方便我确认需求。'
+    displayId: 'Reneemao520',
+    qrImage: 'assets/images/wechat-qr.png',
+    note: '添加时请备注产品名称或「甜屿里咨询」，方便我确认需求。'
   },
   service: {
     hours: '每日 10:00 – 20:00（如遇外出制作，请微信留言）',
@@ -89,10 +89,10 @@ window.CAKE_POSTS = [
   {
     id: 'first-batch', title: '第一批小甜点，终于摆好了', date: '2026-11-18', cat: '日常',
     cover: 'assets/images/journal-first.svg',
-    excerpt: '把工作台擦干净，把第一批杯子摆整齐。甜屿从一个安静的念头，变成了可以闻见黄油香的地方。',
+    excerpt: '把工作台擦干净，把第一批杯子摆整齐。甜屿里从一个安静的念头，变成了可以闻见黄油香的地方。',
     body: [
       '第一批做的是可可慕斯杯和几款小蛋糕。量不大，更像是一次认真确认：从称重、打发到冷藏，每一步都自己过一遍。',
-      '没有急着做很多口味。先把基础款做好，是甜屿给自己的第一条规矩。'
+      '没有急着做很多口味。先把基础款做好，是甜屿里给自己的第一条规矩。'
     ]
   },
   {

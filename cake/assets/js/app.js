@@ -1,4 +1,4 @@
-/* 甜屿 CAKE — 零构建共享交互：移动菜单、微信咨询弹窗、分类筛选、复制微信号 */
+/* 甜屿里 SWEET ISLE — 零构建共享交互：移动菜单、微信咨询弹窗、分类筛选、复制微信号 */
 (function () {
   'use strict';
 
@@ -19,14 +19,21 @@
 
   /* ---------- 导航高亮 ---------- */
   (function () {
-    function norm(p) {
-      p = (p || '').replace(/^\.\.\//, '').replace(/^\.\.\//, '').replace(/^\//, '');
-      return p.replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+    // 把 URL 的 pathname 归一化为「页面目录」，如 /products/birthday-cake/ -> /products/birthday-cake
+    function dirOf(pathname) {
+      var p = pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '');
+      return p || '/';
     }
-    var path = norm(location.pathname);
+    var here = dirOf(location.pathname);
     $$('.nav a, .mobile-nav a').forEach(function (a) {
-      var href = norm(a.getAttribute('href'));
-      if (href === path || (href !== '/' && path.indexOf(href) === 0)) a.classList.add('is-active');
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#') return;
+      var target = dirOf(new URL(href, location.href).pathname);
+      if (target === here) { a.classList.add('is-active'); return; }
+      // 首页链接不参与父目录匹配，避免子目录部署时站点根被误判为父栏目
+      var isHome = /^(?:\.\.\/)*index\.html$/.test(href);
+      var parent = here.replace(/\/[^\/]+$/, '') || '/';
+      if (!isHome && parent !== '/' && parent === target) a.classList.add('is-active');
     });
   })();
 
@@ -51,7 +58,7 @@
   var lastFocus = null;
 
   function noteFor(product) {
-    return product ? '添加微信时请备注：' + product : '添加时请备注产品名称或「甜屿咨询」，方便我确认需求。';
+    return product ? '添加微信时请备注：' + product : '添加时请备注产品名称或「甜屿里咨询」，方便我确认需求。';
   }
 
   function openWechat(product) {
@@ -216,6 +223,35 @@
     btn.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
+  })();
+
+  /* ---------- 移动端底部导航：首页 / 面包 / 蛋糕 / 咖啡 / 我的 ---------- */
+  (function () {
+    if (document.querySelector('.mobile-bottom-nav')) return;
+    var items = [
+      { key: 'home', label: '首页', href: 'index.html', icon: '<path d="M3 10.8 12 3.5l9 7.3"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.6 20v-6.2h4.8V20"/>' },
+      { key: 'bread', label: '面包', href: 'products/index.html?category=bread', icon: '<path d="M4 16.6c0-3.2 2.2-5.6 5.2-5.6s5.2 2.4 5.2 5.6"/><path d="M10.4 16.6c0-3.2 2.2-5.6 5.2-5.6s5.2 2.4 5.2 5.6"/><path d="M3 16.6h18v3H3z"/>' },
+      { key: 'cake', label: '蛋糕', href: 'products/index.html?category=birthday', icon: '<path d="M4 20h16v-8H4z"/><path d="M4 14.2c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 4 0"/><path d="M12 12V7.4"/><circle cx="12" cy="5.2" r="1.6"/>' },
+      { key: 'coffee', label: '咖啡', href: 'sweetness/index.html', icon: '<path d="M4.2 8.4h12.4v5.8a4.8 4.8 0 0 1-4.8 4.8H9a4.8 4.8 0 0 1-4.8-4.8z"/><path d="M16.6 9.6h1.8a2.6 2.6 0 0 1 0 5.2h-1.8"/><path d="M7.4 3.4v2.8M11.4 3.4v2.8"/>' },
+      { key: 'me', label: '我的', href: 'about/index.html', icon: '<circle cx="12" cy="8.2" r="3.4"/><path d="M5.2 20c0-3.6 3-6.2 6.8-6.2s6.8 2.6 6.8 6.2"/>' }
+    ];
+    function normPath(p) { return p.replace(/index\.html$/, '').replace(/\/+$/, '') || '/'; }
+    var here = normPath(location.pathname);
+    var matched = '';
+    items.forEach(function (it) {
+      var u = new URL(url(it.href), location.href);
+      if (normPath(u.pathname) === here && (!u.search || u.search === location.search)) matched = it.key;
+    });
+    if (!matched && /\/products(\/|$)/.test(here)) matched = /bread/i.test(here) ? 'bread' : 'cake';
+
+    var nav = document.createElement('nav');
+    nav.className = 'mobile-bottom-nav';
+    nav.setAttribute('aria-label', '底部导航');
+    nav.innerHTML = items.map(function (it) {
+      return '<a href="' + url(it.href) + '" data-nav-key="' + it.key + '"' + (matched === it.key ? ' class="is-active"' : '') + '>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' + it.icon + '</svg><span>' + it.label + '</span></a>';
+    }).join('');
+    document.body.appendChild(nav);
   })();
 
   /* ---------- 今日甜度：按日期固定推荐，可临时换一款 ---------- */
